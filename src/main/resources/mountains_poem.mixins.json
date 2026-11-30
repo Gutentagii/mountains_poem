@@ -6,7 +6,6 @@
   "refmap": "mountains_poem.refmap.json",
   "client": [],
   "mixins": [
-    "AxeItemAccessor",
     "LevelStemAccessor"
   ],
   "injectors": {

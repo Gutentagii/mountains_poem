@@ -3,6 +3,7 @@ package com.xiris.mountainspoem.procedures;
 import com.xiris.mountainspoem.entity.BronzeDevourerEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -33,14 +34,7 @@ public class BronzeDevourerEntityRemovalWaxProcedure {
                 }
             }
         }
-        if ((entity.getPersistentData().getBoolean("Weathered") || entity.getPersistentData().getBoolean("Exposed"))
-                && (player.getMainHandItem().getItem() == Items.WOODEN_AXE
-                || player.getMainHandItem().getItem() == Items.STONE_AXE
-                || player.getMainHandItem().getItem() == Items.IRON_AXE
-                || player.getMainHandItem().getItem() == Items.GOLDEN_AXE
-                || player.getMainHandItem().getItem() == Items.DIAMOND_AXE
-                || player.getMainHandItem().getItem() == Items.NETHERITE_AXE)) {
-
+        if ((entity.getPersistentData().getBoolean("Weathered") || entity.getPersistentData().getBoolean("Exposed")) && player.getMainHandItem().is(ItemTags.AXES)) {
             if (entity.getPersistentData().getBoolean("Weathered")) {
                 entity.getPersistentData().putBoolean("Weathered", false);
                 entity.getPersistentData().putBoolean("Exposed", true);

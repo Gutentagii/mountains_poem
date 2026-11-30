@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPParticleTypes;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -11,7 +11,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -36,7 +35,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Objects;
 
 public class ImperialExaminationGhostEntity extends Monster implements GeoEntity {
@@ -153,7 +151,7 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     public void baseTick() {
         super.baseTick();
         LevelAccessor world = this.level();
-        if ((world.getBlockState(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bookshelf")))) {
+        if ((world.getBlockState(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z))).is(MPBlockTags.BOOKSHELF)) {
             if ((Entity) this instanceof ImperialExaminationGhostEntity ghost)
                 ghost.setAnimation("wave");
             world.destroyBlock(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z), false);

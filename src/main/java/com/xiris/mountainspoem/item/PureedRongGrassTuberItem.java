@@ -2,7 +2,6 @@ package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,7 +27,7 @@ public class PureedRongGrassTuberItem extends Item {
         double y = context.getClickedPos().getY();
         double z = context.getClickedPos().getZ();
         ItemStack itemstack = context.getItemInHand();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "dirt"))))
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.DIRT))
             if (world.isEmptyBlock(BlockPos.containing(x, y + 1, z))) {
                 world.setBlock(BlockPos.containing(x, y + 1, z), MPBlocks.RONG_GRASS.get().defaultBlockState(), 3);
                 itemstack.shrink(1);

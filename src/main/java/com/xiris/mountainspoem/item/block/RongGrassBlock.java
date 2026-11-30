@@ -1,12 +1,10 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -27,7 +25,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
 import java.util.List;
 
 public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
@@ -81,7 +78,7 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
 
         for (BlockPos p : offsets) {
             BlockPos targetPos = pos.offset(p);
-            if (Math.random() < 0.2 && world.getBlockState(targetPos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "rong_grass_replaceable")))) {
+            if (Math.random() < 0.2 && world.getBlockState(targetPos).is(MPBlockTags.RONG_GRASS_REPLACEABLE)) {
                 world.setBlock(targetPos, MPBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
                 if (Math.random() < 0.3 && world.isEmptyBlock(targetPos.above())) {
                     world.setBlock(targetPos.above(), MPBlocks.RONG_GRASS.get().defaultBlockState(), 3);

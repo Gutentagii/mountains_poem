@@ -2,8 +2,9 @@ package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.tag.MPBiomeTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -11,8 +12,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -32,12 +33,14 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -177,19 +180,17 @@ public class ZuoCowEntity extends TamableAnimal implements GeoEntity {
     @Override
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
+        Holder<Biome> biome = world.getBiome(this.blockPosition());
         if ((Entity) this instanceof ZuoCowEntity animatable)
-            if (world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "is_taiga"))))
+            if (biome.is(MPBiomeTags.IS_TAIGA))
                 animatable.setTexture("zuo_cow_black");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft", "is_savanna"))))
+            else if (biome.is(BiomeTags.IS_SAVANNA))
                 animatable.setTexture("zuo_cow_flower");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft", "is_hill"))))
+            else if (biome.is(BiomeTags.IS_HILL))
                 animatable.setTexture("zuo_cow_brown");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pan_forest")))
+            else if (biome.is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pan_forest")))//FIXME::
                 animatable.setTexture("zuo_cow_brown");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft", "is_snowy"))))
+            else if (biome.is(Tags.Biomes.IS_SNOWY))
                 animatable.setTexture("zuo_cow_white");
         return retval;
     }

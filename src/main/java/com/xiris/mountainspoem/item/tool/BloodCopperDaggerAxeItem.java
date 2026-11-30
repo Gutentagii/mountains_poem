@@ -1,11 +1,10 @@
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -63,7 +62,7 @@ public class BloodCopperDaggerAxeItem extends SwordItem {
         LevelAccessor world = entity.level();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             if (Math.random() < 0.4) {
-                if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "undead"))))
+                if (entity.getType().is(MPEntityTypeTags.UNDEAD))
                     _entity.addEffect(new MobEffectInstance(MobEffects.HEAL, Mth.nextInt(RandomSource.create(), 1, 8), 0));
                 else
                     _entity.addEffect(new MobEffectInstance(MobEffects.HARM, Mth.nextInt(RandomSource.create(), 1, 8), 0));

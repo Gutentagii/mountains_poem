@@ -53,7 +53,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.EnumSet;
 import java.util.List;
 
@@ -236,7 +235,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "fishes")))) {
+        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.FISHES)) {
             if (Math.random() < 0.7)
                 for (int i = 0; i < 8; i++) {
                     if (entity instanceof QingGenBirdEntity bird)

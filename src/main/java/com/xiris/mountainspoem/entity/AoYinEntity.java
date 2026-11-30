@@ -3,8 +3,8 @@ package com.xiris.mountainspoem.entity;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -12,7 +12,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
@@ -49,7 +48,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Comparator;
 import java.util.List;
 
@@ -152,7 +150,7 @@ public class AoYinEntity extends Animal implements GeoEntity {
         final Vec3 _center = this.position();
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human")))) {
+            if (entityiterator.getType().is(MPEntityTypeTags.HUMAN)) {
                 if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
                     _entity.addEffect(new MobEffectInstance(MPMobEffects.CRAZY.get(), 60, 1, false, true));
             }

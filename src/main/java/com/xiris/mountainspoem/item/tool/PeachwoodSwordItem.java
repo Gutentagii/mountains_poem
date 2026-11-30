@@ -1,12 +1,9 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.BronzeDevourerEntity;
 import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -58,7 +55,7 @@ public class PeachwoodSwordItem extends SwordItem {
     public boolean hurtEnemy(@NotNull ItemStack itemstack, @NotNull LivingEntity entity, @NotNull LivingEntity sourceentity) {
         boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
-        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "ghost"))))
+        if (entity.getType().is(MPEntityTypeTags.GHOST))
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
                 _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 2));

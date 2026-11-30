@@ -4,8 +4,8 @@ import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPMobEffects;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -51,7 +51,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -256,11 +255,11 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
             if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-                if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human"))))
+                if (this.getType().is(MPEntityTypeTags.HUMAN))
                     _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
-                if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "raiders"))))
+                if (this.getType().is(EntityTypeTags.RAIDERS))
                     _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
-                if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "aquatic"))))
+                if (this.getType().is(MPEntityTypeTags.AQUATIC))
                     _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
             }
         }

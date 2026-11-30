@@ -2,7 +2,6 @@ package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -49,7 +48,7 @@ public class WoodenRingHeadKnifeItem extends SwordItem {
 
             @Override
             public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "planks")));
+                return Ingredient.of(ItemTags.PLANKS);
             }
         }, 3, -2f, new Item.Properties());
     }

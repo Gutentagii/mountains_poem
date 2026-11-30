@@ -1,7 +1,5 @@
 package com.xiris.mountainspoem.item.tool;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -11,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraftforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 public class CopperYueItem extends AxeItem {
@@ -43,7 +42,7 @@ public class CopperYueItem extends AxeItem {
 
             @Override
             public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "ingots/copper")));
+                return Ingredient.of(Tags.Items.INGOTS_COPPER);
             }
         }, 1, -3.4f, new Item.Properties());
     }

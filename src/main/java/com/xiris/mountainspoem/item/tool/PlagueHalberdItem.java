@@ -3,19 +3,17 @@ package com.xiris.mountainspoem.item.tool;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
 import com.xiris.mountainspoem.registry.MPParticleTypes;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import com.xiris.mountainspoem.render.item.PlagueHalberdItemRenderer;
 import com.xiris.mountainspoem.util.EntityUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -42,7 +40,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.function.Consumer;
 
 public class PlagueHalberdItem extends Item implements GeoItem {
@@ -191,7 +188,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
                 itemstack.getOrCreateTag().putString("geckoAnim", "attack");
             entity.swing(InteractionHand.MAIN_HAND, true);
             world.playSound(null, x1, y1, z1, MPSounds.FEI_BULL_STEP.get(), SoundSource.NEUTRAL, 2, 1);
-            if (entity.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lucky_tools")))) {
+            if (entity.getOffhandItem().is(MPItemTags.LUCKY_TOOLS)) {
                 if (entity.getOffhandItem().isDamageableItem()) {
                     ItemStack stack = entity.getOffhandItem();
                     if (stack.hurt(3, RandomSource.create(), null)) {

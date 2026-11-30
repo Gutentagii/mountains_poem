@@ -1,9 +1,8 @@
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -28,9 +27,9 @@ public class CopperJueItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         ItemStack itemstack = ar.getObject();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("forge", "water_container")))
-                || (world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))
-                || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))) {
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.WATER_CONTAINER)
+                || (world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.WATER_BLOCK)
+                || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(MPBlockTags.WATER_BLOCK)) {
             itemstack.shrink(1);
             entity.getInventory().placeItemBackInInventory(new ItemStack(MPItems.WATER_COPPER_JUE.get()));
             entity.swing(InteractionHand.MAIN_HAND, true);
@@ -47,9 +46,9 @@ public class CopperJueItem extends Item {
         double z = context.getClickedPos().getZ();
         Player entity = context.getPlayer();
         ItemStack itemstack = context.getItemInHand();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("forge", "water_container")))
-                || (world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))
-                || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))) {
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.WATER_CONTAINER)
+                || (world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.WATER_BLOCK)
+                || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(MPBlockTags.WATER_BLOCK)) {
             itemstack.shrink(1);
             entity.getInventory().placeItemBackInInventory(new ItemStack(MPItems.WATER_COPPER_JUE.get()));
             entity.swing(InteractionHand.MAIN_HAND, true);

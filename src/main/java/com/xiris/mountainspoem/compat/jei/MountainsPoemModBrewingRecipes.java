@@ -4,6 +4,7 @@ import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPPotions;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -12,13 +13,11 @@ import mezz.jei.api.recipe.vanilla.IVanillaRecipeFactory;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +62,7 @@ public class MountainsPoemModBrewingRecipes implements IModPlugin {
         ingredientStack.clear();
         inputStack.clear();
         ingredientStack = new ArrayList<>(
-                BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_plants_item")))
+                BuiltInRegistries.ITEM.getOrCreateTag(MPItemTags.SANGUINE_PLANTS_ITEM)
                         .stream()
                         .map(item -> new ItemStack(item.value()))
                         .toList()

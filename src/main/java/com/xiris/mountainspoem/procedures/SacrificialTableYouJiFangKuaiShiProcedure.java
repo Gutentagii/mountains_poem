@@ -1,16 +1,13 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.SouthMountainGodEntity;
 import com.xiris.mountainspoem.registry.*;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -27,7 +24,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandlerModifiable;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -94,10 +90,10 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                         MPBlocks.WHITE_JIAN_GRASS_MAT.get().asItem().getDefaultInstance()
                 ));
         }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sacrifcial_tools")))
+        if (entity.getMainHandItem().is(MPItemTags.SACRIFICIAL_TOOLS)
                 && entity.getOffhandItem().getItem() == MPItems.THE_SOUTHERN_MOUNTAIN_JADE_PENDANT.get()
                 && world.getBlockState(pos).getBlock() == MPBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get()
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "gui_block"))) && (new Object() {
+                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(MPBlockTags.GUI_BLOCK) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -105,7 +101,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(MPItemTags.RICE) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -121,7 +117,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_2"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(MPItemTags.COMMON_FOOD_2) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -129,7 +125,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_2"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(MPItemTags.COMMON_FOOD_2) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -137,7 +133,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_2"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(MPItemTags.COMMON_FOOD_2) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -153,7 +149,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_xuan_shells"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(MPItemTags.COMMON_XUAN_SHELLS) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -367,7 +363,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human")))) {
+                            if (entityiterator.getType().is(MPEntityTypeTags.HUMAN)) {
                                 if ((new Object() {
                                     public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                                         AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
@@ -480,10 +476,10 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                 }
             }
         }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sacrifcial_tools")))
+        if (entity.getMainHandItem().is(MPItemTags.SACRIFICIAL_TOOLS)
                 && entity.getOffhandItem().getItem() == MPItems.THE_SECOND_SOUTHERN_MOUNTAIN_JADE_PENDANT.get()
-                && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sacrificial_table_block")))
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "gui_block"))) && (new Object() {
+                && world.getBlockState(pos).is(MPBlockTags.SACRIFICIAL_TABLE_BLOCK)
+                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(MPBlockTags.GUI_BLOCK) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -491,7 +487,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(MPItemTags.RICE) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -507,7 +503,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(MPItemTags.COMMON_FOOD) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -515,7 +511,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(MPItemTags.COMMON_FOOD) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -523,7 +519,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(MPItemTags.COMMON_FOOD) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -539,7 +535,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_xuan_shells"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(MPItemTags.SPECIAL_XUAN_SHELLS) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -761,7 +757,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human")))) {
+                            if (entityiterator.getType().is(MPEntityTypeTags.HUMAN)) {
                                 if ((new Object() {
                                     public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                                         AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
@@ -856,10 +852,10 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                 }
             }
         }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sacrifcial_tools")))
+        if (entity.getMainHandItem().is(MPItemTags.SACRIFICIAL_TOOLS)
                 && entity.getOffhandItem().getItem() == MPItems.THE_NINTH_CENTRAL_MOUNTAIN_JADE_PENDANT.get()
-                && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sacrificial_table_block")))
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "gui_block"))) && (new Object() {
+                && world.getBlockState(pos).is(MPBlockTags.SACRIFICIAL_TABLE_BLOCK)
+                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(MPBlockTags.GUI_BLOCK) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -867,7 +863,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(MPItemTags.RICE) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -883,7 +879,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_3"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(MPItemTags.COMMON_FOOD_3) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -891,7 +887,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_3"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(MPItemTags.COMMON_FOOD_3) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -899,7 +895,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "common_food_3"))) && (new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(MPItemTags.COMMON_FOOD_3) && (new Object() {
             public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -915,7 +911,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                     _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                 return _retval.get();
             }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_xuan_shells"))) && new Object() {
+        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(MPItemTags.SPECIAL_XUAN_SHELLS) && new Object() {
             public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
                 AtomicInteger _retval = new AtomicInteger(0);
                 BlockEntity _ent = world.getBlockEntity(pos);
@@ -1059,7 +1055,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human")))) {
+                            if (entityiterator.getType().is(MPEntityTypeTags.HUMAN)) {
                                 if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
                                     _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 3000, 3));
                                 if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())

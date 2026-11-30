@@ -37,7 +37,7 @@ import java.util.List;
  * {@code MultiNoiseBiomeSource} internals, and the rebuilt generator is written back through
  * {@link LevelStemAccessor} because a {@code LevelStem} record cannot be reassigned.</p>
  */
-@Mod.EventBusSubscriber(modid = MountainsPoem.MOD_ID)
+@Mod.EventBusSubscriber
 public final class MPBiomes {
 
     private MPBiomes() {

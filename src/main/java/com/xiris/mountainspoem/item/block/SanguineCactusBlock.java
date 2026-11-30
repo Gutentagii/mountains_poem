@@ -3,13 +3,13 @@ package com.xiris.mountainspoem.item.block;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.registry.MPEnchantments;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -33,7 +33,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -92,10 +91,10 @@ public class SanguineCactusBlock extends SugarCaneBlock {
         double x = pos.getX();
         double y = pos.getY();
         double z = pos.getZ();
-        if (!(world.getBlockState(pos.east()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_blocks")))
-                && world.getBlockState(pos.south()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_blocks")))
-                && world.getBlockState(pos.west()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_blocks")))
-                && world.getBlockState(pos.north()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "special_blocks"))))) {
+        if (!(world.getBlockState(pos.east()).is(MPBlockTags.SPECIAL_BLOCKS)
+                && world.getBlockState(pos.south()).is(MPBlockTags.SPECIAL_BLOCKS)
+                && world.getBlockState(pos.west()).is(MPBlockTags.SPECIAL_BLOCKS)
+                && world.getBlockState(pos.north()).is(MPBlockTags.SPECIAL_BLOCKS))) {
             BlockPos _pos = BlockPos.containing(x, y, z);
             dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
             world.destroyBlock(_pos, false);
@@ -105,7 +104,7 @@ public class SanguineCactusBlock extends SugarCaneBlock {
     @Override
     public void entityInside(@NotNull BlockState blockstate, @NotNull Level world, @NotNull BlockPos pos, @NotNull Entity entity) {
         super.entityInside(blockstate, world, pos, entity);
-        if (entity instanceof LivingEntity living && EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.TIGHT.get(), living.getItemBySlot(EquipmentSlot.CHEST)) == 0 && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_thorns_crossable"))))
+        if (entity instanceof LivingEntity living && EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.TIGHT.get(), living.getItemBySlot(EquipmentSlot.CHEST)) == 0 && !entity.getType().is(MPEntityTypeTags.UNDER_THORNS_CROSSABLE))
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_thorn_stung")))), 1);
     }
 

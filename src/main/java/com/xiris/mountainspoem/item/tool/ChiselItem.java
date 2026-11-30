@@ -1,14 +1,12 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,10 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -33,14 +29,14 @@ public class ChiselItem extends AxeItem {
     @Override
     public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
         super.useOn(context);
-        LevelAccessor world = context.getLevel();
+        Level world = context.getLevel();
         double x = context.getClickedPos().getX();
         double y = context.getClickedPos().getY();
         double z = context.getClickedPos().getZ();
         LivingEntity entity = context.getPlayer();
         ItemStack itemstack = context.getItemInHand();
         BlockPos pos = BlockPos.containing(x, y, z);
-        if (world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zun_bottle")))) {
+        if (world.getBlockState(pos).is(MPBlockTags.ZUN_BOTTLE)) {
             if (itemstack.hurt(1, RandomSource.create(), null)) {
                 itemstack.shrink(1);
                 itemstack.setDamageValue(0);
@@ -63,8 +59,7 @@ public class ChiselItem extends AxeItem {
                     BlockStateUtil.replaceBlock(world, BlockPos.containing(x, y, z), entry.getValue(), true);
                     break;
                 }
-            if (world instanceof Level _level)
-                _level.playSound(null, x, y, z, MPSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
+            world.playSound(null, x, y, z, MPSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
         }
         return InteractionResult.SUCCESS;
     }

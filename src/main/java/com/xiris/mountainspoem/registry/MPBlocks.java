@@ -156,14 +156,14 @@ public final class MPBlocks {
     public static final RegistryObject<Block> GREEN_JADE_BLOCK = register("green_jade_block", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.STONE).strength(2f, 0.1f)));
     public static final RegistryObject<Block> COPPER_ZUN_BOTTLE_BOYI = register("copper_zun_bottle_boyi", CopperZunBottleBlock::new);
     public static final RegistryObject<Block> COPPER_ZUN_BOTTLE_CHANGFU = register("copper_zun_bottle_changfu", CopperZunBottleBlock::new);
-    public static final RegistryObject<Block> SCARLET_THORNS = register("scarlet_thorns", () -> new ThornFlowerBlock());
+    public static final RegistryObject<Block> SCARLET_THORNS = register("scarlet_thorns", ThornFlowerBlock::new);
     public static final RegistryObject<Block> BLOODTHIRSTY_THORNS = registerDouble("bloodthirsty_thorns", BloodthirstyThornsBlock::new);
     public static final RegistryObject<Block> THE_UNDER_PORTAL = register("the_under_portal", TheUnderPortalBlock::new);
     public static final RegistryObject<Block> UNDER_GRASS = register("under_grass", UnderGrassBlock::new);
     public static final RegistryObject<Block> COPPER_SMALL_DING = register("copper_small_ding", CopperSmallDingBlock::new);
     public static final RegistryObject<Block> SANGUINE_GRASS = register("sanguine_grass", SanguineGrassBlock::new);
     public static final RegistryObject<Block> UNDER_FLOWER = register("under_flower", UnderFlowerBlock::new);
-    public static final RegistryObject<Block> SANGUINE_FLOWER = register("sanguine_flower", () -> new ThornFlowerBlock());
+    public static final RegistryObject<Block> SANGUINE_FLOWER = register("sanguine_flower", ThornFlowerBlock::new);
     public static final RegistryObject<Block> SANGUINE_CACTUS = register("sanguine_cactus", SanguineCactusBlock::new);
     public static final RegistryObject<Block> TING_ZHU = registerDouble("ting_zhu", () -> new DoublePlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).sound(SoundType.GRASS).instabreak().noCollission().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
     public static final RegistryObject<Block> SANGUINE_SOIL = register("sanguine_soil", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.GRAVEL).strength(1.5f, 25f).lightLevel(s -> 15).friction(0.7f).speedFactor(1.1f)));

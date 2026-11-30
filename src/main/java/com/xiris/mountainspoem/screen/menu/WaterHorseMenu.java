@@ -1,12 +1,10 @@
 package com.xiris.mountainspoem.screen.menu;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPMenus;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -21,7 +19,6 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -83,7 +80,7 @@ public class WaterHorseMenu extends AbstractContainerMenu implements Supplier<Ma
 
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "water_horse_armor")));
+                return stack.is(MPItemTags.WATER_HORSE_ARMOR);
             }
         }));
         this.customSlots.put(1, this.addSlot(new SlotItemHandler(this.internal, 1, 7, 44) {
@@ -91,7 +88,7 @@ public class WaterHorseMenu extends AbstractContainerMenu implements Supplier<Ma
 
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "combat_xuan_shells")));
+                return stack.is(MPItemTags.COMBAT_XUAN_SHELLS);
             }
         }));
         this.customSlots.put(2, this.addSlot(new SlotItemHandler(this.internal, 2, 88, 17) {

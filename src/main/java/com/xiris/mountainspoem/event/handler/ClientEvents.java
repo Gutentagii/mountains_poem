@@ -1,14 +1,13 @@
 package com.xiris.mountainspoem.event.handler;
 
-import com.xiris.mountainspoem.MountainsPoem;
-import com.xiris.mountainspoem.render.misc.ArmorAnimationFactory;
-import com.xiris.mountainspoem.render.misc.ItemAnimationFactory;
+import com.xiris.mountainspoem.render.animation.ArmorAnimationFactory;
+import com.xiris.mountainspoem.render.animation.ItemAnimationFactory;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = MountainsPoem.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(Dist.CLIENT)
 public final class ClientEvents {
     private ClientEvents() {
     }

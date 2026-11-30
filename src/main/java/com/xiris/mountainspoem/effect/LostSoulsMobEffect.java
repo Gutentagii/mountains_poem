@@ -1,9 +1,7 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +12,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
 import java.util.Comparator;
 import java.util.List;
 
@@ -29,7 +26,7 @@ public class LostSoulsMobEffect extends MobEffect {
         double x = entity.getX();
         double y = entity.getY();
         double z = entity.getZ();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "souls_block")))) {
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.SOULS_BLOCK)) {
             entity.setInvisible(true);
         } else {
             final Vec3 _center = new Vec3(x, y, z);

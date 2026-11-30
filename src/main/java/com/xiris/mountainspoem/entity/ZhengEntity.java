@@ -5,9 +5,10 @@ import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -17,8 +18,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -55,7 +54,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -156,12 +154,12 @@ public class ZhengEntity extends Animal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zheng_foods")))) {
+        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(MPItemTags.ZHENG_FOODS)) {
             living.swing(InteractionHand.MAIN_HAND, true);
             living.getMainHandItem().shrink(1);
             if ((LevelAccessor) world instanceof Level _level)
                 world.playSound(null, x, y, z, MPSounds.ZHENG1.get(), SoundSource.NEUTRAL, 1, 2);
-            if (living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "disgusting_foods")))) {
+            if (living.getMainHandItem().is(MPItemTags.DISGUSTING_FOODS)) {
                 if ((LevelAccessor) world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.SPIT, x, y, z, 5, 2, 3, 2, 1);
                 if (Math.random() < 0.7) {
@@ -200,7 +198,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
         final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound)
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "big_cat"))))
+            if (entityiterator.getType().is(MPEntityTypeTags.BIG_CAT))
                 if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
                     _entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 2));
                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 2));

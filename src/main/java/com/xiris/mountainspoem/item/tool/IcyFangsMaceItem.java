@@ -5,9 +5,8 @@ import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -72,7 +71,7 @@ public class IcyFangsMaceItem extends SwordItem {
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(MPParticleTypes.ICE.get(), x, y, z, 5, 1, 1, 1, 1);
         }
-        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "skeletons")))) {
+        if (entity.getType().is(EntityTypeTags.SKELETONS)) {
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), 5);
             if (world instanceof ServerLevel _level) {
                 Entity entityToSpawn = MPEntities.SOUL_SHARD.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
@@ -80,7 +79,7 @@ public class IcyFangsMaceItem extends SwordItem {
                     entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
             }
         }
-        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "freeze_hurts_extra_types"))))
+        if (entity.getType().is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES))
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), 5);
         entity.setTicksFrozen(300);
         entity.setDeltaMovement(new Vec3(0, 0.6, 0));

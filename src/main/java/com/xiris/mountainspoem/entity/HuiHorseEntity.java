@@ -5,10 +5,10 @@ import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,9 +18,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -57,7 +56,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Objects;
 
 public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
@@ -233,7 +231,7 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "hun_food")))) {
+        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(MPItemTags.HUN_FOOD)) {
             if ((Entity) sourceentity instanceof LivingEntity _entity)
                 _entity.swing(InteractionHand.MAIN_HAND, true);
             if ((LevelAccessor) world instanceof Level _level)
@@ -246,7 +244,7 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
                 huiHorse.setAnimation("find");
             }
             if (Math.random() < 0.4) {
-                if (world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("minecraft", "is_jungle")))) {
+                if (world.getBiome(BlockPos.containing(x, y, z)).is(BiomeTags.IS_JUNGLE)) {
                     if (!world.isClientSide() && world.getServer() != null) {
                         BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
                         for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/hun_jungle"))

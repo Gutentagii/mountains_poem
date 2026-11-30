@@ -13,7 +13,7 @@
       "item": "minecraft:water_bucket"
     },
     "c": {
-      "tag": "forge:crops/rice"
+      "tag": "mountains_poem:crops/rice"
     }
   },
   "result": {

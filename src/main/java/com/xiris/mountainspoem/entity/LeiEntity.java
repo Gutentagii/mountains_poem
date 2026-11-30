@@ -3,6 +3,7 @@ package com.xiris.mountainspoem.entity;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -14,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -45,6 +45,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -58,7 +59,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import java.util.Objects;
 
 public class LeiEntity extends TamableAnimal implements GeoEntity {
@@ -165,7 +165,6 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-
     private void dropLoot(ServerLevel level, double x, double y, double z, String path) {
         ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
@@ -253,7 +252,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         Level world = this.level();
 
         // 喂食
-        if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_foods")))) {
+        if (sourceentity.getMainHandItem().is(MPItemTags.LEI_FOODS)) {
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             sourceentity.getMainHandItem().shrink(1);
 
@@ -276,7 +275,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
         // 剪毛 1
         if ((this.getTexture().equals("lei_lion") || this.getTexture().equals("lei_lion_2"))) {
-            if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "shears")))) {
+            if (sourceentity.getMainHandItem().is(Tags.Items.SHEARS)) {
                 sourceentity.swing(InteractionHand.MAIN_HAND, true);
                 ItemStack stack = sourceentity.getMainHandItem();
                 if (stack.hurt(1, RandomSource.create(), null)) {
@@ -298,7 +297,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
         // 剪毛 2
         if ((this.getTexture().equals("lei_lion_4") || this.getTexture().equals("lei_lion_5"))) {
-            if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "shears")))) {
+            if (sourceentity.getMainHandItem().is(Tags.Items.SHEARS)) {
                 sourceentity.swing(InteractionHand.MAIN_HAND, true);
                 ItemStack stack = sourceentity.getMainHandItem();
                 if (stack.hurt(1, RandomSource.create(), null)) {

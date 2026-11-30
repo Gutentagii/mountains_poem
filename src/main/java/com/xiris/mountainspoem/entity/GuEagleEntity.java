@@ -32,7 +32,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -301,17 +300,10 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        LevelAccessor world = this.level();
-        if ((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.isBaby() && !this.onGround())
-            if (Math.random() < 0.2)
-                for (int index0 = 0; index0 < 5; index0++)
-                    if ((Entity) this instanceof GuEagleEntity eagle)
-                        eagle.setAnimation("play");
-        if (this.onGround() && world.getLevelData().isThundering())
-            if (Math.random() < 0.21)
-                for (int i = 0; i < 5; i++)
-                    if ((Entity) this instanceof GuEagleEntity eagle)
-                        eagle.setAnimation("dance");
+        if (this.isBaby() && !this.onGround() && Math.random() < 0.2)
+            this.setAnimation("play");
+        if (this.onGround() && this.level().getLevelData().isThundering() && Math.random() < 0.21)
+            this.setAnimation("dance");
         this.refreshDimensions();
     }
 

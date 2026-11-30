@@ -4,6 +4,7 @@ import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.nbt.CompoundTag;
@@ -14,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -51,7 +51,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import javax.annotation.Nullable;
 
 public class XuanTortoiseEntity extends Animal implements GeoEntity {
@@ -185,7 +184,7 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "crimson_food")))) {
+        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(MPItemTags.CRIMSON_FOOD)) {
             living.getMainHandItem().shrink(1);
             if (entity instanceof LivingEntity _entity) {
                 _entity.swing(InteractionHand.MAIN_HAND, true);

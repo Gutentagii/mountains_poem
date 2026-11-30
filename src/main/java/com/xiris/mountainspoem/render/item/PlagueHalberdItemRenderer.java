@@ -12,9 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
-import java.util.HashSet;
-import java.util.Set;
-
 public class PlagueHalberdItemRenderer extends GeoItemRenderer<PlagueHalberdItem> {
     public PlagueHalberdItemRenderer() {
         super(new PlagueHalberdItemModel());
@@ -25,14 +22,11 @@ public class PlagueHalberdItemRenderer extends GeoItemRenderer<PlagueHalberdItem
         return RenderType.entityTranslucent(this.getTextureLocation(animatable));
     }
 
-    private static final float SCALE_RECIPROCAL = 1.0f / 16.0f;
     protected boolean renderArms = false;
     protected MultiBufferSource currentBuffer;
     protected RenderType renderType;
     public ItemDisplayContext transformType;
     protected PlagueHalberdItem animatable;
-    private final Set<String> hiddenBones = new HashSet<>();
-    private final Set<String> suppressedBones = new HashSet<>();
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext transformType, PoseStack matrixStack, MultiBufferSource bufferIn, int combinedLightIn, int p_239207_6_) {

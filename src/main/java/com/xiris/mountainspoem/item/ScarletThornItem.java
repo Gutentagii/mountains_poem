@@ -4,10 +4,10 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEnchantments;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -48,7 +48,7 @@ public class ScarletThornItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         if (EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.TIGHT.get(), ((Entity) entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.CHEST) : ItemStack.EMPTY)) == 0
-                && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_thorns_crossable")))) {
+                && !entity.getType().is(MPEntityTypeTags.UNDER_THORNS_CROSSABLE)) {
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_thorn_stung")))), 1);
         }
         return retval;
@@ -59,7 +59,7 @@ public class ScarletThornItem extends Item {
         boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
         if (EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.TIGHT.get(), ((Entity) entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.CHEST) : ItemStack.EMPTY)) == 0
-                && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_thorns_crossable")))) {
+                && !entity.getType().is(MPEntityTypeTags.UNDER_THORNS_CROSSABLE)) {
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_thorn_stung")))), 1);
         }
         return retval;

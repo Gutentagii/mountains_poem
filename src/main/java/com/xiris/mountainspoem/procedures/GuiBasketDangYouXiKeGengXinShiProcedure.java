@@ -1,8 +1,7 @@
 package com.xiris.mountainspoem.procedures;
 
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LevelAccessor;
@@ -10,7 +9,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
-
 import java.util.concurrent.atomic.AtomicReference;
 
 public class GuiBasketDangYouXiKeGengXinShiProcedure {
@@ -48,7 +46,7 @@ public class GuiBasketDangYouXiKeGengXinShiProcedure {
                         _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
                     return _retval.get();
                 }
-            }.getItemStack(world, BlockPos.containing(x, y, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "the_rice")))) {
+            }.getItemStack(world, BlockPos.containing(x, y, z), 0)).is(MPItemTags.THE_RICE)) {
                 {
                     int _value = 2;
                     BlockPos _pos = BlockPos.containing(x, y, z);

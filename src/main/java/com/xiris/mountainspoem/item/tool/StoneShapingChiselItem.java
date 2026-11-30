@@ -1,6 +1,5 @@
 package com.xiris.mountainspoem.item.tool;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +37,7 @@ public class StoneShapingChiselItem extends ChiselItem {
 
             @Override
             public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "stone_tool_materials")));
+                return Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
             }
         }, 1, -2.4f, new Item.Properties());
     }

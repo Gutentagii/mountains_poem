@@ -7,7 +7,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber
 public final class Timeout {
     private static final CopyOnWriteArrayList<Timeout> TIMEOUTS = new CopyOnWriteArrayList<>();
     private final int waitTicks;

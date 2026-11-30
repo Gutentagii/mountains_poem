@@ -1,11 +1,10 @@
 package com.xiris.mountainspoem.enchantment;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraftforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
 
 public class SoulStrengthEnchantment extends Enchantment {
@@ -15,7 +14,7 @@ public class SoulStrengthEnchantment extends Enchantment {
 
     @Override
     public boolean canApplyAtEnchantingTable(@NotNull ItemStack stack) {
-        return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "armors/boots")));
+        return stack.is(Tags.Items.ARMORS_BOOTS);
     }
 
     @Override

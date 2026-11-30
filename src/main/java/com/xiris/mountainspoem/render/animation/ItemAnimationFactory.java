@@ -1,4 +1,4 @@
-package com.xiris.mountainspoem.render.misc;
+package com.xiris.mountainspoem.render.animation;
 
 import com.xiris.mountainspoem.item.tool.PlagueHalberdItem;
 import net.minecraft.world.entity.player.Player;

@@ -3,11 +3,11 @@ package com.xiris.mountainspoem.event.handler;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.item.block.TheUnderPortalBlock;
 import com.xiris.mountainspoem.registry.*;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import com.xiris.mountainspoem.screen.menu.ZunBottlesMenu;
-import com.xiris.mountainspoem.util.BlockStateUtil;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
@@ -41,14 +40,13 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber
 public class ServerEvents {
     private static Block HaveBlock(Block original) {
         if (original == MPBlocks.JIANG_LOG.get()) return MPBlocks.STRIPPED_JIANG_LOG.get();
@@ -93,7 +91,7 @@ public class ServerEvents {
 
         if (world.getBlockState(pos).is(BlockTags.CONVERTABLE_TO_MUD) && stack.getItem() == MPItems.WATER_COPPER_JUE.get()) {
             stack.shrink(1);
-            world.setBlock(pos, BlockStateUtil.copyWithBlock(world.getBlockState(pos), Blocks.MUD), 3);
+            world.setBlock(pos, Blocks.MUD.defaultBlockState(), 3);
             player.getInventory().placeItemBackInInventory(new ItemStack(MPItems.COPPER_JUE.get()));
             player.swing(InteractionHand.MAIN_HAND, true);
             event.setCanceled(true);
@@ -125,11 +123,9 @@ public class ServerEvents {
             world.setBlock(pos, Blocks.DIRT.defaultBlockState(), 3);
             if (world instanceof ServerLevel _level)
                 _level.addFreshEntity(new ItemEntity(_level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.WHEAT_SEEDS)));
-            if (!player.isCreative()) {
-                if (stack.hurt(1, RandomSource.create(), null)) {
-                    stack.shrink(1);
-                    stack.setDamageValue(0);
-                }
+            if (!player.isCreative() && stack.hurt(1, RandomSource.create(), null)) {
+                stack.shrink(1);
+                stack.setDamageValue(0);
             }
             player.swing(InteractionHand.MAIN_HAND, true);
             event.setCanceled(true);
@@ -138,11 +134,9 @@ public class ServerEvents {
 
         if (stack.getItem() instanceof HoeItem && world.getBlockState(pos).is(MPBlocks.LUSH_GRASS_BLOCK.get())) {
             world.setBlock(pos, MPBlocks.LUSH_DIRT.get().defaultBlockState(), 3);
-            if (!player.isCreative()) {
-                if (stack.hurt(1, RandomSource.create(), null)) {
-                    stack.shrink(1);
-                    stack.setDamageValue(0);
-                }
+            if (!player.isCreative() && stack.hurt(1, RandomSource.create(), null)) {
+                stack.shrink(1);
+                stack.setDamageValue(0);
             }
             player.swing(InteractionHand.MAIN_HAND, true);
             event.setCanceled(true);
@@ -203,7 +197,7 @@ public class ServerEvents {
             return;
         }
 
-        if (!player.isShiftKeyDown() && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zun_bottle"))) && player instanceof ServerPlayer) {
+        if (!player.isShiftKeyDown() && world.getBlockState(pos).is(MPBlockTags.ZUN_BOTTLE) && player instanceof ServerPlayer) {
             player.openMenu(new MenuProvider() {
                 @Override
                 public @NotNull Component getDisplayName() {
@@ -232,8 +226,8 @@ public class ServerEvents {
                     .stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
             for (Entity entityiterator : _entfound)
                 if ((entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null) == damagesource.getEntity()
-                        && entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "water_horse"))))
-                    if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "water_horse"))))
+                        && entityiterator.getType().is(MPEntityTypeTags.WATER_HORSE))
+                    if (!entity.getType().is(MPEntityTypeTags.WATER_HORSE))
                         if (entityiterator instanceof Mob _entity)
                             _entity.setTarget(entity);
         }
@@ -276,9 +270,9 @@ public class ServerEvents {
         Vec3 pos = entity.position();
 
         Map<Predicate<EntityType<?>>, Item> itemMap = new LinkedHashMap<>();
-        itemMap.put(type -> type.is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "chicken"))), MPItems.ENGRAVED_XUAN_SHELLS_CHICKEN.get());
-        itemMap.put(type -> type.is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "piglin"))), MPItems.ENGRAVED_XUAN_SHELLS_PIGLIN.get());
-        itemMap.put(type -> type.is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "ender_dragon"))), MPItems.ENGRAVED_XUAN_SHELLS_ENDER_DRAGON.get());
+        itemMap.put(type -> type.is(MPEntityTypeTags.CHICKEN), MPItems.ENGRAVED_XUAN_SHELLS_CHICKEN.get());
+        itemMap.put(type -> type.is(MPEntityTypeTags.PIGLIN), MPItems.ENGRAVED_XUAN_SHELLS_PIGLIN.get());
+        itemMap.put(type -> type.is(MPEntityTypeTags.ENDER_DRAGON), MPItems.ENGRAVED_XUAN_SHELLS_ENDER_DRAGON.get());
         itemMap.put(type -> type == MPEntities.LEI.get(), MPItems.ENGRAVED_XUAN_SHELLS_LEI.get());
         itemMap.put(type -> type == MPEntities.LONG_CHI.get(), MPItems.ENGRAVED_XUAN_SHELLS_LONG_CHI.get());
         itemMap.put(type -> type == MPEntities.ZHENG.get(), MPItems.ENGRAVED_XUAN_SHELLS_ZHENG.get());
@@ -305,7 +299,7 @@ public class ServerEvents {
             }
         }
 
-        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "milkable")))) {
+        if (entity.getType().is(MPEntityTypeTags.MILKABLE)) {
             if (player.getMainHandItem().getItem() == MPItems.COPPER_JUE.get()) {
                 player.getMainHandItem().shrink(1);
                 player.getInventory().placeItemBackInInventory(new ItemStack(MPItems.MILK_COPPER_JUE.get()));
@@ -318,7 +312,7 @@ public class ServerEvents {
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
         LivingEntity living = event.getEntity();
-        if (living.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "ghosts")))) {
+        if (living.getType().is(MPEntityTypeTags.GHOSTS)) {
             if (living.level() instanceof ServerLevel _level && _level.random.nextFloat() < 0.55F)
                 MPEntities.SOUL_SHARD.get().spawn(_level, living.blockPosition(), MobSpawnType.MOB_SUMMONED);
         }

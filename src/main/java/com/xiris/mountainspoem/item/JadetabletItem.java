@@ -1,14 +1,12 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -56,7 +54,7 @@ public class JadetabletItem extends Item {
                     this.hurtItem(itemstack, _livEnt);
                 }
 
-                if (_livEnt.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "combat_xuan_shells")))) {
+                if (_livEnt.getOffhandItem().is(MPItemTags.COMBAT_XUAN_SHELLS)) {
                     if (world.isClientSide())
                         Minecraft.getInstance().gameRenderer.displayItemActivation(_livEnt.getOffhandItem());
                     _livEnt.getOffhandItem().shrink(1);

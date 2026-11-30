@@ -1,14 +1,11 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEnchantments;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -49,12 +46,12 @@ public class SanguineSandBlock extends Block {
         super.entityInside(blockstate, world, pos, entity);
         if (entity instanceof LivingEntity living)
             if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == MPItems.XUAN_HELMET_HELMET.get()
-                    || living.getItemBySlot(EquipmentSlot.HEAD).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.LEGS).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.CHEST).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.FEET).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
+                    || living.getItemBySlot(EquipmentSlot.HEAD).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.LEGS).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.CHEST).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.FEET).is(MPItemTags.UNDER_IRON_ARMORS)
                     || EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.SOUL_STRENGTH.get(), living.getItemBySlot(EquipmentSlot.FEET)) != 0
-                    || entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_sand_walkable")))) {
+                    || entity.getType().is(MPEntityTypeTags.SANGUINE_SAND_WALKABLE)) {
                 if (entity instanceof Mob _entity)
                     _entity.getNavigation().moveTo(pos.getX(), pos.getY(), pos.getZ(), 3);
             } else if (!living.level().isClientSide()) {
@@ -68,12 +65,12 @@ public class SanguineSandBlock extends Block {
         super.stepOn(world, pos, blockstate, entity);
         if (entity instanceof LivingEntity living)
             if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == MPItems.XUAN_HELMET_HELMET.get()
-                    || living.getItemBySlot(EquipmentSlot.HEAD).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.LEGS).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.CHEST).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
-                    || living.getItemBySlot(EquipmentSlot.FEET).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_iron_armors")))
+                    || living.getItemBySlot(EquipmentSlot.HEAD).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.LEGS).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.CHEST).is(MPItemTags.UNDER_IRON_ARMORS)
+                    || living.getItemBySlot(EquipmentSlot.FEET).is(MPItemTags.UNDER_IRON_ARMORS)
                     || EnchantmentHelper.getItemEnchantmentLevel(MPEnchantments.SOUL_STRENGTH.get(), living.getItemBySlot(EquipmentSlot.FEET)) != 0
-                    || entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_sand_walkable")))) {
+                    || entity.getType().is(MPEntityTypeTags.SANGUINE_SAND_WALKABLE)) {
                 if (entity instanceof Mob _entity)
                     _entity.getNavigation().moveTo(pos.getX(), pos.getY(), pos.getZ(), 3);
             } else if (!living.level().isClientSide()) {

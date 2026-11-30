@@ -1,7 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.registry.MPBlocks;
-import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -27,12 +26,12 @@ public class LushMobEffect extends MobEffect {
         BlockPos pos = BlockPos.containing(entity.getX(), entity.getY(), entity.getZ());
         if ((world.getBlockState(pos)).getBlock() == Blocks.DIRT) {
             if (world.getBiome(pos).is(ResourceLocation.fromNamespaceAndPath("minecraft", "mushroom_fields")))
-                BlockStateUtil.replaceBlock(world, pos, Blocks.MYCELIUM, true);
+                world.setBlock(pos, Blocks.MYCELIUM.defaultBlockState(), 3);
             else
-                BlockStateUtil.replaceBlock(world, pos, Blocks.GRASS_BLOCK, true);
+                world.setBlock(pos, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
         }
         if ((world.getBlockState(pos)).getBlock() == MPBlocks.LUSH_DIRT.get())
-            BlockStateUtil.replaceBlock(world, pos, MPBlocks.LUSH_GRASS_BLOCK.get(), true);
+            world.setBlock(pos, MPBlocks.LUSH_GRASS_BLOCK.get().defaultBlockState(), 3);
         if (entity.onGround() && entity.isShiftKeyDown()) {
             if ((world.getBlockState(pos.above())).getBlock() instanceof BonemealableBlock) {
                 if (world instanceof Level _level) {
@@ -42,7 +41,7 @@ public class LushMobEffect extends MobEffect {
                             _level.levelEvent(2005, _bp, 0);
 
                 }
-            } else if ((world.getBlockState(pos)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "dirt"))))
+            } else if ((world.getBlockState(pos)).is(BlockTags.DIRT))
                 if (world instanceof Level _level)
                     if (BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), _level, pos) || BoneMealItem.growWaterPlant(new ItemStack(Items.BONE_MEAL), _level, pos, null))
                         if (!_level.isClientSide())

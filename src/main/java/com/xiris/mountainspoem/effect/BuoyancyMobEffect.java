@@ -1,9 +1,8 @@
 package com.xiris.mountainspoem.effect;
 
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
 import com.xiris.mountainspoem.util.Timeout;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +17,7 @@ public class BuoyancyMobEffect extends MobEffect {
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
         LevelAccessor world = entity.level();
-        if ((world.getFluidState(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())).createLegacyBlock()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))) {
+        if ((world.getFluidState(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ())).createLegacyBlock()).is(MPBlockTags.WATER_BLOCK)) {
             Timeout.create(20, () -> entity.setDeltaMovement(new Vec3(0, 1, 0)));
         }
     }

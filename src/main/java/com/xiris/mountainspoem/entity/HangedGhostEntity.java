@@ -1,17 +1,15 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPMobEffects;
-import net.minecraft.core.registries.Registries;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -268,10 +266,10 @@ public class HangedGhostEntity extends Monster implements RangedAttackMob, GeoEn
         final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(15 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound)
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "powerful_mobs")))
-                    || (entityiterator instanceof LivingEntity _entUseItem1 ? _entUseItem1.getUseItem() : ItemStack.EMPTY).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "powerful_item"))))
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MPMobEffects.CRAZY.get(), 60, 1));
+            if (entityiterator.getType().is(MPEntityTypeTags.POWERFUL_MOBS)
+                    || (entityiterator instanceof LivingEntity _entUseItem1 ? _entUseItem1.getUseItem() : ItemStack.EMPTY).is(MPItemTags.POWERFUL_ITEM))
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(MPMobEffects.CRAZY.get(), 60, 1));
         this.refreshDimensions();
     }
 

@@ -1,8 +1,6 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.MountainsPoem;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,7 +29,7 @@ public class SanguineItemBrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isIngredient(@NotNull ItemStack ingredient) {
-        return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_plants_item"))).test(ingredient);
+        return Ingredient.of(MPItemTags.SANGUINE_PLANTS_ITEM).test(ingredient);
     }
 
     @Override

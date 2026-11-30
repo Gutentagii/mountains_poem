@@ -2,6 +2,7 @@ package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -11,7 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -208,7 +208,7 @@ public class ZhiEntity extends TamableAnimal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if (entity instanceof ZhiEntity zhi && zhi.getTexture().equals("zhi") && (Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhi_foods")))) {
+        if (entity instanceof ZhiEntity zhi && zhi.getTexture().equals("zhi") && (Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(MPItemTags.ZHI_FOODS)) {
             if (zhi.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
                 if (zhi.hasEffect(MobEffects.BLINDNESS)) {
                     living.swing(InteractionHand.MAIN_HAND, true);

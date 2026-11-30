@@ -33,9 +33,9 @@ public class PestilenceMobEffect extends MobEffect {
         LevelAccessor world = entity.level();
         entity.setAirSupply((int) (entity.getAirSupply() - 0.5));
         entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 1);
-        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MPMobEffects.DEHYDRATION.get(), 1, 1));
-            _entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1, 1));
+        if (!entity.level().isClientSide()) {
+            entity.addEffect(new MobEffectInstance(MPMobEffects.DEHYDRATION.get(), 1, 1));
+            entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1, 1));
         }
     }
 

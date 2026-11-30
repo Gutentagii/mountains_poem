@@ -2,13 +2,14 @@ package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -30,7 +31,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
@@ -75,10 +75,10 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
         super.onHitEntity(entityHitResult);
         LevelAccessor world = this.level();
         Entity entity = entityHitResult.getEntity();
-        if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "stone_damage_immune")))) {
+        if (!entity.getType().is(MPEntityTypeTags.STONE_DAMAGE_IMMUNE)) {
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "stone_throw")))),
                     Mth.nextInt(RandomSource.create(), 1, 3));
-            if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "skeletons")))) {
+            if (entity.getType().is(EntityTypeTags.SKELETONS)) {
                 if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
                     _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 2));
@@ -94,7 +94,7 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
         double x = blockHitResult.getBlockPos().getX();
         double y = blockHitResult.getBlockPos().getY();
         double z = blockHitResult.getBlockPos().getZ();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fragile_block"))))
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(MPBlockTags.FRAGILE_BLOCK))
             if (Math.random() < 0.3)
                 world.destroyBlock(BlockPos.containing(x, y, z), false);
     }
