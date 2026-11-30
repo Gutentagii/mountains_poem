@@ -6,8 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -27,50 +25,16 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 
 public abstract class AoYinFurCoatArmorItem extends ArmorItem {
     public AoYinFurCoatArmorItem(Type type, Properties properties) {
-        super(new ArmorMaterial() {
-            @Override
-            public int getDurabilityForType(@NotNull Type type) {
-                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 40;
-            }
-
-            @Override
-            public int getDefenseForType(@NotNull Type type) {
-                return new int[]{4, 9, 8, 3}[type.getSlot().getIndex()];
-            }
-
-            @Override
-            public int getEnchantmentValue() {
-                return 22;
-            }
-
-            @Override
-            public @NotNull SoundEvent getEquipSound() {
-                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit")));
-            }
-
-            @Override
-            public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
-            }
-
-            @Override
-            public @NotNull String getName() {
-                return "ao_yin_fur_coat";
-            }
-
-            @Override
-            public float getToughness() {
-                return 2f;
-            }
-
-            @Override
-            public float getKnockbackResistance() {
-                return 1f;
-            }
-        }, type, properties);
+        super(new MPArmorMaterial("ao_yin_fur_coat", 40, 4, 9, 8, 3)
+                .enchantmentValue(22)
+                .repair(() -> Ingredient.of(MPItems.BLOODCOPPERPLATE.get()))
+                .equipSound(() -> Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit"))))
+                .toughness(2F)
+                .knockbackResistance(1F), type, properties);
     }
 
     public static class Chestplate extends UnderIrontItem {

@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -44,11 +45,10 @@ import java.util.function.Consumer;
 
 public class PlagueHalberdItem extends Item implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    public String animationprocedure = "empty";
-    public static ItemDisplayContext transformType;
 
     public PlagueHalberdItem() {
         super(new Item.Properties().durability(900).fireResistant().rarity(Rarity.RARE));
+        SingletonGeoAnimatable.registerSyncedAnimatable(this);
     }
 
     @Override
@@ -75,47 +75,13 @@ public class PlagueHalberdItem extends Item implements GeoItem {
         });
     }
 
-    public void getTransformType(ItemDisplayContext type) {
-        transformType = type;
-    }
-
-    private PlayState idlePredicate(AnimationState event) {
-        if (transformType != null) {
-            if (this.animationprocedure.equals("empty")) {
-                event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));
-                return PlayState.CONTINUE;
-            }
-        }
-        return PlayState.STOP;
-    }
-
-    String prevAnim = "empty";
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (transformType != null) {
-            if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(this.prevAnim) && !this.animationprocedure.equals("empty"))) {
-                if (!this.animationprocedure.equals(this.prevAnim))
-                    event.getController().forceAnimationReset();
-                event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-                if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                    this.animationprocedure = "empty";
-                    event.getController().forceAnimationReset();
-                }
-            } else if (this.animationprocedure.equals("empty")) {
-                this.prevAnim = "empty";
-                return PlayState.STOP;
-            }
-        }
-        this.prevAnim = this.animationprocedure;
-        return PlayState.CONTINUE;
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        AnimationController procedureController = new AnimationController(this, "procedureController", 0, this::procedurePredicate);
-        data.add(procedureController);
-        AnimationController idleController = new AnimationController(this, "idleController", 0, this::idlePredicate);
-        data.add(idleController);
+        // idle 先注册、procedure 后注册：同一根骨头的姿态由后注册的控制器覆盖
+        data.add(new AnimationController<>(this, "idleController", 0,
+                state -> state.setAndContinue(RawAnimation.begin().thenLoop("idle"))));
+        data.add(new AnimationController<>(this, "procedureController", 0, state -> PlayState.CONTINUE)
+                .triggerableAnim("attack", RawAnimation.begin().thenPlay("attack")));
     }
 
     @Override
@@ -184,8 +150,8 @@ public class PlagueHalberdItem extends Item implements GeoItem {
                 projectileLevel.addFreshEntity(_entityToSpawn);
             }
             entity.getCooldowns().addCooldown(entity.getMainHandItem().getItem(), 10);
-            if (itemstack.getItem() instanceof PlagueHalberdItem)
-                itemstack.getOrCreateTag().putString("geckoAnim", "attack");
+            if (!projectileLevel.isClientSide() && itemstack.getItem() instanceof PlagueHalberdItem)
+                this.triggerAnim(entity, GeoItem.getOrAssignId(itemstack, (ServerLevel) projectileLevel), "procedureController", "attack");
             entity.swing(InteractionHand.MAIN_HAND, true);
             world.playSound(null, x1, y1, z1, MPSounds.FEI_BULL_STEP.get(), SoundSource.NEUTRAL, 2, 1);
             if (entity.getOffhandItem().is(MPItemTags.LUCKY_TOOLS)) {

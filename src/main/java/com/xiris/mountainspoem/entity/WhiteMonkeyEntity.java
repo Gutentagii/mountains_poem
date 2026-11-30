@@ -56,13 +56,11 @@ import java.util.List;
 
 public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public WhiteMonkeyEntity(EntityType<WhiteMonkeyEntity> type, Level world) {
         super(type, world);
@@ -78,7 +76,6 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "white_ape");
     }
 
@@ -145,7 +142,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     public void thunderHit(@NotNull ServerLevel serverWorld, @NotNull LightningBolt lightningBolt) {
         super.thunderHit(serverWorld, lightningBolt);
         if ((Entity) this instanceof WhiteMonkeyEntity monkey)
-            monkey.setAnimation("hurt");
+            monkey.triggerAnim("procedure", "hurt");
     }
 
     @Override
@@ -170,7 +167,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                 }
 
                 if (allies.size() <= 1 && this.getHealth() <= 10.0F) {
-                    this.animationprocedure = "play";
+                    this.triggerAnim("procedure", "play");
 
                     List<WhiteMonkeyEntity> farAllies = serverLevel.getEntitiesOfClass(WhiteMonkeyEntity.class, this.getBoundingBox().inflate(100));
                     for (WhiteMonkeyEntity monkey : farAllies) {
@@ -229,15 +226,6 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     @Override
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof WhiteMonkeyEntity monkey && monkey.isBaby())
-            switch (monkey.animationprocedure) {
-                case "idle" -> monkey.setAnimation("idle2");
-                case "attack" -> monkey.setAnimation("attack2");
-                case "walk" -> monkey.setAnimation("walk2");
-                case "sprint" -> monkey.setAnimation("sprint2");
-                case "dead" -> monkey.setAnimation("dead2");
-                case "swim" -> monkey.setAnimation("swim2");
-            }
         return retval;
     }
 
@@ -289,13 +277,8 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             }
         }
 
-        if (world.getLevelData().isRaining() && Math.random() < 0.1 && this.isBaby() && this.isInWaterRainOrBubble()) {
-            for (int i = 0; i < 10; i++)
-                this.setAnimation("play");
-        }
-
-        if (this.isSprinting())
-            this.setAnimation("sprint");
+        if (world.getLevelData().isRaining() && this.isBaby() && this.isInWaterRainOrBubble())
+            this.triggerAnim("procedure", "play");
 
         this.refreshDimensions();
     }
@@ -316,7 +299,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
 
     private void Pick(ServerLevel _level) {
         if (!this.level().isClientSide()) {
-            this.animationprocedure = "pick";
+            this.triggerAnim("procedure", "pick");
             BlockPos pos = this.blockPosition().below();
             BlockState state = _level.getBlockState(pos);
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, state);
@@ -408,24 +391,21 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-            ) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        ) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -446,15 +426,6 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty")) {
-            event.setAndContinue(RawAnimation.begin().thenPlay(this.animationprocedure));
-            this.animationprocedure = "empty";
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -468,19 +439,14 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("hurt", RawAnimation.begin().thenPlay("hurt"))
+                .triggerableAnim("pick", RawAnimation.begin().thenPlay("pick"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play")));
     }
 
     @Override

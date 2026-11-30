@@ -46,14 +46,12 @@ import java.util.Objects;
 public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEntity {
 
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TEMPER = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.INT);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private long lastSwing;
-    public String animationprocedure = "empty";
     private int jumpPower;
 
     public static void init() {
@@ -75,7 +73,6 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "zhong_shan");
         this.entityData.define(TEMPER, 0);
     }
@@ -289,27 +286,24 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
-                    && this.onGround() && !this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (!this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            return PlayState.STOP;
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+                && this.onGround() && !this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (!this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
         return PlayState.STOP;
     }
@@ -329,17 +323,6 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -349,23 +332,14 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         }
     }
 
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
-    }
-
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
     }
 }

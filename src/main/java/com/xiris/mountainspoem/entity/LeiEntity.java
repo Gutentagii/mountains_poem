@@ -63,13 +63,11 @@ import java.util.Objects;
 
 public class LeiEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public LeiEntity(EntityType<LeiEntity> type, Level world) {
         super(type, world);
@@ -85,7 +83,6 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "lei_lion");
     }
 
@@ -264,12 +261,12 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                 if (world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.HEART, x, y, z, 5, 3, 3, 3, 1);
                 if (Math.random() < 0.7)
-                    this.setAnimation("thanks");
+                    this.triggerAnim("procedure", "thanks");
             } else {
                 if (world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.HEART, x, y, z, 5, 3, 3, 3, 1);
                 if (Math.random() < 0.3)
-                    this.setAnimation("hello");
+                    this.triggerAnim("procedure", "hello");
             }
         }
 
@@ -282,7 +279,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                     stack.shrink(1);
                     stack.setDamageValue(0);
                 }
-                this.setAnimation("hair");
+                this.triggerAnim("procedure", "hair");
 
                 if (world instanceof ServerLevel serverWorld)
                     this.dropLoot(serverWorld, x, y, z, "lei_hair_1");
@@ -304,7 +301,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                     stack.shrink(1);
                     stack.setDamageValue(0);
                 }
-                this.setAnimation("hair");
+                this.triggerAnim("procedure", "hair");
 
                 if (world instanceof ServerLevel serverWorld)
                     this.dropLoot(serverWorld, x, y, z, "lei_hair_2");
@@ -333,7 +330,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         }
         if (Math.random() < 0.3) {
             if (entity instanceof LeiEntity lei)
-                lei.setAnimation("play");
+                lei.triggerAnim("procedure", "play");
             if (world instanceof Level _level && !_level.isClientSide())
                 _level.playSound(null, this.getX(), this.getY(), this.getZ(), MPSounds.LEI.get(), SoundSource.NEUTRAL, 1, 1);
         }
@@ -342,33 +339,6 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        LevelAccessor world = this.level();
-
-        if (this.animationprocedure.equals("idle")) {
-            if (Math.random() < 0.2)
-                this.setAnimation("play");
-            if (Math.random() < 0.2 && !(world instanceof Level _lvl2 && _lvl2.isDay()))
-                this.setAnimation("hello");
-            if (this.isSprinting())
-                this.setAnimation("sprint");
-            if (this.getTexture().equals("lei_lion_5") || this.getTexture().equals("lei_lion_2")) {
-                this.setHealth(this.getMaxHealth() + 10);
-                if (!world.isClientSide())
-                    this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3, 2, false, false));
-            }
-            if (this.isInWater()) {
-                if (this.getTexture().equals("lei_lion_2"))
-                    this.setTexture("lei_lion");
-                if (this.getTexture().equals("lei_lion_5"))
-                    this.setTexture("lei_lion_4");
-            }
-            if (Math.random() < 0.01) {
-                if (this.getTexture().equals("lei_lion_6") && Math.random() < 0.6)
-                    this.setTexture("lei_lion_4");
-                if (this.getTexture().equals("lei_lion_3") && Math.random() < 0.6)
-                    this.setTexture("lei_lion");
-            }
-        }
         this.refreshDimensions();
     }
 
@@ -411,25 +381,22 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState<?> event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState<?> event) {
@@ -450,19 +417,6 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState<?> event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -472,19 +426,15 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("hair", RawAnimation.begin().thenPlay("hair"))
+                .triggerableAnim("hello", RawAnimation.begin().thenPlay("hello"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play"))
+                .triggerableAnim("thanks", RawAnimation.begin().thenPlay("thanks")));
     }
 
     @Override

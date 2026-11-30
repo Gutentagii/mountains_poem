@@ -39,13 +39,11 @@ import java.util.Objects;
 
 public class ImperialExaminationGhostEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ImperialExaminationGhostEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ImperialExaminationGhostEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ImperialExaminationGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public ImperialExaminationGhostEntity(EntityType<ImperialExaminationGhostEntity> type, Level world) {
         super(type, world);
@@ -61,7 +59,6 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "imperial_examination_ghost");
     }
 
@@ -153,7 +150,7 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
         LevelAccessor world = this.level();
         if ((world.getBlockState(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z))).is(MPBlockTags.BOOKSHELF)) {
             if ((Entity) this instanceof ImperialExaminationGhostEntity ghost)
-                ghost.setAnimation("wave");
+                ghost.triggerAnim("procedure", "wave");
             world.destroyBlock(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z), false);
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(MPParticleTypes.MAGIC.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
@@ -184,25 +181,22 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (!this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (!this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -223,19 +217,6 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -245,19 +226,12 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("wave", RawAnimation.begin().thenPlay("wave")));
     }
 
     @Override

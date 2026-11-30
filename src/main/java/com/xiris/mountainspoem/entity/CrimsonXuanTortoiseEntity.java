@@ -51,13 +51,11 @@ import java.util.Objects;
 
 public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public CrimsonXuanTortoiseEntity(EntityType<CrimsonXuanTortoiseEntity> type, Level world) {
         super(type, world);
@@ -75,7 +73,6 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "crimson_xuan_tortoise");
     }
 
@@ -254,21 +251,18 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-                    && !this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+                && !this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -289,25 +283,6 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         return PlayState.CONTINUE;
     }
 
-    String prevAnim = "empty";
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(this.prevAnim) && !this.animationprocedure.equals("empty"))) {
-            if (!this.animationprocedure.equals(this.prevAnim))
-                event.getController().forceAnimationReset();
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            this.prevAnim = "empty";
-            return PlayState.STOP;
-        }
-        this.prevAnim = this.animationprocedure;
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -317,19 +292,10 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override

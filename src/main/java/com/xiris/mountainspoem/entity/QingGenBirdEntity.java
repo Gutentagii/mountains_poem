@@ -58,13 +58,11 @@ import java.util.List;
 
 public class QingGenBirdEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(QingGenBirdEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(QingGenBirdEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(QingGenBirdEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public QingGenBirdEntity(EntityType<QingGenBirdEntity> type, Level world) {
         super(type, world);
@@ -81,7 +79,6 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "qingen");
     }
 
@@ -181,7 +178,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
         if ((Entity) this instanceof QingGenBirdEntity bird)
-            bird.setAnimation("hurt");
+            bird.triggerAnim("procedure", "hurt");
         return super.hurt(source, amount);
     }
 
@@ -239,7 +236,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
             if (Math.random() < 0.7)
                 for (int i = 0; i < 8; i++) {
                     if (entity instanceof QingGenBirdEntity bird)
-                        bird.setAnimation("dance");
+                        bird.triggerAnim("procedure", "dance");
                     if ((LevelAccessor) world instanceof Level _level)
                         world.playSound(null, x, y, z, MPSounds.QINGGEN.get(), SoundSource.NEUTRAL, 1, 1.2f);
                 }
@@ -253,16 +250,15 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        if ((Entity) this instanceof QingGenBirdEntity animatable)
-            if (this.onGround())
-                animatable.setAnimation("idle");
-            else if ((this.getDisplayName().getString()).equals("haoz_daha") || (this.getDisplayName().getString()).equals("鼠大哈不哈") || (this.getDisplayName().getString()).equals("daha")
+        if (!this.onGround()) {
+            if ((this.getDisplayName().getString()).equals("haoz_daha") || (this.getDisplayName().getString()).equals("鼠大哈不哈") || (this.getDisplayName().getString()).equals("daha")
                     || (this.getDisplayName().getString()).equals("大哈"))
-                animatable.setTexture("shu_da");
+                this.setTexture("shu_da");
             else if ((this.getDisplayName().getString()).equals("blue_jay"))
-                animatable.setTexture("qingen2");
+                this.setTexture("qingen2");
             else
-                animatable.setTexture("qingen");
+                this.setTexture("qingen");
+        }
         this.refreshDimensions();
     }
 
@@ -316,34 +312,18 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-            ) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("fly"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop(""));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        ) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
         }
-        return PlayState.STOP;
-    }
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("fly"));
         }
-        return PlayState.CONTINUE;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop(""));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     @Override
@@ -355,18 +335,12 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("dance", RawAnimation.begin().thenPlay("dance"))
+                .triggerableAnim("hurt", RawAnimation.begin().thenPlay("hurt")));
     }
 
     @Override

@@ -44,13 +44,11 @@ import java.util.Objects;
 
 public class LushuhorseEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LushuhorseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(LushuhorseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LushuhorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public LushuhorseEntity(EntityType<LushuhorseEntity> type, Level world) {
         super(type, world);
@@ -66,7 +64,6 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "lushu");
     }
 
@@ -125,13 +122,6 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     @Override
     public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LushuhorseEntity _livEnt0 && _livEnt0.isBaby()) {
-            switch (_livEnt0.animationprocedure) {
-                case "idle" -> _livEnt0.setAnimation("idle2");
-                case "walk" -> _livEnt0.setAnimation("walk2");
-                case "dead" -> _livEnt0.setAnimation("dead2");
-            }
-        }
         return retval;
     }
 
@@ -151,16 +141,7 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        if ((Entity) this instanceof LushuhorseEntity animatable) {
-            if (animatable.isBaby()) animatable.setTexture("lushu2");
-            else animatable.setTexture("lushu");
-            if (Math.random() < 0.3 && animatable.animationprocedure.equals("idle"))
-                animatable.setAnimation("ear");
-            if (Math.random() > 0.7 && animatable.animationprocedure.equals("idle"))
-                animatable.setAnimation("play");
-            if (Math.random() == 0.3 && animatable.animationprocedure.equals("idle"))
-                animatable.setAnimation("hurt");
-        }
+        this.setTexture(this.isBaby() ? "lushu2" : "lushu");
         this.refreshDimensions();
     }
 
@@ -203,34 +184,18 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-            ) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        ) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
-    }
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
         }
-        return PlayState.CONTINUE;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     @Override
@@ -242,18 +207,9 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override

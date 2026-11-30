@@ -103,7 +103,7 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
                         entityiterator.hurt(damageSource, 8);
                         entityiterator.setDeltaMovement(new Vec3(0, 0.3, 0));
                     }
-                    entity.setAnimation("crash");
+                    entity.triggerAnim("procedure", "crash");
                 }
             }
         } else if (entity.isVehicle() && !entity.isTame()) {
@@ -117,7 +117,7 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
                     }
                 } else {
                     passenger.stopRiding();
-                    entity.setAnimation("play");
+                    entity.triggerAnim("procedure", "play");
                     world.playSound(null, x, y, z, SoundEvents.HORSE_ANGRY, SoundSource.NEUTRAL, 1.0F, 3.0F);
                     if (world instanceof ServerLevel) {
                         ((ServerLevel) world).sendParticles(ParticleTypes.SMOKE, x, y + 1D, z, 5, 2, 2, 2, 0);

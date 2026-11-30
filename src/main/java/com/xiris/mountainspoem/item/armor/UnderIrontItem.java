@@ -7,8 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
@@ -26,50 +24,16 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 
 public abstract class UnderIrontItem extends ArmorItem {
     public UnderIrontItem(ArmorItem.Type type, Item.Properties properties) {
-        super(new ArmorMaterial() {
-            @Override
-            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
-                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 44;
-            }
-
-            @Override
-            public int getDefenseForType(ArmorItem.@NotNull Type type) {
-                return new int[]{5, 10, 9, 4}[type.getSlot().getIndex()];
-            }
-
-            @Override
-            public int getEnchantmentValue() {
-                return 24;
-            }
-
-            @Override
-            public @NotNull SoundEvent getEquipSound() {
-                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "halberd")));
-            }
-
-            @Override
-            public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MPItems.UNDER_IRONS.get()));
-            }
-
-            @Override
-            public @NotNull String getName() {
-                return "under_iron";
-            }
-
-            @Override
-            public float getToughness() {
-                return 3f;
-            }
-
-            @Override
-            public float getKnockbackResistance() {
-                return 1f;
-            }
-        }, type, properties);
+        super(new MPArmorMaterial("under_iron", 44, 5, 10, 9, 4)
+                .enchantmentValue(24)
+                .repair(() -> Ingredient.of(MPItems.UNDER_IRONS.get()))
+                .equipSound(() -> Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "halberd"))))
+                .toughness(3F)
+                .knockbackResistance(1F), type, properties);
     }
 
     public static class Helmet extends UnderIrontItem {

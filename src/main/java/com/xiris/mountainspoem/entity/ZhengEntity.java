@@ -60,13 +60,11 @@ import java.util.Objects;
 
 public class ZhengEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ZhengEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ZhengEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ZhengEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public ZhengEntity(EntityType<ZhengEntity> type, Level world) {
         super(type, world);
@@ -82,7 +80,6 @@ public class ZhengEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "zheng1");
     }
 
@@ -163,9 +160,8 @@ public class ZhengEntity extends Animal implements GeoEntity {
                 if ((LevelAccessor) world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.SPIT, x, y, z, 5, 2, 3, 2, 1);
                 if (Math.random() < 0.7) {
-                    for (int i = 0; i < 3; i++)
-                        if (entity instanceof ZhengEntity zheng)
-                            zheng.setAnimation("spit");
+                    if (entity instanceof ZhengEntity zheng)
+                        zheng.triggerAnim("procedure", "spit");
                     if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(MPMobEffects.STRONG_ODOR.get(), 60, 1));
                 }
@@ -173,11 +169,11 @@ public class ZhengEntity extends Animal implements GeoEntity {
                 if ((LevelAccessor) world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.HEART, x, y, z, 5, 2, 3, 2, 1);
                 if (entity instanceof ZhengEntity) {
-                    ((ZhengEntity) entity).setAnimation("thanks");
+                    ((ZhengEntity) entity).triggerAnim("procedure", "thanks");
                 }
             }
         }
-        if (entity instanceof LivingEntity _livEnt13 && _livEnt13.hasEffect(MPMobEffects.STRONG_ODOR.get()) && (((ZhengEntity) entity).animationprocedure).equals("spit")) {
+        if (entity instanceof LivingEntity _livEnt13 && _livEnt13.hasEffect(MPMobEffects.STRONG_ODOR.get())) {
             if ((Entity) sourceentity instanceof LivingEntity _livEnt && _livEnt.getMainHandItem().getItem() == Items.GLASS_BOTTLE) {
                 if ((Entity) sourceentity instanceof LivingEntity _entity)
                     _entity.swing(InteractionHand.MAIN_HAND, true);
@@ -245,21 +241,18 @@ public class ZhengEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-            ) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        ) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -280,19 +273,6 @@ public class ZhengEntity extends Animal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -302,19 +282,13 @@ public class ZhengEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("spit", RawAnimation.begin().thenPlay("spit"))
+                .triggerableAnim("thanks", RawAnimation.begin().thenPlay("thanks")));
     }
 
     @Override

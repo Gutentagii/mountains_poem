@@ -29,14 +29,6 @@ public class PlagueHalberdItemRenderer extends GeoItemRenderer<PlagueHalberdItem
     protected PlagueHalberdItem animatable;
 
     @Override
-    public void renderByItem(ItemStack stack, ItemDisplayContext transformType, PoseStack matrixStack, MultiBufferSource bufferIn, int combinedLightIn, int p_239207_6_) {
-        this.transformType = transformType;
-        if (this.animatable != null)
-            this.animatable.getTransformType(transformType);
-        super.renderByItem(stack, transformType, matrixStack, bufferIn, combinedLightIn, p_239207_6_);
-    }
-
-    @Override
     public void actuallyRender(PoseStack matrixStackIn, PlagueHalberdItem animatable, BakedGeoModel model, RenderType type, MultiBufferSource renderTypeBuffer, VertexConsumer vertexBuilder, boolean isRenderer, float partialTicks, int packedLightIn,
                                int packedOverlayIn, float red, float green, float blue, float alpha) {
         this.currentBuffer = renderTypeBuffer;

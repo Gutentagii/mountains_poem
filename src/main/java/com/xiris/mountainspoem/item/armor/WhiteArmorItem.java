@@ -6,11 +6,8 @@ import com.xiris.mountainspoem.render.model.armor.ModelWhite_fox_coat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -28,50 +25,13 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collections;
 import java.util.Map;
 import java.util.function.Consumer;
+import net.minecraft.world.entity.Entity;
 
 public abstract class WhiteArmorItem extends ArmorItem {
     public WhiteArmorItem(ArmorItem.Type type, Item.Properties properties) {
-        super(new ArmorMaterial() {
-            @Override
-            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
-                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 15;
-            }
-
-            @Override
-            public int getDefenseForType(ArmorItem.@NotNull Type type) {
-                return new int[]{2, 6, 5, 2}[type.getSlot().getIndex()];
-            }
-
-            @Override
-            public int getEnchantmentValue() {
-                return 9;
-            }
-
-            @Override
-            public @NotNull SoundEvent getEquipSound() {
-                return SoundEvents.EMPTY;
-            }
-
-            @Override
-            public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MPItems.WHITE_FOX_FUR.get()));
-            }
-
-            @Override
-            public @NotNull String getName() {
-                return "white_fox_coat";
-            }
-
-            @Override
-            public float getToughness() {
-                return 0f;
-            }
-
-            @Override
-            public float getKnockbackResistance() {
-                return 0f;
-            }
-        }, type, properties);
+        super(new MPArmorMaterial("white_fox_coat", 15, 2, 6, 5, 2)
+                .enchantmentValue(9)
+                .repair(() -> Ingredient.of(MPItems.WHITE_FOX_FUR.get())), type, properties);
     }
 
     public static class Chestplate extends UnderIrontItem {

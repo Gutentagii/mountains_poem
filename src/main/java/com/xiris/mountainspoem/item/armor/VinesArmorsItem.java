@@ -4,13 +4,10 @@ import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.item.armor.VinesArmorsArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -22,7 +19,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -37,50 +33,13 @@ import java.util.function.Consumer;
 
 public class VinesArmorsItem extends ArmorItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    public String animationprocedure = "empty";
 
     public VinesArmorsItem(ArmorItem.Type type, Item.Properties properties) {
-        super(new ArmorMaterial() {
-            @Override
-            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
-                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 27;
-            }
-
-            @Override
-            public int getDefenseForType(ArmorItem.@NotNull Type type) {
-                return new int[]{3, 6, 7, 3}[type.getSlot().getIndex()];
-            }
-
-            @Override
-            public int getEnchantmentValue() {
-                return 9;
-            }
-
-            @Override
-            public @NotNull SoundEvent getEquipSound() {
-                return SoundEvents.EMPTY;
-            }
-
-            @Override
-            public @NotNull Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MPItems.DIP_OIL_VINES_PLATE.get()));
-            }
-
-            @Override
-            public @NotNull String getName() {
-                return "vines_armors";
-            }
-
-            @Override
-            public float getToughness() {
-                return 0.2f;
-            }
-
-            @Override
-            public float getKnockbackResistance() {
-                return 0.1f;
-            }
-        }, type, properties);
+        super(new MPArmorMaterial("vines_armors", 27, 3, 6, 7, 3)
+                .enchantmentValue(9)
+                .repair(() -> Ingredient.of(MPItems.DIP_OIL_VINES_PLATE.get()))
+                .toughness(0.2F)
+                .knockbackResistance(0.1F), type, properties);
     }
 
     @Override
@@ -134,37 +93,12 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
     }
 
     private PlayState predicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));
-            Entity entity = (Entity) event.getData(DataTickets.ENTITY);
-            if (entity instanceof ArmorStand) {
-                return PlayState.CONTINUE;
-            }
-            return PlayState.CONTINUE;
-        }
-        return PlayState.STOP;
-    }
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-            Entity entity = (Entity) event.getData(DataTickets.ENTITY);
-            if (entity instanceof ArmorStand) {
-                return PlayState.CONTINUE;
-            }
-            return PlayState.CONTINUE;
-        }
-        return PlayState.CONTINUE;
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "controller", 5, this::predicate));
-        data.add(new AnimationController<>(this, "procedureController", 5, this::procedurePredicate));
     }
 
     @Override

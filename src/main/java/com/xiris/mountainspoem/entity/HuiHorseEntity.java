@@ -60,13 +60,11 @@ import java.util.Objects;
 
 public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(HuiHorseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(HuiHorseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HuiHorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public HuiHorseEntity(EntityType<HuiHorseEntity> type, Level world) {
         super(type, world);
@@ -82,7 +80,6 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "hui");
     }
 
@@ -237,11 +234,11 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
             if ((LevelAccessor) world instanceof Level _level)
                 world.playSound(null, x, y, z, MPSounds.HUI_AMBIENT.get(), SoundSource.NEUTRAL, 1, 1);
             if (living instanceof HuiHorseEntity huiHorse) {
-                huiHorse.setAnimation("watch");
+                huiHorse.triggerAnim("procedure", "watch");
             }
             living.getMainHandItem().shrink(1);
             if (living instanceof HuiHorseEntity huiHorse) {
-                huiHorse.setAnimation("find");
+                huiHorse.triggerAnim("procedure", "find");
             }
             if (Math.random() < 0.4) {
                 if (world.getBiome(BlockPos.containing(x, y, z)).is(BiomeTags.IS_JUNGLE)) {
@@ -341,34 +338,18 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-                    && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("run"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("attack"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+                && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
-    }
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("run"));
         }
-        return PlayState.CONTINUE;
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("attack"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     @Override
@@ -380,18 +361,12 @@ public class HuiHorseEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("find", RawAnimation.begin().thenPlay("find"))
+                .triggerableAnim("watch", RawAnimation.begin().thenPlay("watch")));
     }
 
     @Override

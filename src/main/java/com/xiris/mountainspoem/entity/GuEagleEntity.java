@@ -55,13 +55,11 @@ import java.util.EnumSet;
 
 public class GuEagleEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(GuEagleEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(GuEagleEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GuEagleEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public GuEagleEntity(EntityType<GuEagleEntity> type, Level world) {
         super(type, world);
@@ -78,7 +76,6 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "gu_diao");
     }
 
@@ -251,7 +248,7 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
         if ((Entity) this instanceof GuEagleEntity eagle)
-            eagle.setAnimation("hurt");
+            eagle.triggerAnim("procedure", "hurt");
         if (source.is(DamageTypes.DROWN))
             return false;
         return super.hurt(source, amount);
@@ -291,19 +288,13 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     @Override
     public void awardKillScore(@NotNull Entity entity, int score, @NotNull DamageSource damageSource) {
         super.awardKillScore(entity, score, damageSource);
-        if (Math.random() < 0.7)
-            for (int index0 = 0; index0 < (int) Mth.nextDouble(RandomSource.create(), 4, 8); index0++)
-                if (entity instanceof GuEagleEntity eagle)
-                    eagle.setAnimation("dance2");
+        if (Math.random() < 0.7 && entity instanceof GuEagleEntity eagle)
+            eagle.triggerAnim("procedure", "dance2");
     }
 
     @Override
     public void baseTick() {
         super.baseTick();
-        if (this.isBaby() && !this.onGround() && Math.random() < 0.2)
-            this.setAnimation("play");
-        if (this.onGround() && this.level().getLevelData().isThundering() && Math.random() < 0.21)
-            this.setAnimation("dance");
         this.refreshDimensions();
     }
 
@@ -374,25 +365,28 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround() && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
-            }
-            if (!this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("fly2"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
         }
-        return PlayState.STOP;
+        if (this.isBaby() && !this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("play"));
+        }
+        if (this.onGround() && this.level().getLevelData().isThundering()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("dance"));
+        }
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround() && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
+        }
+        if (!this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("fly"));
+        }
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("fly2"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -413,19 +407,6 @@ public class GuEagleEntity extends Animal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -435,19 +416,13 @@ public class GuEagleEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("dance2", RawAnimation.begin().thenPlay("dance2"))
+                .triggerableAnim("hurt", RawAnimation.begin().thenPlay("hurt")));
     }
 
     @Override

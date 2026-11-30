@@ -58,13 +58,11 @@ import java.util.List;
 
 public class BoshiGoatEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(BoshiGoatEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(BoshiGoatEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BoshiGoatEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
     private int atime = 0;
 
     public BoshiGoatEntity(EntityType<BoshiGoatEntity> type, Level world) {
@@ -81,7 +79,6 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "boshi_goat");
     }
 
@@ -258,8 +255,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     public void awardKillScore(@NotNull Entity entity, int score, @NotNull DamageSource damageSource) {
         super.awardKillScore(entity, score, damageSource);
         if (Math.random() < 0.06)
-            for (int index0 = 0; index0 < 6; index0++)
-                this.setAnimation("dance");
+            this.triggerAnim("procedure", "dance");
     }
 
     @Override
@@ -271,7 +267,6 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         }
 
         if (this.isSprinting()) {
-            this.setAnimation("sprint");
             return;
         }
 
@@ -282,10 +277,10 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         float rand = this.random.nextFloat();
 
         if (rand < 0.015f) {
-            this.setAnimation("hide");
+            this.triggerAnim("procedure", "hide");
             this.atime = 60;
         } else if (rand > 0.97f) {
-            this.setAnimation("play");
+            this.triggerAnim("procedure", "play");
             this.atime = 100;
         }
 
@@ -330,19 +325,19 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState<?> event) {
-        if (this.animationprocedure.equals("empty")) {
-            if (event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
         }
-        return PlayState.STOP;
+        if (event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState<?> event) {
@@ -363,19 +358,6 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState<?> event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -385,19 +367,14 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("dance", RawAnimation.begin().thenPlay("dance"))
+                .triggerableAnim("hide", RawAnimation.begin().thenPlay("hide"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play")));
     }
 
     @Override

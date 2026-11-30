@@ -58,13 +58,12 @@ import java.util.List;
 
 public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WanderingGhostEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WanderingGhostEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WanderingGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
+    private boolean begging;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public WanderingGhostEntity(EntityType<WanderingGhostEntity> type, Level world) {
         super(type, world);
@@ -81,7 +80,6 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "wandering_ghost");
     }
 
@@ -233,14 +231,15 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if (entity instanceof WanderingGhostEntity ghost && ghost.animationprocedure.equals("beg") && (Entity) sourceentity instanceof Player player) {
+        if (entity instanceof WanderingGhostEntity ghost && ghost.begging && (Entity) sourceentity instanceof Player player) {
             if (player.getMainHandItem().getItem().isEdible()) {
                 player.swing(InteractionHand.MAIN_HAND, true);
                 ItemStack _setstack = player.getMainHandItem().copy();
                 _setstack.setCount(1);
                 ghost.setItemInHand(InteractionHand.OFF_HAND, _setstack);
                 player.getMainHandItem().shrink(1);
-                ghost.setAnimation("thank");
+                ghost.begging = false;
+                ghost.triggerAnim("procedure", "thank");
                 if (Math.random() < 0.3) {
                     ghost.tame(player);
                     if ((LevelAccessor) world instanceof ServerLevel _level)
@@ -273,8 +272,10 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         for (Entity entityiterator : _entfound)
             if (entityiterator instanceof LivingEntity living && Math.random() < 0.1 && !living.getOffhandItem().isEdible() && !(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entityiterator)) {
                 living.getOffhandItem().shrink(living.getOffhandItem().getCount());
-                if ((Entity) this instanceof WanderingGhostEntity ghost)
-                    ghost.setAnimation("beg");
+                if ((Entity) this instanceof WanderingGhostEntity ghost) {
+                    ghost.begging = true;
+                    ghost.triggerAnim("procedure", "beg");
+                }
             }
         this.refreshDimensions();
     }
@@ -319,28 +320,25 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround() && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (!this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround() && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (!this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -361,19 +359,6 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -383,19 +368,13 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("beg", RawAnimation.begin().thenPlay("beg"))
+                .triggerableAnim("thank", RawAnimation.begin().thenPlay("thank")));
     }
 
     @Override

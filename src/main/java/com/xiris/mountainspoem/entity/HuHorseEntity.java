@@ -88,13 +88,11 @@ import java.util.Objects;
 
 public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public HuHorseEntity(EntityType<HuHorseEntity> type, Level world) {
         super(type, world);
@@ -143,7 +141,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "water_horse");
     }
 
@@ -208,7 +205,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     @Override
     public boolean hurt(@NotNull DamageSource source, float amount) {
         if ((Entity) this instanceof HuHorseEntity huHorse) {
-            huHorse.setAnimation("hurt");
+            huHorse.triggerAnim("procedure", "hurt");
         }
         if (source.getDirectEntity() instanceof ThrownPotion || source.getDirectEntity() instanceof AreaEffectCloud)
             return false;
@@ -391,7 +388,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
             this.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
             sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bump")))), 3);
             if ((Entity) this instanceof HuHorseEntity huHorse)
-                huHorse.setAnimation("crash");
+                huHorse.triggerAnim("procedure", "crash");
             sourceentity.setDeltaMovement(new Vec3(0, 1, 0));
             {
                 sourceentity.setYRot(0);
@@ -498,28 +495,25 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle() && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sneak"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            if (this.isVehicle() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            if (this.isAggressive() && event.isMoving() && !this.isVehicle()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle() && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sneak"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        if (this.isVehicle() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        if (this.isAggressive() && event.isMoving() && !this.isVehicle()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -540,19 +534,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -562,19 +543,14 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("crash", RawAnimation.begin().thenPlay("crash"))
+                .triggerableAnim("hurt", RawAnimation.begin().thenPlay("hurt"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play")));
     }
 
     @Override
