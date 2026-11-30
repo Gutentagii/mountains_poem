@@ -21,20 +21,13 @@ import org.jetbrains.annotations.NotNull;
 
 public class UnbakedSanguineMooncakeItem extends Item {
     public UnbakedSanguineMooncakeItem() {
-        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.5f).alwaysEat().build()));
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.5f).alwaysEat().effect(new MobEffectInstance(MobEffects.DARKNESS, 360, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 480, 2), 1.0F).build()));
     }
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-        double x = entity.getX();
-        double y = entity.getY();
-        double z = entity.getZ();
         entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_thorn_stung")))), 3);
-        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 360, 0));
-            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 480, 2));
-        }
         return retval;
     }
 

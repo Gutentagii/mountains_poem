@@ -9,7 +9,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,23 +18,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class EternalHeartMooncakeItem extends Item {
     public EternalHeartMooncakeItem() {
-        super(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(10).saturationMod(5f).alwaysEat().build()));
-    }
-
-    @Override
-    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
-        ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-        double x = entity.getX();
-        double y = entity.getY();
-        double z = entity.getZ();
-        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2));
-            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2));
-            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));
-            _entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0));
-            _entity.addEffect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 600, 0));
-        }
-        return retval;
+        super(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(10).saturationMod(5f).alwaysEat().effect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2), 1.0F).effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0), 1.0F).effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0), 1.0F).effect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 600, 0), 1.0F).build()));
     }
 
     @Override

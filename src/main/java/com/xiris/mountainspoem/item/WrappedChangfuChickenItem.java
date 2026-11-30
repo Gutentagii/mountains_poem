@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,18 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class WrappedChangfuChickenItem extends Item {
     public WrappedChangfuChickenItem() {
-        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.3f).meat().build()));
-    }
-
-    @Override
-    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
-        ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-        double x = entity.getX();
-        double y = entity.getY();
-        double z = entity.getZ();
-        if ((Entity) entity instanceof LivingEntity living && !living.level().isClientSide())
-            living.addEffect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 1));
-        return retval;
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.3f).meat().effect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 1), 1.0F).build()));
     }
 
     @Override

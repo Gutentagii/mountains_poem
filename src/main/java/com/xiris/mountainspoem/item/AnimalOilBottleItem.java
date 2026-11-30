@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class AnimalOilBottleItem extends Item {
     public AnimalOilBottleItem() {
-        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(0.5f).alwaysEat().build()));
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(0.5f).alwaysEat().effect(new MobEffectInstance(MPMobEffects.HYDRATED_SKIN.get(), 1500, 1), 1.0F).build()));
     }
 
     @Override
@@ -33,8 +33,6 @@ public class AnimalOilBottleItem extends Item {
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = new ItemStack(Items.GLASS_BOTTLE);
         super.finishUsingItem(itemstack, world, entity);
-        if (!entity.level().isClientSide())
-            entity.addEffect(new MobEffectInstance(MPMobEffects.HYDRATED_SKIN.get(), 1500, 1));
         if (itemstack.isEmpty()) {
             return retval;
         } else {

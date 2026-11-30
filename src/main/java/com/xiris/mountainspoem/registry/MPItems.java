@@ -176,7 +176,7 @@ public final class MPItems {
     public static final RegistryObject<Item> XUN_LEAVES_BERRIES = REGISTRY.register("xun_leaves_berries", XunyearberryItem::new);
     public static final RegistryObject<Item> XUAN_SCALE = REGISTRY.register("xuan_scale", XuanscaleItem::new);
     public static final RegistryObject<Item> XUAN_HELMET_HELMET = REGISTRY.register("xuan_scute_helmet", XuanhelmetItem.Helmet::new);
-    public static final RegistryObject<Item> SHATANG_FRUIT = REGISTRY.register("shatang_fruit", ShatangFruitItem::new);
+    public static final RegistryObject<Item> SHATANG_FRUIT = REGISTRY.register("shatang_fruit", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.8f).alwaysEat().effect(new MobEffectInstance(MPMobEffects.BUOYANCY.get(), 600, 0, false, false), 1.0F).build()), 25));
     public static final RegistryObject<Item> LEI_TEETH = REGISTRY.register("lei_teeth", LeiTeethItem::new);
     public static final RegistryObject<Item> DANFRUIT = REGISTRY.register("danfruit", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(20).saturationMod(0.3f).build())));
     public static final RegistryObject<Item> WHITE_FOX_MEAT = REGISTRY.register("white_fox_meat", WhiteFoxMeatItem::new);
@@ -187,7 +187,7 @@ public final class MPItems {
     //public static final RegistryObject<Item> BIG_CARROTS = REGISTRY.register("big_carrots", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.3f).build())));
     public static final RegistryObject<Item> JIANG_STICK = REGISTRY.register("jiang_stick", NewjaingstickItem::new);
     public static final RegistryObject<Item> CARNELIAN = REGISTRY.register("carnelian", CarnelianItem::new);
-    public static final RegistryObject<Item> YAN_FRUIT = REGISTRY.register("yan_fruit", YanFruitItem::new);
+    public static final RegistryObject<Item> YAN_FRUIT = REGISTRY.register("yan_fruit", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(2).saturationMod(0.3f).build()), 24));
     public static final RegistryObject<Item> RED_RU_FISH = REGISTRY.register("red_ru_fish", RedRuFishItem::new);
     public static final RegistryObject<Item> COOKED_RED_RU_FISH = REGISTRY.register("cooked_red_ru_fish", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(1.2f).build())));
     public static final RegistryObject<Item> COOKED_WHITE_APE_MEAT = REGISTRY.register("cooked_white_ape_meat", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.8f).meat().build())));
@@ -198,13 +198,13 @@ public final class MPItems {
     public static final RegistryObject<Item> JINYU_JADE = REGISTRY.register("jinyu_jade", JinyuJadeItem::new);
     public static final RegistryObject<Item> WHITE_FOX_COAT = REGISTRY.register("white_fox_coat", WhiteArmorItem.Chestplate::new);
     public static final RegistryObject<Item> HUN_MEAT = REGISTRY.register("hun_meat", HunMeatItem::new);
-    public static final RegistryObject<Item> COOKED_HUN_MEAT = REGISTRY.register("cooked_hun_meat", CookedHunMeatItem::new);
+    public static final RegistryObject<Item> COOKED_HUN_MEAT = REGISTRY.register("cooked_hun_meat", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.7f).meat().build()), 28));
     public static final RegistryObject<Item> DIP_OIL_VINES = REGISTRY.register("dip_oil_vines", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON)));
     public static final RegistryObject<Item> DIP_OIL_VINES_PLATE = REGISTRY.register("dip_oil_vines_plate", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON)));
     public static final Supplier<VinesArmorsItem> VINES_ARMORS_HELMET = REGISTRY.register("vines_armors_helmet", () -> new VinesArmorsItem(ArmorItem.Type.HELMET, new Item.Properties()));
     public static final Supplier<VinesArmorsItem> VINES_ARMORS_CHESTPLATE = REGISTRY.register("vines_armors_chestplate", () -> new VinesArmorsItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
     public static final RegistryObject<Item> LEI_MEAT = REGISTRY.register("lei_meat", LeiMeatItem::new);
-    public static final RegistryObject<Item> COOKED_LEI_MEAT = REGISTRY.register("cooked_lei_meat", CookedLeiMeatItem::new);
+    public static final RegistryObject<Item> COOKED_LEI_MEAT = REGISTRY.register("cooked_lei_meat", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(8).saturationMod(1f).meat().build()), 28));
     public static final RegistryObject<Item> CHANGFU_CHICKEN = REGISTRY.register("changfu_chicken", ChangfuChickenItem::new);
     public static final RegistryObject<Item> COOKED_CHANGFU_CHICKEN = REGISTRY.register("cooked_changfu_chicken", CookedChangfuChickenItem::new);
     public static final RegistryObject<Item> WET_DIP_OIL_VINES = REGISTRY.register("wet_dip_oil_vines", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON)));
@@ -384,11 +384,11 @@ public final class MPItems {
     public static final RegistryObject<Item> ZHI_TOTEM_SCROLLS = REGISTRY.register("zhi_totem_scrolls", () -> new TooltipItem(64, "item.mountains_poem.item.decsr.totem.zhi"));
     public static final RegistryObject<Item> JUFU_HUMERUS = REGISTRY.register("jufu_humerus", JufuHumerusItem::new);
     public static final RegistryObject<Item> GOLDEN_XUN_LEAVES_BERRIES = REGISTRY.register("golden_xun_leaves_berries", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.RARE).food((new FoodProperties.Builder()).nutrition(5).saturationMod(1.2f).alwaysEat().effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2), 1.0F).effect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2), 1.0F).build())));
-    public static final RegistryObject<Item> GOLDEN_YAN_FRUIT = REGISTRY.register("golden_yan_fruit", GoldenYanFruitItem::new);
+    public static final RegistryObject<Item> GOLDEN_YAN_FRUIT = REGISTRY.register("golden_yan_fruit", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(1.2f).alwaysEat().effect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 2), 1.0F).build()), 24));
     public static final RegistryObject<Item> BAKED_RONG_GRASS_TUBER = REGISTRY.register("baked_rong_grass_tuber", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.8f).build())));
 
     public static final RegistryObject<Item> THROWER_ARMOR_TRIM_SMITHING_TEMPLATE = REGISTRY.register("thrower_armor_trim_smithing_template", () -> new ArmorTrimTemplateItem("mountains_poem:thrower_armor_trim_smithing_template_dscr", "thrower_armor_trim_smithing_templates"));
-    public static final RegistryObject<Item> GOLDEN_SHATANG_FRUIT = REGISTRY.register("golden_shatang_fruit", GoldenShatangFruitItem::new);
+    public static final RegistryObject<Item> GOLDEN_SHATANG_FRUIT = REGISTRY.register("golden_shatang_fruit", () -> new FoodItem(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON).food((new FoodProperties.Builder()).nutrition(6).saturationMod(1.2f).alwaysEat().effect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 1200, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 2), 1.0F).build()), 24));
     public static final RegistryObject<Item> GOLDEN_WATER_HORSE_ARMOR = REGISTRY.register("golden_water_horse_armor", () -> new WaterHorseArmorItem(22));
     public static final RegistryObject<Item> DIAMOND_WATER_HORSE_ARMOR = REGISTRY.register("diamond_water_horse_armor", () -> new WaterHorseArmorItem(10));
     public static final RegistryObject<Item> IRON_WATER_HORSE_ARMOR = REGISTRY.register("iron_water_horse_armor", () -> new WaterHorseArmorItem(14));

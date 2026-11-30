@@ -21,7 +21,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ClassicSuperDarkCuisineMooncakeItem extends Item {
     public ClassicSuperDarkCuisineMooncakeItem() {
-        super(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).food((new FoodProperties.Builder()).nutrition(10).saturationMod(0.5f).alwaysEat().build()));
+        super(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).food((new FoodProperties.Builder()).nutrition(10).saturationMod(0.5f).alwaysEat().effect(new MobEffectInstance(MPMobEffects.SUFFOCATE.get(), 100, 0), 1.0F).effect(new MobEffectInstance(MobEffects.CONFUSION, 1000, 1), 1.0F).effect(new MobEffectInstance(MobEffects.WEAKNESS, 10000, 2), 1.0F).effect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10000, 3), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10000, 4), 1.0F).effect(new MobEffectInstance(MPMobEffects.LOST_SOULS.get(), 10000, 5), 1.0F).effect(new MobEffectInstance(MobEffects.DARKNESS, 10000, 6), 1.0F).build()));
     }
 
     @Override
@@ -33,15 +33,6 @@ public class ClassicSuperDarkCuisineMooncakeItem extends Item {
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = new ItemStack(Items.SPIDER_EYE);
         super.finishUsingItem(itemstack, world, entity);
-        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MPMobEffects.SUFFOCATE.get(), 100, 0));
-            _entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 1000, 1));
-            _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 10000, 2));
-            _entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10000, 3));
-            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10000, 4));
-            _entity.addEffect(new MobEffectInstance(MPMobEffects.LOST_SOULS.get(), 10000, 5));
-            _entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 10000, 6));
-        }
         if (itemstack.isEmpty()) {
             return retval;
         } else {

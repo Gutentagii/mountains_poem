@@ -19,21 +19,13 @@ import org.jetbrains.annotations.NotNull;
 
 public class MantouSoakedInMuttonSoupItem extends Item {
     public MantouSoakedInMuttonSoupItem() {
-        super(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(12).saturationMod(2.5f).build()));
+        super(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(12).saturationMod(2.5f).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0), 1.0F).effect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 160, 0), 1.0F).effect(new MobEffectInstance(MobEffects.JUMP, 160, 0), 1.0F).build()));
     }
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = new ItemStack(Items.BOWL);
         super.finishUsingItem(itemstack, world, entity);
-        double x = entity.getX();
-        double y = entity.getY();
-        double z = entity.getZ();
-        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 0));
-            _entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 160, 0));
-            _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 160, 0));
-        }
         if (itemstack.isEmpty()) {
             return retval;
         } else {
