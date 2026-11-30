@@ -6,6 +6,8 @@ import com.xiris.mountainspoem.item.armor.*;
 import com.xiris.mountainspoem.item.tool.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
@@ -189,7 +191,7 @@ public final class MPItems {
     public static final RegistryObject<Item> RED_RU_FISH = REGISTRY.register("red_ru_fish", RedRuFishItem::new);
     public static final RegistryObject<Item> COOKED_RED_RU_FISH = REGISTRY.register("cooked_red_ru_fish", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(1.2f).build())));
     public static final RegistryObject<Item> COOKED_WHITE_APE_MEAT = REGISTRY.register("cooked_white_ape_meat", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.8f).meat().build())));
-    public static final RegistryObject<Item> COOKED_FOX_MEAT = REGISTRY.register("cooked_fox_meat", CookedFoxMeatItem::new);
+    public static final RegistryObject<Item> COOKED_FOX_MEAT = REGISTRY.register("cooked_fox_meat", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(9).saturationMod(0.5f).meat().effect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 600, 0), 1.0F).build())));
     public static final RegistryObject<Item> WHITE_FOX_FUR = REGISTRY.register("white_fox_fur", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON)));
     public static final RegistryObject<Item> TOKEN = REGISTRY.register("token", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> PLAGUE_HORN = REGISTRY.register("plague_horn", PlagueHornItem::new);
@@ -218,7 +220,7 @@ public final class MPItems {
     public static final RegistryObject<Item> BOYI_LEG = REGISTRY.register("boyi_leg", RawBoshiLegItem::new);
     public static final RegistryObject<Item> COOKED_BOYI_LEG = REGISTRY.register("cooked_boyi_leg", CookedBoshiLegItem::new);
     public static final RegistryObject<Item> RAW_LUFISH = REGISTRY.register("raw_lufish", RawLufishItem::new);
-    public static final RegistryObject<Item> COOKED_LUFISH = REGISTRY.register("cooked_lufish", CookedLufishItem::new);
+    public static final RegistryObject<Item> COOKED_LUFISH = REGISTRY.register("cooked_lufish", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(1.5f).meat().effect(new MobEffectInstance(MPMobEffects.CARBUNCLES_RESISTANCE.get(), 3000, 0), 1.0F).build())));
     public static final RegistryObject<Item> RONG_GRASS_TUBER = REGISTRY.register("rong_grass_tuber", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(6).saturationMod(0.5f).build())));
     public static final RegistryObject<Item> UNDER_IRON_PIECE = REGISTRY.register("under_iron_piece", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> UNDER_IRONS = REGISTRY.register("under_irons", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
@@ -301,8 +303,8 @@ public final class MPItems {
     public static final RegistryObject<Item> LEI_TEETH_SWORD = REGISTRY.register("lei_teeth_sword", LeiTeethSwordItem::new);
     public static final RegistryObject<Item> WRAPPED_CHANGFU_CHICKEN = REGISTRY.register("wrapped_changfu_chicken", WrappedChangfuChickenItem::new);
     public static final RegistryObject<Item> CHANGFU_CHICKEN_WRAPPED_IN_MUD = REGISTRY.register("changfu_chicken_wrapped_in_mud", ChangfuChickenWrappedInMudItem::new);
-    public static final RegistryObject<Item> CHANGFU_CHICKEN_WRAPPED_IN_BURNT_MUD = REGISTRY.register("changfu_chicken_wrapped_in_burnt_mud", ChangfuChickenWrappedInBurntMudItem::new);
-    public static final RegistryObject<Item> CONCOCTED_CHANGFU_CHICKEN = REGISTRY.register("concocted_changfu_chicken", ConcoctedChangfuChickenItem::new);
+    public static final RegistryObject<Item> CHANGFU_CHICKEN_WRAPPED_IN_BURNT_MUD = REGISTRY.register("changfu_chicken_wrapped_in_burnt_mud", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(2f).effect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 1), 1.0F).effect(new MobEffectInstance(MobEffects.CONFUSION, 200, 1), 0.1F).build())));
+    public static final RegistryObject<Item> CONCOCTED_CHANGFU_CHICKEN = REGISTRY.register("concocted_changfu_chicken", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(16).saturationMod(3f).effect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 1200, 1), 1.0F).build())));
     public static final RegistryObject<Item> GINGER = REGISTRY.register("ginger", GingerItem::new);
     public static final RegistryObject<Item> GINGER_SLICES = REGISTRY.register("ginger_slices", GingerSlicesItem::new);
     public static final RegistryObject<Item> GREEN_ONION = REGISTRY.register("green_onion", GreenOnionItem::new);
@@ -313,7 +315,7 @@ public final class MPItems {
     public static final RegistryObject<Item> LEI_MEAT_SAUCE = REGISTRY.register("lei_meat_sauce", LeiMeatSauceItem::new);
     public static final RegistryObject<Item> BOYI_MEAT_SAUCE = REGISTRY.register("boyi_meat_sauce", BoyiMeatSauceItem::new);
     public static final RegistryObject<Item> RICE = REGISTRY.register("rice", RiceItem::new);
-    public static final RegistryObject<Item> SHATANG_FRUIT_COOKIE = REGISTRY.register("shatang_fruit_cookie", ShatangFruitCookieItem::new);
+    public static final RegistryObject<Item> SHATANG_FRUIT_COOKIE = REGISTRY.register("shatang_fruit_cookie", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.4f).effect(new MobEffectInstance(MPMobEffects.BUOYANCY.get(), 600, 0, false, false), 1.0F).build())));
     public static final RegistryObject<Item> MOONCAKE_CRUST = REGISTRY.register("mooncake_crust", MooncakeCrustItem::new);
     public static final RegistryObject<Item> MOONCAKE_GINGER = REGISTRY.register("mooncake_ginger", MooncakeGingerItem::new);
     public static final RegistryObject<Item> SACRIFICE_ARMOR_TRIM_SMITHING_TEMPLATE = REGISTRY.register("sacrifice_armor_trim_smithing_template", () -> new ArmorTrimTemplateItem("mountains_poem:sacrifice_armor_trim_smithing_template_dscr", "sacrifice_armor_trim_smithing_templates"));
@@ -339,15 +341,15 @@ public final class MPItems {
     public static final RegistryObject<Item> ELDER_LOONG_ARMOR_TRIM_SMITHING_TEMPLATE = REGISTRY.register("elder_loong_armor_trim_smithing_template", () -> new ArmorTrimTemplateItem("mountains_poem:elder_loong_armor_trim_smithing_template_dscr", "elder_loong_armor_trim_smithing_templates"));
     public static final RegistryObject<Item> MANTOU = REGISTRY.register("mantou", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(1f).build())));
     public static final RegistryObject<Item> SWEET_RICE_CAKE = REGISTRY.register("sweet_rice_cake", SweetRiceCakeItem::new);
-    public static final RegistryObject<Item> MANTOU_WITH_LEI_MEAT_SAUCE = REGISTRY.register("mantou_with_lei_meat_sauce", MantouWithLeiMeatSauceItem::new);
-    public static final RegistryObject<Item> MANTOU_WITH_BOYI_MEAT_SAUCE = REGISTRY.register("mantou_with_boyi_meat_sauce", MantouWithBoyiMeatSauceItem::new);
+    public static final RegistryObject<Item> MANTOU_WITH_LEI_MEAT_SAUCE = REGISTRY.register("mantou_with_lei_meat_sauce", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(1.1f).meat().effect(new MobEffectInstance(MobEffects.SATURATION, 100, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0), 1.0F).build())));
+    public static final RegistryObject<Item> MANTOU_WITH_BOYI_MEAT_SAUCE = REGISTRY.register("mantou_with_boyi_meat_sauce", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.9f).meat().effect(new MobEffectInstance(MobEffects.SATURATION, 100, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0), 1.0F).build())));
     public static final RegistryObject<Item> MANTOU_SOAKED_IN_MUTTON_SOUP = REGISTRY.register("mantou_soaked_in_mutton_soup", MantouSoakedInMuttonSoupItem::new);
     public static final RegistryObject<Item> MANTOU_WITH_MEAT = REGISTRY.register("mantou_with_meat", MantouWithMeatItem::new);
     public static final RegistryObject<Item> COOKED_RICE = REGISTRY.register("cooked_rice", CookedRiceItem::new);
     public static final RegistryObject<Item> RAW_RICE = REGISTRY.register("raw_rice", RawRiceItem::new);
     public static final RegistryObject<Item> CHANGFU_CHICKEN_SAUCE = REGISTRY.register("changfu_chicken_sauce", ChangfuChickenSauceItem::new);
     public static final RegistryObject<Item> COOKED_RICE_WITH_LEI_MEAT_SAUCE = REGISTRY.register("cooked_rice_with_lei_meat_sauce", CookedRiceWithLeiMeatSauceItem::new);
-    public static final RegistryObject<Item> MANTOU_WITH_CHANGFU_CHICKEN_SAUCE = REGISTRY.register("mantou_with_changfu_chicken_sauce", MantouWithChangfuChickenSauceItem::new);
+    public static final RegistryObject<Item> MANTOU_WITH_CHANGFU_CHICKEN_SAUCE = REGISTRY.register("mantou_with_changfu_chicken_sauce", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(1.4f).alwaysEat().effect(new MobEffectInstance(MobEffects.SATURATION, 100, 0), 1.0F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0), 1.0F).effect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 100, 0), 1.0F).build())));
     public static final RegistryObject<Item> COOKED_RICE_WITH_CHANGFU_CHICKEN_SAUCE = REGISTRY.register("cooked_rice_with_changfu_chicken_sauce", CookedRiceWithChangfuChickenSauceItem::new);
     public static final RegistryObject<Item> COOKED_RICE_WITH_BOYI_MEAT_SAUCE = REGISTRY.register("cooked_rice_with_boyi_meat_sauce", CookedRiceWithBoyiMeatSauceItem::new);
     public static final RegistryObject<Item> ICY_FANGS_MACE = REGISTRY.register("icy_fangs_mace", IcyFangsMaceItem::new);
@@ -381,7 +383,7 @@ public final class MPItems {
     public static final RegistryObject<Item> ENGRAVED_XUAN_SHELLS_ZHI = REGISTRY.register("engraved_xuan_shells_zhi", () -> new TooltipItem(16, "item.mountains_poem.item.decsr.totem.zhi"));
     public static final RegistryObject<Item> ZHI_TOTEM_SCROLLS = REGISTRY.register("zhi_totem_scrolls", () -> new TooltipItem(64, "item.mountains_poem.item.decsr.totem.zhi"));
     public static final RegistryObject<Item> JUFU_HUMERUS = REGISTRY.register("jufu_humerus", JufuHumerusItem::new);
-    public static final RegistryObject<Item> GOLDEN_XUN_LEAVES_BERRIES = REGISTRY.register("golden_xun_leaves_berries", GoldenXunLeavesBerriesItem::new);
+    public static final RegistryObject<Item> GOLDEN_XUN_LEAVES_BERRIES = REGISTRY.register("golden_xun_leaves_berries", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.RARE).food((new FoodProperties.Builder()).nutrition(5).saturationMod(1.2f).alwaysEat().effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2), 1.0F).effect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2), 1.0F).build())));
     public static final RegistryObject<Item> GOLDEN_YAN_FRUIT = REGISTRY.register("golden_yan_fruit", GoldenYanFruitItem::new);
     public static final RegistryObject<Item> BAKED_RONG_GRASS_TUBER = REGISTRY.register("baked_rong_grass_tuber", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.8f).build())));
 
