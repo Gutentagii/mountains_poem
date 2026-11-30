@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.init.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
 import com.xiris.mountainspoem.util.PlantType;
 import com.xiris.mountainspoem.util.PlantUtil;
 import net.minecraft.core.BlockPos;

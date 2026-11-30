@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.procedures;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.HuHorseEntity;
-import com.xiris.mountainspoem.init.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

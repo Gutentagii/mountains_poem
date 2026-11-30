@@ -3,8 +3,8 @@ package com.xiris.mountainspoem.item;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.xiris.mountainspoem.init.MountainsPoemModMobEffects;
-import com.xiris.mountainspoem.init.MountainsPoemModSounds;
+import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

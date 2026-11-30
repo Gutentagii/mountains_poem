@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.nbt.CompoundTag;

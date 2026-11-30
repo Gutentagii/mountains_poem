@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.util;
 
 import com.xiris.mountainspoem.entity.StoneEntity;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;

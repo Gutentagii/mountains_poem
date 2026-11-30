@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem;
 
-import com.xiris.mountainspoem.event.ServerEvents;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.event.handler.ServerEvents;
+import com.xiris.mountainspoem.registry.*;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;

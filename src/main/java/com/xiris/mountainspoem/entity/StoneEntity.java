@@ -4,7 +4,7 @@ import com.xiris.mountainspoem.MountainsPoemMod;
 import net.minecraft.tags.BlockTags;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

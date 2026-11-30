@@ -2,7 +2,7 @@
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;

@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.init.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;

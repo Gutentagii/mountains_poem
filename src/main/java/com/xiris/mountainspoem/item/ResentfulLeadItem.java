@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.entity.GhostCordageEntity;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;

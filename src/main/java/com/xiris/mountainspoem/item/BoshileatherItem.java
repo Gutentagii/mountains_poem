@@ -1,8 +1,8 @@
 
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.init.MountainsPoemModItems;
-import com.xiris.mountainspoem.init.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

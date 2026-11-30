@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;

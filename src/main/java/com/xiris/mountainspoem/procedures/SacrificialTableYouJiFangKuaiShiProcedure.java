@@ -2,9 +2,9 @@ package com.xiris.mountainspoem.procedures;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.SouthMountainGodEntity;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.registry.*;
 import com.xiris.mountainspoem.util.BlockStateUtil;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

@@ -4,7 +4,7 @@ package com.xiris.mountainspoem.item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModEnchantments;
+import com.xiris.mountainspoem.registry.MountainsPoemModEnchantments;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;

@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidationProcedure;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityRemovalWaxProcedure;
 import net.minecraft.core.BlockPos;
