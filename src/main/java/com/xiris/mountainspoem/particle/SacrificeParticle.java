@@ -8,27 +8,27 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 @OnlyIn(Dist.CLIENT)
-public class SacrificeLParticle extends TextureSheetParticle {
-    public static SacrificeLParticleProvider provider(SpriteSet spriteSet) {
-        return new SacrificeLParticleProvider(spriteSet);
+public class SacrificeParticle extends TextureSheetParticle {
+    public static SacrificeParticleProvider provider(SpriteSet spriteSet) {
+        return new SacrificeParticleProvider(spriteSet);
     }
 
-    public static class SacrificeLParticleProvider implements ParticleProvider<SimpleParticleType> {
+    public static class SacrificeParticleProvider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 
-        public SacrificeLParticleProvider(SpriteSet spriteSet) {
+        public SacrificeParticleProvider(SpriteSet spriteSet) {
             this.spriteSet = spriteSet;
         }
 
         @Override
         public Particle createParticle(@NotNull SimpleParticleType typeIn, @NotNull ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            return new SacrificeLParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
+            return new SacrificeParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
         }
     }
 
     private final SpriteSet spriteSet;
 
-    protected SacrificeLParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
+    protected SacrificeParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
         super(world, x, y, z);
         this.spriteSet = spriteSet;
         this.setSize(0.4f, 0.4f);

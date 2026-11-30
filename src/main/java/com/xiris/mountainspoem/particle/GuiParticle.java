@@ -8,38 +8,38 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 @OnlyIn(Dist.CLIENT)
-public class SacrificeIParticle extends TextureSheetParticle {
-    public static SacrificeIParticleProvider provider(SpriteSet spriteSet) {
-        return new SacrificeIParticleProvider(spriteSet);
+public class GuiParticle extends TextureSheetParticle {
+    public static GuiParticleProvider provider(SpriteSet spriteSet) {
+        return new GuiParticleProvider(spriteSet);
     }
 
-    public static class SacrificeIParticleProvider implements ParticleProvider<SimpleParticleType> {
+    public static class GuiParticleProvider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 
-        public SacrificeIParticleProvider(SpriteSet spriteSet) {
+        public GuiParticleProvider(SpriteSet spriteSet) {
             this.spriteSet = spriteSet;
         }
 
         @Override
         public Particle createParticle(@NotNull SimpleParticleType typeIn, @NotNull ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
-            return new SacrificeIParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
+            return new GuiParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, this.spriteSet);
         }
     }
 
     private final SpriteSet spriteSet;
 
-    protected SacrificeIParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
+    protected GuiParticle(ClientLevel world, double x, double y, double z, double vx, double vy, double vz, SpriteSet spriteSet) {
         super(world, x, y, z);
         this.spriteSet = spriteSet;
-        this.setSize(0.4f, 0.4f);
-        this.quadSize *= 1.6f;
-        this.lifetime = Math.max(1, 13 + (this.random.nextInt(2) - 1));
+        this.setSize(0.3f, 0.3f);
+        this.quadSize *= 1.3f;
+        this.lifetime = 9;
         this.gravity = -0.3f;
         this.hasPhysics = true;
-        this.xd = vx * 1.1;
-        this.yd = vy * 1.1;
-        this.zd = vz * 1.1;
-        this.pickSprite(spriteSet);
+        this.xd = vx * 1;
+        this.yd = vy * 1;
+        this.zd = vz * 1;
+        this.setSpriteFromAge(spriteSet);
     }
 
     @Override
@@ -50,5 +50,8 @@ public class SacrificeIParticle extends TextureSheetParticle {
     @Override
     public void tick() {
         super.tick();
+        if (!this.removed) {
+            this.setSprite(this.spriteSet.get(1, 1));
+        }
     }
 }
