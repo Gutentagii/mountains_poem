@@ -26,8 +26,12 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.NotNull;
 
-public class SanguineFlowerBlock extends FlowerBlock {
-    public SanguineFlowerBlock() {
+/**
+ * Thorn flower that damages anything without the tight enchantment stepping in it.
+ * Replaces the sanguine flower and scarlet thorns blocks, which were identical.
+ */
+public class ThornFlowerBlock extends FlowerBlock {
+    public ThornFlowerBlock() {
         super(MobEffects.DARKNESS, 100, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).sound(SoundType.GRASS).strength(1f, 1f).noCollission().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
     }
 

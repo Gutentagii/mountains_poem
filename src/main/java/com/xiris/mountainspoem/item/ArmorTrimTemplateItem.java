@@ -16,15 +16,24 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class UnderArmorTrimSmithingTemplateItem extends Item {
-    public UnderArmorTrimSmithingTemplateItem() {
+/**
+ * Armor trim smithing template. Replaces the four templates, which only differed by their
+ * description key and the recipe they unlock.
+ */
+public class ArmorTrimTemplateItem extends Item {
+    private final String descriptionKey;
+    private final String recipeName;
+
+    public ArmorTrimTemplateItem(String descriptionKey, String recipeName) {
         super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
+        this.descriptionKey = descriptionKey;
+        this.recipeName = recipeName;
     }
 
     @Override
     public void appendHoverText(@NotNull ItemStack itemstack, Level world, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
         super.appendHoverText(itemstack, world, list, flag);
-        list.add(Component.translatable("mountains_poem:under_armor_trim_smithing_template_dscr"));
+        list.add(Component.translatable(this.descriptionKey));
         list.add(Component.literal(""));
         list.add(Component.translatable("item.mountains_poem.under_armor_trim.base_slot_description"));
         list.add(Component.translatable("item.mountains_poem.under_armor_trim.applies_to"));
@@ -41,7 +50,7 @@ public class UnderArmorTrimSmithingTemplateItem extends Item {
             if (!ap.isDone())
                 for (String criteria : ap.getRemainingCriteria())
                     player.getAdvancements().award(advancement, criteria);
-            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_armor_trim_smithing_templates")});
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, this.recipeName)});
         }
     }
 }

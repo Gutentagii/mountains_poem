@@ -12,8 +12,12 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class InferiorJadeItem extends Item {
-    public InferiorJadeItem() {
+/**
+ * Jade item: awards the shared {@code collect_jade} advancement and unlocks the guide book.
+ * Replaces the green, inferior and white jade classes, which were identical.
+ */
+public class JadeItem extends Item {
+    public JadeItem() {
         super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
     }
 

@@ -10,14 +10,21 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class BloodCopperWaterHorseArmorItem extends Item {
-    public BloodCopperWaterHorseArmorItem() {
+/**
+ * Water horse armor. Replaces the five material variants, which only differed by their
+ * enchantment value and all unlock the same recipes.
+ */
+public class WaterHorseArmorItem extends Item {
+    private final int enchantmentValue;
+
+    public WaterHorseArmorItem(int enchantmentValue) {
         super(new Item.Properties().stacksTo(1).rarity(Rarity.COMMON));
+        this.enchantmentValue = enchantmentValue;
     }
 
     @Override
     public int getEnchantmentValue() {
-        return 20;
+        return this.enchantmentValue;
     }
 
     @Override
