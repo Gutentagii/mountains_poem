@@ -16,6 +16,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -37,12 +38,12 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
     public MugwortGreenNineTailedFoxHanfuItem(ArmorItem.Type type, Item.Properties properties) {
         super(new ArmorMaterial() {
             @Override
-            public int getDurabilityForType(ArmorItem.Type type) {
+            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
                 return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 25;
             }
 
             @Override
-            public int getDefenseForType(ArmorItem.Type type) {
+            public int getDefenseForType(ArmorItem.@NotNull Type type) {
                 return new int[]{2, 5, 4, 3}[type.getSlot().getIndex()];
             }
 
@@ -52,17 +53,17 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
             }
 
             @Override
-            public SoundEvent getEquipSound() {
+            public @NotNull SoundEvent getEquipSound() {
                 return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_equip_hanfu"));
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.WHITE_FOX_FUR.get()));
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "mugwort_green_nine_tailed_fox_hanfu";
             }
 
@@ -84,7 +85,7 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
             private GeoArmorRenderer<?> renderer;
 
             @Override
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 if (this.renderer == null)
                     this.renderer = new MugwortGreenNineTailedFoxHanfuArmorRenderer();
                 this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
@@ -94,7 +95,7 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
     }
 
     @Override
-    public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack itemstack, Level world, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
         super.appendHoverText(itemstack, world, list, flag);
     }
 
@@ -137,8 +138,8 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController(this, "controller", 5, this::predicate));
-        data.add(new AnimationController(this, "procedureController", 5, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "controller", 5, this::predicate));
+        data.add(new AnimationController<>(this, "procedureController", 5, this::procedurePredicate));
     }
 
     @Override

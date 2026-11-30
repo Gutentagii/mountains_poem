@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 
 public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
     private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/plague_ball.png");
@@ -24,7 +25,7 @@ public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
     }
 
     @Override
-    public void render(PlagueBallEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(@NotNull PlagueBallEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         VertexConsumer vb = bufferIn.getBuffer(RenderType.entityCutout(this.getTextureLocation(entityIn)));
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90));
@@ -35,7 +36,7 @@ public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(PlagueBallEntity entity) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull PlagueBallEntity entity) {
         return texture;
     }
 }

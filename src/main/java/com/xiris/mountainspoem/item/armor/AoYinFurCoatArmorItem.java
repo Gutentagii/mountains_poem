@@ -21,6 +21,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.Map;
@@ -31,12 +32,12 @@ public abstract class AoYinFurCoatArmorItem extends ArmorItem {
     public AoYinFurCoatArmorItem(Type type, Properties properties) {
         super(new ArmorMaterial() {
             @Override
-            public int getDurabilityForType(Type type) {
+            public int getDurabilityForType(@NotNull Type type) {
                 return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 40;
             }
 
             @Override
-            public int getDefenseForType(Type type) {
+            public int getDefenseForType(@NotNull Type type) {
                 return new int[]{4, 9, 8, 3}[type.getSlot().getIndex()];
             }
 
@@ -46,17 +47,17 @@ public abstract class AoYinFurCoatArmorItem extends ArmorItem {
             }
 
             @Override
-            public SoundEvent getEquipSound() {
+            public @NotNull SoundEvent getEquipSound() {
                 return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit")));
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "ao_yin_fur_coat";
             }
 
@@ -82,11 +83,11 @@ public abstract class AoYinFurCoatArmorItem extends ArmorItem {
             consumer.accept(new IClientItemExtensions() {
                 @Override
                 @OnlyIn(Dist.CLIENT)
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-                    HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
-                            Map.of("body", new ModelAo_yin_fur_coat(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedBody, "left_arm",
-                                    new ModelAo_yin_fur_coat(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedLeftArm, "right_arm",
-                                    new ModelAo_yin_fur_coat(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedRightArm, "head",
+                public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                    HumanoidModel<?> armorModel = new HumanoidModel<>(new ModelPart(Collections.emptyList(),
+                            Map.of("body", new ModelAo_yin_fur_coat<>(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedBody, "left_arm",
+                                    new ModelAo_yin_fur_coat<>(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedLeftArm, "right_arm",
+                                    new ModelAo_yin_fur_coat<>(Minecraft.getInstance().getEntityModels().bakeLayer(ModelAo_yin_fur_coat.LAYER_LOCATION)).bipedRightArm, "head",
                                     new ModelPart(Collections.emptyList(), Collections.emptyMap()), "hat", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
                                     "left_leg", new ModelPart(Collections.emptyList(), Collections.emptyMap()))));
                     armorModel.crouching = living.isShiftKeyDown();
@@ -103,7 +104,7 @@ public abstract class AoYinFurCoatArmorItem extends ArmorItem {
         }
 
         @Override
-        public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
             super.inventoryTick(itemstack, world, entity, slot, selected);
 
             if (entity instanceof Player player) {

@@ -10,6 +10,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public class IronShapingChiselItem extends ChiselItem {
     public IronShapingChiselItem() {
@@ -40,7 +41,7 @@ public class IronShapingChiselItem extends ChiselItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(Items.IRON_INGOT));
             }
         }, 1, -2.4f, new Item.Properties());
@@ -62,12 +63,12 @@ public class IronShapingChiselItem extends ChiselItem {
     }
 
     @Override
-    public boolean isRepairable(ItemStack itemstack) {
+    public boolean isRepairable(@NotNull ItemStack itemstack) {
         return false;
     }
 
     @Override
-    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
             _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "stone_shaping_chisel_2")});

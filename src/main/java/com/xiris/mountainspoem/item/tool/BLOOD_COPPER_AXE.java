@@ -15,6 +15,7 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class BLOOD_COPPER_AXE extends AxeItem {
     public BLOOD_COPPER_AXE() {
@@ -45,7 +46,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
         }, 1, -3f, new Item.Properties());
@@ -56,7 +57,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
     private LivingEntity shakeT;
 
     @Override
-    public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(@NotNull ItemStack stack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
 
         if (this.ShakeTime > 0 && world.isClientSide() && entity instanceof Player player) {
@@ -79,7 +80,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
     }
 
     @Override
-    public boolean hurtEnemy(ItemStack itemstack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(@NotNull ItemStack itemstack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
         boolean retval = super.hurtEnemy(itemstack, target, attacker);
 
         if (retval && !target.level().isClientSide() && attacker instanceof Player player) {

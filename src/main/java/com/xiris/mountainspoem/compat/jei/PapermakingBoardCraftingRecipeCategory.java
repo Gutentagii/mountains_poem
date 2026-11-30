@@ -14,6 +14,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public class PapermakingBoardCraftingRecipeCategory implements IRecipeCategory<PapermakingBoardCraftingRecipe> {
     public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "papermaking_board_crafting");
@@ -27,12 +28,12 @@ public class PapermakingBoardCraftingRecipeCategory implements IRecipeCategory<P
     }
 
     @Override
-    public RecipeType<PapermakingBoardCraftingRecipe> getRecipeType() {
+    public @NotNull RecipeType<PapermakingBoardCraftingRecipe> getRecipeType() {
         return MountainsPoemModJeiPlugin.PapermakingBoardCrafting_Type;
     }
 
     @Override
-    public Component getTitle() {
+    public @NotNull Component getTitle() {
         return Component.translatable("recipe.mountains_poem.papermaking_board");
     }
 
@@ -47,7 +48,7 @@ public class PapermakingBoardCraftingRecipeCategory implements IRecipeCategory<P
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, PapermakingBoardCraftingRecipe recipe, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, PapermakingBoardCraftingRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 39, 24).addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 103, 27).addItemStack(recipe.getResultItem(null));
     }

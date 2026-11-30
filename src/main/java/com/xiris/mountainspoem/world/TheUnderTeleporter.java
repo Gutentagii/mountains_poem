@@ -72,15 +72,11 @@ public class TheUnderTeleporter implements ITeleporter {
         int radius = nearby ? 16 : 128;
         poiManager.ensureLoadedAndValid(this.level, pos, radius);
 
-        Optional<BlockPos> found = poiManager.getInSquare(
-                        holder -> holder.is(poi.unwrapKey().orElseThrow()),
-                        pos, radius, PoiManager.Occupancy.ANY)
+        Optional<BlockPos> found = poiManager.getInSquare(holder -> holder.is(poi.unwrapKey().orElseThrow()), pos, radius, PoiManager.Occupancy.ANY)
                 .filter(record -> border.isWithinBounds(record.getPos()))
-                .sorted(Comparator.comparingDouble((PoiRecord record) -> record.getPos().distSqr(pos))
-                        .thenComparingInt(record -> record.getPos().getY()))
-                .filter(record -> this.level.getBlockState(record.getPos())
-                        .hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                .sorted(Comparator.comparingDouble((PoiRecord record) -> record.getPos().distSqr(pos)).thenComparingInt(record -> record.getPos().getY()))
                 .map(PoiRecord::getPos)
+                .filter(recordPos -> this.level.getBlockState(recordPos).hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
                 .findFirst();
 
         if (found.isEmpty()) {

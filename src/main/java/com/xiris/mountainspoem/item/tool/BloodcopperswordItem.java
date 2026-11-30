@@ -18,6 +18,7 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class BloodcopperswordItem extends SwordItem {
     public BloodcopperswordItem() {
@@ -48,7 +49,7 @@ public class BloodcopperswordItem extends SwordItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
         }, 3, -3f, new Item.Properties().fireResistant());
@@ -59,7 +60,7 @@ public class BloodcopperswordItem extends SwordItem {
     private LivingEntity shakeT;
 
     @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(@NotNull ItemStack stack, LivingEntity target, @NotNull LivingEntity attacker) {
         if (!target.level().isClientSide() && attacker instanceof Player player) {
             Level world = target.level();
             RandomSource random = world.random;
@@ -90,7 +91,7 @@ public class BloodcopperswordItem extends SwordItem {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(@NotNull ItemStack stack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
 
         if (this.ShakeTime > 0 && world.isClientSide() && entity instanceof Player player && this.shakeT != null) {

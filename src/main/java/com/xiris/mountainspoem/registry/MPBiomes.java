@@ -49,20 +49,14 @@ public final class MPBiomes {
         Registry<Biome> biomes = server.registryAccess().registryOrThrow(Registries.BIOME);
 
         for (LevelStem stem : server.registryAccess().registryOrThrow(Registries.LEVEL_STEM)) {
-            if (!(stem.generator() instanceof NoiseBasedChunkGenerator generator)) {
-                continue;
-            }
-            if (stem.type().is(BuiltinDimensionTypes.NETHER)) {
-                injectNether(server, stem, generator, biomes);
-            } else if (stem.type().is(BuiltinDimensionTypes.OVERWORLD)) {
-                injectOverworld(server, stem, generator, biomes);
-            }
+            if (!(stem.generator() instanceof NoiseBasedChunkGenerator generator)) continue;
+            if (stem.type().is(BuiltinDimensionTypes.NETHER)) injectNether(server, stem, generator, biomes);
+            else if (stem.type().is(BuiltinDimensionTypes.OVERWORLD)) injectOverworld(server, stem, generator, biomes);
         }
     }
 
     private static void injectNether(MinecraftServer server, LevelStem stem, NoiseBasedChunkGenerator generator, Registry<Biome> biomes) {
-        List<Pair<Climate.ParameterPoint, Holder<Biome>>> list = new ArrayList<>(
-                presetParameters(server, MultiNoiseBiomeSourceParameterList.Preset.NETHER).values());
+        List<Pair<Climate.ParameterPoint, Holder<Biome>>> list = new ArrayList<>(presetParameters(server, MultiNoiseBiomeSourceParameterList.Preset.NETHER).values());
 
         addBiome(list, biomes, "ancient_battlefields", 0.4999f, 1f, 0.1f, 0.3f, 0.3f, 0.6f, -0.5f, 0.5f, 0, -0.1f, 0.6f);
         addBiome(list, biomes, "ancient_battlefields", 0.4999f, 1f, 0.1f, 0.3f, 0.3f, 0.6f, -0.5f, 0.5f, 1, -0.1f, 0.6f);

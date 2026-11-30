@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 
 public class StoneRenderer extends EntityRenderer<StoneEntity> {
     private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/stone.png");
@@ -24,7 +25,7 @@ public class StoneRenderer extends EntityRenderer<StoneEntity> {
     }
 
     @Override
-    public void render(StoneEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(@NotNull StoneEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         VertexConsumer vb = bufferIn.getBuffer(RenderType.entityCutout(this.getTextureLocation(entityIn)));
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90));
@@ -35,7 +36,7 @@ public class StoneRenderer extends EntityRenderer<StoneEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(StoneEntity entity) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull StoneEntity entity) {
         return texture;
     }
 }

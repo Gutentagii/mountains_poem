@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public class UnderFlowerMooncakeItem extends Item {
     public UnderFlowerMooncakeItem() {
@@ -20,7 +21,7 @@ public class UnderFlowerMooncakeItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = super.finishUsingItem(itemstack, world, entity);
         double x = entity.getX();
         double y = entity.getY();
@@ -34,7 +35,7 @@ public class UnderFlowerMooncakeItem extends Item {
     }
 
     @Override
-    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer player) {
             player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath("mountains_poem", "baked_under_flower_mooncake_recipe_2")});

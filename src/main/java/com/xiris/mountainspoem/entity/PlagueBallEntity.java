@@ -24,6 +24,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
@@ -47,30 +48,30 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public ItemStack getItem() {
+    public @NotNull ItemStack getItem() {
         return PROJECTILE_ITEM;
     }
 
     @Override
-    protected ItemStack getPickupItem() {
+    protected @NotNull ItemStack getPickupItem() {
         return PROJECTILE_ITEM;
     }
 
     @Override
-    protected void doPostHurtEffects(LivingEntity entity) {
+    protected void doPostHurtEffects(@NotNull LivingEntity entity) {
         super.doPostHurtEffects(entity);
         entity.setArrowCount(entity.getArrowCount() - 1);
     }
 
     @Override
-    public void onHitEntity(EntityHitResult entityHitResult) {
+    public void onHitEntity(@NotNull EntityHitResult entityHitResult) {
         super.onHitEntity(entityHitResult);
         if (entityHitResult.getEntity() instanceof LivingEntity _entity && !_entity.level().isClientSide())
             _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 60, 1));
     }
 
     @Override
-    public void onHitBlock(BlockHitResult blockHitResult) {
+    public void onHitBlock(@NotNull BlockHitResult blockHitResult) {
         super.onHitBlock(blockHitResult);
         LevelAccessor world = this.level();
         double x = blockHitResult.getBlockPos().getX();

@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import org.jetbrains.annotations.NotNull;
 
 public class SanguineSandBlock extends Block {
     public SanguineSandBlock() {
@@ -30,12 +31,12 @@ public class SanguineSandBlock extends Block {
     }
 
     @Override
-    public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+    public int getLightBlock(@NotNull BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return 15;
     }
 
     @Override
-    public void attack(BlockState blockstate, Level world, BlockPos pos, Player entity) {
+    public void attack(@NotNull BlockState blockstate, @NotNull Level world, @NotNull BlockPos pos, @NotNull Player entity) {
         super.attack(blockstate, world, pos, entity);
         if (!entity.level().isClientSide()) {
             entity.addEffect(new MobEffectInstance(MPMobEffects.DERMATOSIS.get(), 2, 1));
@@ -44,7 +45,7 @@ public class SanguineSandBlock extends Block {
     }
 
     @Override
-    public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
+    public void entityInside(@NotNull BlockState blockstate, @NotNull Level world, @NotNull BlockPos pos, @NotNull Entity entity) {
         super.entityInside(blockstate, world, pos, entity);
         if (entity instanceof LivingEntity living)
             if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == MPItems.XUAN_HELMET_HELMET.get()
@@ -63,7 +64,7 @@ public class SanguineSandBlock extends Block {
     }
 
     @Override
-    public void stepOn(Level world, BlockPos pos, BlockState blockstate, Entity entity) {
+    public void stepOn(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState blockstate, @NotNull Entity entity) {
         super.stepOn(world, pos, blockstate, entity);
         if (entity instanceof LivingEntity living)
             if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() == MPItems.XUAN_HELMET_HELMET.get()

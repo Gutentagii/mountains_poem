@@ -4,6 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jetbrains.annotations.NotNull;
 
 public class BLOOD_COPPER_SHOVEL extends ShovelItem {
     public BLOOD_COPPER_SHOVEL() {
@@ -34,7 +35,7 @@ public class BLOOD_COPPER_SHOVEL extends ShovelItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
         }, 1, -2.8f, new Item.Properties());

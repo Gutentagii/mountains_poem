@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import org.jetbrains.annotations.NotNull;
 
 public class BloodthirstyThornsBlock extends DoublePlantBlock {
     public BloodthirstyThornsBlock() {
@@ -31,7 +32,7 @@ public class BloodthirstyThornsBlock extends DoublePlantBlock {
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState groundState, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
                 groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
                 groundState.is(MPBlocks.UNDER_DIRT.get()) ||
@@ -52,13 +53,13 @@ public class BloodthirstyThornsBlock extends DoublePlantBlock {
     }
 
     @Override
-    public void entityInside(BlockState blockstate, Level world, BlockPos pos, Entity entity) {
+    public void entityInside(@NotNull BlockState blockstate, @NotNull Level world, @NotNull BlockPos pos, @NotNull Entity entity) {
         super.entityInside(blockstate, world, pos, entity);
         hurt(world, entity);
     }
 
     @Override
-    public void stepOn(Level world, BlockPos pos, BlockState blockstate, Entity entity) {
+    public void stepOn(@NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState blockstate, @NotNull Entity entity) {
         super.stepOn(world, pos, blockstate, entity);
         hurt(world, entity);
     }

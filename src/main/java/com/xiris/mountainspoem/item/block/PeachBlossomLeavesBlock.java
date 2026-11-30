@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 
 public class PeachBlossomLeavesBlock extends LeavesBlock {
     public PeachBlossomLeavesBlock() {
@@ -15,7 +16,7 @@ public class PeachBlossomLeavesBlock extends LeavesBlock {
     }
 
     @Override
-    public void tick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
+    public void tick(@NotNull BlockState blockstate, @NotNull ServerLevel world, @NotNull BlockPos pos, @NotNull RandomSource random) {
         super.tick(blockstate, world, pos, random);
         if (world.isEmptyBlock(pos.below()))
             world.sendParticles((Math.random() < 0.7 ? MPParticleTypes.PEACH_BLOSSOMS : MPParticleTypes.PEACH_BLOSSOMS_2).get(), pos.getX(), pos.getY(), pos.getZ(), 3, 0.2, 0.2, 0.2, 0.5);

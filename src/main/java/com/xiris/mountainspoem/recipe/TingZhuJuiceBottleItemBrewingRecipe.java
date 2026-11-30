@@ -11,6 +11,7 @@ import net.minecraftforge.common.brewing.IBrewingRecipe;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.jetbrains.annotations.NotNull;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class TingZhuJuiceBottleItemBrewingRecipe implements IBrewingRecipe {
@@ -20,17 +21,17 @@ public class TingZhuJuiceBottleItemBrewingRecipe implements IBrewingRecipe {
     }
 
     @Override
-    public boolean isInput(ItemStack input) {
+    public boolean isInput(@NotNull ItemStack input) {
         return Ingredient.of(new ItemStack(MPItems.TING_ZHU_JUICE_BOTTLE.get())).test(input);
     }
 
     @Override
-    public boolean isIngredient(ItemStack ingredient) {
+    public boolean isIngredient(@NotNull ItemStack ingredient) {
         return Ingredient.of(new ItemStack(Items.FERMENTED_SPIDER_EYE)).test(ingredient);
     }
 
     @Override
-    public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
+    public @NotNull ItemStack getOutput(@NotNull ItemStack input, @NotNull ItemStack ingredient) {
         if (this.isInput(input) && this.isIngredient(ingredient)) {
             return PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.HARMING);
         }

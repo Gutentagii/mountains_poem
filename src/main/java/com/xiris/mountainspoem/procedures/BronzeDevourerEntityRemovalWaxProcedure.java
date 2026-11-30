@@ -47,9 +47,7 @@ public class BronzeDevourerEntityRemovalWaxProcedure {
             } else if (entity.getPersistentData().getBoolean("Exposed")) {
                 entity.getPersistentData().putBoolean("Exposed", false);
             }
-            player.getMainHandItem().hurtAndBreak(1, player, (p) -> {
-                p.broadcastBreakEvent(player.getUsedItemHand());
-            });
+            player.getMainHandItem().hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(player.getUsedItemHand()));
             if (world instanceof ServerLevel _level) {
                 _level.sendParticles(ParticleTypes.CRIT, x, y, z, 10, 0.3, 0.3, 0.3, 0.1);
             }

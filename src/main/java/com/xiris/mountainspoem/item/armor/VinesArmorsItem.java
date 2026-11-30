@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -41,12 +42,12 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
     public VinesArmorsItem(ArmorItem.Type type, Item.Properties properties) {
         super(new ArmorMaterial() {
             @Override
-            public int getDurabilityForType(ArmorItem.Type type) {
+            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
                 return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 27;
             }
 
             @Override
-            public int getDefenseForType(ArmorItem.Type type) {
+            public int getDefenseForType(ArmorItem.@NotNull Type type) {
                 return new int[]{3, 6, 7, 3}[type.getSlot().getIndex()];
             }
 
@@ -56,17 +57,17 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
             }
 
             @Override
-            public SoundEvent getEquipSound() {
+            public @NotNull SoundEvent getEquipSound() {
                 return SoundEvents.EMPTY;
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.DIP_OIL_VINES_PLATE.get()));
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "vines_armors";
             }
 
@@ -88,7 +89,7 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
             private GeoArmorRenderer<?> renderer;
 
             @Override
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 if (this.renderer == null)
                     this.renderer = new VinesArmorsArmorRenderer();
                 this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
@@ -98,7 +99,7 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack itemstack, Level world, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
         super.appendHoverText(itemstack, world, list, flag);
     }
 
@@ -162,8 +163,8 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-        data.add(new AnimationController(this, "controller", 5, this::predicate));
-        data.add(new AnimationController(this, "procedureController", 5, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "controller", 5, this::predicate));
+        data.add(new AnimationController<>(this, "procedureController", 5, this::procedurePredicate));
     }
 
     @Override

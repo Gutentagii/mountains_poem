@@ -19,6 +19,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.Map;
@@ -29,12 +30,12 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
     public TheBloodCopperArmorsArmorItem(ArmorItem.Type type, Item.Properties properties) {
         super(new ArmorMaterial() {
             @Override
-            public int getDurabilityForType(ArmorItem.Type type) {
+            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
                 return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 40;
             }
 
             @Override
-            public int getDefenseForType(ArmorItem.Type type) {
+            public int getDefenseForType(ArmorItem.@NotNull Type type) {
                 return new int[]{4, 9, 8, 3}[type.getSlot().getIndex()];
             }
 
@@ -44,17 +45,17 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
             }
 
             @Override
-            public SoundEvent getEquipSound() {
+            public @NotNull SoundEvent getEquipSound() {
                 return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit")));
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "blood_copper_armor";
             }
 
@@ -79,7 +80,7 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
         public void initializeClient(Consumer<IClientItemExtensions> consumer) {
             consumer.accept(new IClientItemExtensions() {
                 @Override
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
                     HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
                             Map.of("head", new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).bipedHead, "hat",
                                     new ModelPart(Collections.emptyList(), Collections.emptyMap()), "body", new ModelPart(Collections.emptyList(), Collections.emptyMap()), "right_arm", new ModelPart(Collections.emptyList(), Collections.emptyMap()),
@@ -109,7 +110,7 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
             consumer.accept(new IClientItemExtensions() {
                 @Override
                 @OnlyIn(Dist.CLIENT)
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
                     HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
                             Map.of("body", new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).bipedBody, "left_arm",
                                     new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).bipedLeftArm, "right_arm",
@@ -140,7 +141,7 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
             consumer.accept(new IClientItemExtensions() {
                 @Override
                 @OnlyIn(Dist.CLIENT)
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
                     HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
                             Map.of("left_leg", new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).bipedLeftLeg, "right_leg",
                                     new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).bipedRightLeg, "head",
@@ -170,7 +171,7 @@ public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
             consumer.accept(new IClientItemExtensions() {
                 @Override
                 @OnlyIn(Dist.CLIENT)
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
                     HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
                             Map.of("left_leg", new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).LeftBoots, "right_leg",
                                     new ModelBlood_copper(Minecraft.getInstance().getEntityModels().bakeLayer(ModelBlood_copper.LAYER_LOCATION)).RightBoots, "head",

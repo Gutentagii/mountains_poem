@@ -5,6 +5,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.NotNull;
 
 public class CarbunclesResistanceMobEffect extends MobEffect {
     public CarbunclesResistanceMobEffect() {
@@ -12,7 +13,7 @@ public class CarbunclesResistanceMobEffect extends MobEffect {
     }
 
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public void applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
         if ((Entity) entity instanceof LivingEntity living)
             living.removeEffect(MPMobEffects.CARBUNCLES.get());
     }

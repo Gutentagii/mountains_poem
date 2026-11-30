@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -42,8 +43,8 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
     }
 
     @Override
-    public void playerDestroy(Level world, Player player, BlockPos blockPos, BlockState blockState,
-                              @Nullable BlockEntity blockEntity, ItemStack itemStack) {
+    public void playerDestroy(@NotNull Level world, @NotNull Player player, @NotNull BlockPos blockPos, @NotNull BlockState blockState,
+                              @Nullable BlockEntity blockEntity, @NotNull ItemStack itemStack) {
         super.playerDestroy(world, player, blockPos, blockState, blockEntity, itemStack);
 
         if (!world.isClientSide()) {
@@ -56,18 +57,17 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState blockstate, boolean clientSide) {
+    public boolean isValidBonemealTarget(@NotNull LevelReader worldIn, @NotNull BlockPos pos, @NotNull BlockState blockstate, boolean clientSide) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState blockstate) {
+    public boolean isBonemealSuccess(@NotNull Level world, @NotNull RandomSource random, @NotNull BlockPos pos, @NotNull BlockState blockstate) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
-        BlockPos pos1 = pos;
+    public void performBonemeal(@NotNull ServerLevel world, @NotNull RandomSource random, @NotNull BlockPos pos, @NotNull BlockState blockstate) {
         List<BlockPos> offsets = List.of(
                 new BlockPos(0, -1, -1),
                 new BlockPos(0, -1, 1),
@@ -80,7 +80,7 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
         );
 
         for (BlockPos p : offsets) {
-            BlockPos targetPos = pos1.offset(p);
+            BlockPos targetPos = pos.offset(p);
             if (Math.random() < 0.2 && world.getBlockState(targetPos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "rong_grass_replaceable")))) {
                 world.setBlock(targetPos, MPBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
                 if (Math.random() < 0.3 && world.isEmptyBlock(targetPos.above())) {

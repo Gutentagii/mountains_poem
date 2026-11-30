@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -102,30 +103,25 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         super.registerGoals();
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, false) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Player.class, false, false));
-        this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Villager.class, false, false));
-        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, WanderingTrader.class, false, false));
-        this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, IronGolem.class, false, false));
+        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+        this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Villager.class, false, false));
+        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, WanderingTrader.class, false, false));
+        this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, IronGolem.class, false, false));
 
         this.goalSelector.addGoal(2, new MoveToBlockGoal(this, 0.7D, 16) {
             @Override
-            protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+            protected boolean isValidTarget(@NotNull LevelReader level, @NotNull BlockPos pos) {
                 Block block = level.getBlockState(pos).getBlock();
                 return block == MPBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get();
             }
         });
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
     }
 
     @Override
@@ -139,17 +135,17 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
+    public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
         return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_hurt")));
     }
 
     @Override
-    public SoundEvent getDeathSound() {
+    public @NotNull SoundEvent getDeathSound() {
         return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_dead")));
     }
 
@@ -183,7 +179,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
         if (this.tamedPlayer != null) compound.putUUID("TamedOwner", this.tamedPlayer.getUUID());
@@ -191,7 +187,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture")) this.setTexture(compound.getString("Texture"));
         if (compound.contains("TamedOwner") && this.level() instanceof ServerLevelAccessor) {
@@ -231,7 +227,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
+    public boolean causeFallDamage(float fallDistance, float damageMultiplier, @NotNull DamageSource source) {
         return false;
     }
 
@@ -246,7 +242,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
@@ -353,7 +349,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
         if (!this.level().isClientSide()) {
             CompoundTag data = this.getPersistentData();
             boolean isWeatheredOrOxidized = data.getBoolean("Weathered") || data.getBoolean("Oxidized");

@@ -41,6 +41,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -106,15 +107,15 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
                     return false;
                 }
         ));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, LeiEntity.class, false, true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, GuEagleEntity.class, false, true));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Sheep.class, false, true));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Cow.class, false, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LeiEntity.class, false, true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, GuEagleEntity.class, false, true));
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Sheep.class, false, true));
+        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Cow.class, false, true));
         this.goalSelector.addGoal(6, new BreakDoorGoal(this, e -> true));
-        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Villager.class, false, true));
+        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Villager.class, false, true));
         this.goalSelector.addGoal(8, new MeleeAttackGoal(this, 1.2, false) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -224,11 +225,6 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
     }
@@ -239,22 +235,22 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull_step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
+    public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
         return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")));
     }
 
     @Override
-    public SoundEvent getDeathSound() {
+    public @NotNull SoundEvent getDeathSound() {
         return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")));
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurt(@NotNull DamageSource source, float amount) {
         LevelAccessor world = this.level();
         final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -292,7 +288,7 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public void die(DamageSource source) {
+    public void die(@NotNull DamageSource source) {
         super.die(source);
         LevelAccessor world = this.level();
         double x = this.getX();
@@ -308,13 +304,13 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
@@ -341,19 +337,19 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public void remove(RemovalReason reason) {
+    public void remove(@NotNull RemovalReason reason) {
         this.bossInfo.setVisible(false);
         this.bossInfo.removeAllPlayers();
         super.remove(reason);
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
     @Override
-    public void performRangedAttack(LivingEntity target, float flval) {
+    public void performRangedAttack(@NotNull LivingEntity target, float flval) {
         PlagueBallEntity.shoot(this, target);
     }
 
@@ -363,13 +359,13 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     @Override
-    public void startSeenByPlayer(ServerPlayer player) {
+    public void startSeenByPlayer(@NotNull ServerPlayer player) {
         super.startSeenByPlayer(player);
         this.bossInfo.addPlayer(player);
     }
 
     @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
+    public void stopSeenByPlayer(@NotNull ServerPlayer player) {
         super.stopSeenByPlayer(player);
         this.bossInfo.removePlayer(player);
     }

@@ -20,6 +20,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -81,7 +82,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
             private final int slot = 0;
 
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/rcopper")));
             }
         }));
@@ -89,7 +90,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
             private final int slot = 1;
 
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "block_pattern")));
             }
         }));
@@ -97,7 +98,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
             private final int slot = 2;
 
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "mobs_pattern")));
             }
         }));
@@ -105,7 +106,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
             private final int slot = 3;
 
             @Override
-            public boolean mayPlace(ItemStack stack) {
+            public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;
             }
         }));
@@ -117,7 +118,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         if (this.bound) {
             if (this.boundItemMatcher != null)
                 return this.boundItemMatcher.get();
@@ -130,7 +131,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
     }
 
     @Override
-    public ItemStack quickMoveStack(Player playerIn, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player playerIn, int index) {
         ItemStack itemstack = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
         if (slot.hasItem()) {
@@ -162,7 +163,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
     }
 
     @Override /* failed to load code for net.minecraft.world.inventory.AbstractContainerMenu */
-    public void removed(Player playerIn) {
+    public void removed(@NotNull Player playerIn) {
         super.removed(playerIn);
         if (!this.bound && playerIn instanceof ServerPlayer serverPlayer) {
             if (!serverPlayer.isAlive() || serverPlayer.hasDisconnected()) {

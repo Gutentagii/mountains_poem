@@ -15,6 +15,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
 public class BloodthirstyChrysanthemumBlock extends FlowerBlock {
     public BloodthirstyChrysanthemumBlock() {
@@ -22,13 +23,13 @@ public class BloodthirstyChrysanthemumBlock extends FlowerBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         Vec3 offset = state.getOffset(world, pos);
         return box(4.8, 11.2, 4.8, 11.2, 15.6, 11.2).move(offset.x, offset.y, offset.z);
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState groundState, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
                 groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
                 groundState.is(MPBlocks.UNDER_DIRT.get()) ||
@@ -39,7 +40,7 @@ public class BloodthirstyChrysanthemumBlock extends FlowerBlock {
     }
 
     @Override
-    public boolean canSurvive(BlockState blockstate, LevelReader worldIn, BlockPos pos) {
+    public boolean canSurvive(@NotNull BlockState blockstate, LevelReader worldIn, BlockPos pos) {
         BlockPos blockpos = pos.below();
         BlockState groundState = worldIn.getBlockState(blockpos);
         return this.mayPlaceOn(groundState, worldIn, blockpos);

@@ -14,6 +14,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public class DryingBoardCraftingRecipeCategory implements IRecipeCategory<DryingBoardCraftingRecipe> {
     public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "drying_board_crafting");
@@ -27,12 +28,12 @@ public class DryingBoardCraftingRecipeCategory implements IRecipeCategory<Drying
     }
 
     @Override
-    public RecipeType<DryingBoardCraftingRecipe> getRecipeType() {
+    public @NotNull RecipeType<DryingBoardCraftingRecipe> getRecipeType() {
         return MountainsPoemModJeiPlugin.DryingBoardCrafting_Type;
     }
 
     @Override
-    public Component getTitle() {
+    public @NotNull Component getTitle() {
         return Component.translatable("recipe.mountains_poem.drying_board");
     }
 
@@ -47,7 +48,7 @@ public class DryingBoardCraftingRecipeCategory implements IRecipeCategory<Drying
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, DryingBoardCraftingRecipe recipe, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, DryingBoardCraftingRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 34, 26).addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 89, 27).addItemStack(recipe.getResultItem(null));
     }

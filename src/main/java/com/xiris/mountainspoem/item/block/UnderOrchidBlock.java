@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import org.jetbrains.annotations.NotNull;
 
 public class UnderOrchidBlock extends DoublePlantBlock {
     public UnderOrchidBlock() {
@@ -20,7 +21,7 @@ public class UnderOrchidBlock extends DoublePlantBlock {
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState groundState, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
                 groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
                 groundState.is(MPBlocks.UNDER_DIRT.get()) ||

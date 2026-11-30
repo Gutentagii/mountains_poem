@@ -14,10 +14,10 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraftforge.common.ForgeSpawnEggItem;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
@@ -72,7 +72,7 @@ public final class MPItems {
                     new Item.Properties().stacksTo(64)
             ) {
                 @Override
-                public InteractionResult useOn(UseOnContext context) {
+                public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
                     if (!context.getLevel().isClientSide) {
                         BlockPos pos = context.getClickedPos().above();
                         Entity entity = MPEntities.BRONZE_DEVOURER.get().create(context.getLevel());
@@ -91,7 +91,7 @@ public final class MPItems {
     public static final RegistryObject<Item> BRONZE_DEVOURER_WEATHERED_SPAWN_EGG = REGISTRY.register("bronze_devourer_weathered_spawn_egg",
             () -> new ForgeSpawnEggItem(MPEntities.BRONZE_DEVOURER, -4682920, -13282754, new Item.Properties().stacksTo(64)) {
                 @Override
-                public InteractionResult useOn(UseOnContext context) {
+                public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
                     if (!context.getLevel().isClientSide()) {
                         BlockPos pos = context.getClickedPos().above();
                         Entity entity = MPEntities.BRONZE_DEVOURER.get().create(context.getLevel());
@@ -109,7 +109,7 @@ public final class MPItems {
     public static final RegistryObject<Item> BRONZE_DEVOURER_WAXED_SPAWN_EGG = REGISTRY.register("bronze_devourer_waxed_spawn_egg",
             () -> new ForgeSpawnEggItem(MPEntities.BRONZE_DEVOURER, -4682920, -13282754, new Item.Properties().stacksTo(64)) {
                 @Override
-                public InteractionResult useOn(UseOnContext context) {
+                public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
                     if (!context.getLevel().isClientSide()) {
                         BlockPos pos = context.getClickedPos().above();
                         Entity entity = MPEntities.BRONZE_DEVOURER.get().create(context.getLevel());
@@ -126,7 +126,7 @@ public final class MPItems {
     public static final RegistryObject<Item> BRONZE_DEVOURER_EXPOSED_WAXED_SPAWN_EGG = REGISTRY.register("bronze_devourer_exposed_waxed_spawn_egg",
             () -> new ForgeSpawnEggItem(MPEntities.BRONZE_DEVOURER, -4682920, -13282754, new Item.Properties().stacksTo(64)) {
                 @Override
-                public InteractionResult useOn(UseOnContext context) {
+                public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
                     if (!context.getLevel().isClientSide()) {
                         BlockPos pos = context.getClickedPos().above();
                         Entity entity = MPEntities.BRONZE_DEVOURER.get().create(context.getLevel());
@@ -144,7 +144,7 @@ public final class MPItems {
     public static final RegistryObject<Item> BRONZE_DEVOURER_WEATHERED_WAXED_SPAWN_EGG = REGISTRY.register("bronze_devourer_weathered_waxed_spawn_egg",
             () -> new ForgeSpawnEggItem(MPEntities.BRONZE_DEVOURER, -4682920, -13282754, new Item.Properties().stacksTo(64)) {
                 @Override
-                public InteractionResult useOn(UseOnContext context) {
+                public @NotNull InteractionResult useOn(@NotNull UseOnContext context) {
                     if (!context.getLevel().isClientSide()) {
                         BlockPos pos = context.getClickedPos().above();
                         Entity entity = MPEntities.BRONZE_DEVOURER.get().create(context.getLevel());

@@ -6,6 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jetbrains.annotations.NotNull;
 
 public class UnderIronSwordItem extends SwordItem {
     public UnderIronSwordItem() {
@@ -36,7 +37,7 @@ public class UnderIronSwordItem extends SwordItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.UNDER_IRONS.get()));
             }
         }, 3, -2.5f, new Item.Properties());
@@ -53,7 +54,7 @@ public class UnderIronSwordItem extends SwordItem {
     }
 
     @Override
-    public boolean isRepairable(ItemStack itemstack) {
+    public boolean isRepairable(@NotNull ItemStack itemstack) {
         return false;
     }
 }

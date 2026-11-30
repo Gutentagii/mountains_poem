@@ -40,6 +40,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -51,24 +52,17 @@ import java.util.function.Predicate;
 public class ServerEvents {
     private static Block HaveBlock(Block original) {
         if (original == MPBlocks.JIANG_LOG.get()) return MPBlocks.STRIPPED_JIANG_LOG.get();
-        if (original == MPBlocks.JIANG_WOOD.get())
-            return MPBlocks.STRIPPED_JIANG_WOOD.get();
+        if (original == MPBlocks.JIANG_WOOD.get()) return MPBlocks.STRIPPED_JIANG_WOOD.get();
         if (original == MPBlocks.YAN_LOG.get()) return MPBlocks.STRIPPED_YAN_LOG.get();
         if (original == MPBlocks.YAN_WOOD.get()) return MPBlocks.STRIPPED_YAN_WOOD.get();
-        if (original == MPBlocks.HUANG_GUAN_LOG.get())
-            return MPBlocks.STRIPPED_HUANG_GUAN_LOG.get();
-        if (original == MPBlocks.HUANG_GUAN_WOOD.get())
-            return MPBlocks.STRIPPED_HUANG_GUAN_WOOD.get();
-        if (original == MPBlocks.SHATANG_LOG.get())
-            return MPBlocks.STRIPPED_SHATANG_LOG.get();
-        if (original == MPBlocks.SHATANG_WOOD.get())
-            return MPBlocks.STRIPPED_SHA_TANG_WOOD.get();
+        if (original == MPBlocks.HUANG_GUAN_LOG.get()) return MPBlocks.STRIPPED_HUANG_GUAN_LOG.get();
+        if (original == MPBlocks.HUANG_GUAN_WOOD.get()) return MPBlocks.STRIPPED_HUANG_GUAN_WOOD.get();
+        if (original == MPBlocks.SHATANG_LOG.get()) return MPBlocks.STRIPPED_SHATANG_LOG.get();
+        if (original == MPBlocks.SHATANG_WOOD.get()) return MPBlocks.STRIPPED_SHA_TANG_WOOD.get();
         if (original == MPBlocks.PAN_LOG.get()) return MPBlocks.STRIPPED_PAN_LOG.get();
         if (original == MPBlocks.PAN_WOOD.get()) return MPBlocks.STRIPPED_PAN_WOOD.get();
-        if (original == MPBlocks.PEACH_BLOSSOM_LOG.get())
-            return MPBlocks.STRIPPED_PEACH_BLOSSOM_LOG.get();
-        if (original == MPBlocks.PEACH_BLOSSOM_WOOD.get())
-            return MPBlocks.STRIPPED_PEACH_BLOSSOM_WOOD.get();
+        if (original == MPBlocks.PEACH_BLOSSOM_LOG.get()) return MPBlocks.STRIPPED_PEACH_BLOSSOM_LOG.get();
+        if (original == MPBlocks.PEACH_BLOSSOM_WOOD.get()) return MPBlocks.STRIPPED_PEACH_BLOSSOM_WOOD.get();
         return null;
     }
 
@@ -212,12 +206,12 @@ public class ServerEvents {
         if (!player.isShiftKeyDown() && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zun_bottle"))) && player instanceof ServerPlayer) {
             player.openMenu(new MenuProvider() {
                 @Override
-                public Component getDisplayName() {
+                public @NotNull Component getDisplayName() {
                     return Component.literal("ZunBottles");
                 }
 
                 @Override
-                public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                public AbstractContainerMenu createMenu(int id, @NotNull Inventory inventory, @NotNull Player player) {
                     return new ZunBottlesMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(pos));
                 }
             });

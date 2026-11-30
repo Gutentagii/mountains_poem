@@ -8,7 +8,6 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class ItemAnimationFactory {
-
     public static void animatedItems(Player player) {
         if (!player.level().isClientSide()) return;
 

@@ -17,6 +17,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
 public class JianmeibambooBlock extends SugarCaneBlock implements EntityBlock {
     public JianmeibambooBlock() {
@@ -24,13 +25,13 @@ public class JianmeibambooBlock extends SugarCaneBlock implements EntityBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getShape(BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         Vec3 offset = state.getOffset(world, pos);
         return box(6, 0, 6, 12, 16, 12).move(offset.x, offset.y, offset.z);
     }
 
     @Override
-    public void randomTick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
+    public void randomTick(@NotNull BlockState blockstate, ServerLevel world, BlockPos pos, @NotNull RandomSource random) {
         if (world.isEmptyBlock(pos.above())) {
             int i = 1;
             while (world.getBlockState(pos.below(i)).is(this)) ++i;
@@ -46,12 +47,12 @@ public class JianmeibambooBlock extends SugarCaneBlock implements EntityBlock {
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new JianmeibambooBlockEntity(pos, state);
     }
 
     @Override
-    public boolean triggerEvent(BlockState state, Level world, BlockPos pos, int eventID, int eventParam) {
+    public boolean triggerEvent(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, int eventID, int eventParam) {
         super.triggerEvent(state, world, pos, eventID, eventParam);
         BlockEntity blockEntity = world.getBlockEntity(pos);
         return blockEntity != null && blockEntity.triggerEvent(eventID, eventParam);

@@ -14,6 +14,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 public class DippingSauceRecipeCategory implements IRecipeCategory<DippingSauceRecipe> {
     public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "dipping_sauce");
@@ -27,12 +28,12 @@ public class DippingSauceRecipeCategory implements IRecipeCategory<DippingSauceR
     }
 
     @Override
-    public RecipeType<DippingSauceRecipe> getRecipeType() {
+    public @NotNull RecipeType<DippingSauceRecipe> getRecipeType() {
         return MountainsPoemModJeiPlugin.DippingSauce_Type;
     }
 
     @Override
-    public Component getTitle() {
+    public @NotNull Component getTitle() {
         return Component.translatable("recipe.mountains_poem.dipping_sauce");
     }
 
@@ -47,7 +48,7 @@ public class DippingSauceRecipeCategory implements IRecipeCategory<DippingSauceR
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, DippingSauceRecipe recipe, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, DippingSauceRecipe recipe, @NotNull IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 13).addIngredients(recipe.getIngredients().get(0));
         builder.addSlot(RecipeIngredientRole.INPUT, 8, 42).addIngredients(recipe.getIngredients().get(1));
         builder.addSlot(RecipeIngredientRole.OUTPUT, 43, 30).addItemStack(recipe.getResultItem(null));

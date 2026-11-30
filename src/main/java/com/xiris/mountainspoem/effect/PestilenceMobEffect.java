@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.level.LevelAccessor;
+import org.jetbrains.annotations.NotNull;
 
 public class PestilenceMobEffect extends MobEffect {
     public PestilenceMobEffect() {
@@ -20,7 +21,7 @@ public class PestilenceMobEffect extends MobEffect {
     }
 
     @Override
-    public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+    public void addAttributeModifiers(LivingEntity entity, @NotNull AttributeMap attributeMap, int amplifier) {
         entity.setMaxUpStep((float) (entity.maxUpStep() - 0.5));
         entity.setAirSupply(0);
         if ((Entity) entity instanceof LivingEntity _entity)
@@ -39,7 +40,7 @@ public class PestilenceMobEffect extends MobEffect {
     }
 
     @Override
-    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+    public void removeAttributeModifiers(@NotNull LivingEntity entity, @NotNull AttributeMap attributeMap, int amplifier) {
         super.removeAttributeModifiers(entity, attributeMap, amplifier);
         entity.setMaxUpStep((float) (entity.maxUpStep() + 0.5));
     }

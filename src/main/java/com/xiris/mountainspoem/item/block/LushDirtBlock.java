@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class LushDirtBlock extends Block {
@@ -25,8 +26,8 @@ public class LushDirtBlock extends Block {
     }
 
     @Override
-    public void playerDestroy(Level world, Player player, BlockPos pos, BlockState blockState,
-                              @Nullable BlockEntity blockEntity, ItemStack itemStack) {
+    public void playerDestroy(@NotNull Level world, @NotNull Player player, @NotNull BlockPos pos, @NotNull BlockState blockState,
+                              @Nullable BlockEntity blockEntity, @NotNull ItemStack itemStack) {
         super.playerDestroy(world, player, pos, blockState, blockEntity, itemStack);
 
 

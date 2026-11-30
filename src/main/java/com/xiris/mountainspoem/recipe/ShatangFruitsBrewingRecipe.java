@@ -12,6 +12,7 @@ import net.minecraftforge.common.brewing.IBrewingRecipe;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.jetbrains.annotations.NotNull;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ShatangFruitsBrewingRecipe implements IBrewingRecipe {
@@ -27,12 +28,12 @@ public class ShatangFruitsBrewingRecipe implements IBrewingRecipe {
     }
 
     @Override
-    public boolean isIngredient(ItemStack ingredient) {
+    public boolean isIngredient(@NotNull ItemStack ingredient) {
         return Ingredient.of(new ItemStack(MPItems.SHATANG_FRUIT.get())).test(ingredient);
     }
 
     @Override
-    public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
+    public @NotNull ItemStack getOutput(@NotNull ItemStack input, @NotNull ItemStack ingredient) {
         if (this.isInput(input) && this.isIngredient(ingredient)) {
             return PotionUtils.setPotion(new ItemStack(input.getItem()), Potions.WATER_BREATHING);
         }

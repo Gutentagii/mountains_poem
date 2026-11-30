@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import org.jetbrains.annotations.NotNull;
 
 public class UnderFlowerBlock extends FlowerBlock {
     public UnderFlowerBlock() {
@@ -19,7 +20,7 @@ public class UnderFlowerBlock extends FlowerBlock {
     }
 
     @Override
-    public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState groundState, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
                 groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
                 groundState.is(MPBlocks.UNDER_DIRT.get()) ||
@@ -29,7 +30,7 @@ public class UnderFlowerBlock extends FlowerBlock {
     }
 
     @Override
-    public boolean canSurvive(BlockState blockstate, LevelReader worldIn, BlockPos pos) {
+    public boolean canSurvive(@NotNull BlockState blockstate, LevelReader worldIn, BlockPos pos) {
         BlockPos blockpos = pos.below();
         BlockState groundState = worldIn.getBlockState(blockpos);
         return this.mayPlaceOn(groundState, worldIn, blockpos);

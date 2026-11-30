@@ -23,6 +23,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -45,7 +46,7 @@ public class TheUnderPortalBlock extends NetherPortalBlock {
     }
 
     @Override
-    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         // Keep the_under portal blocks from spawning vanilla nether mobs.
     }
 
@@ -59,8 +60,8 @@ public class TheUnderPortalBlock extends NetherPortalBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    public @NotNull BlockState updateShape(BlockState state, Direction direction, @NotNull BlockState neighborState,
+                                           @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos neighborPos) {
         Direction.Axis changedAxis = direction.getAxis();
         Direction.Axis portalAxis = state.getValue(AXIS);
         boolean horizontalMismatch = portalAxis != changedAxis && changedAxis.isHorizontal();
@@ -75,7 +76,7 @@ public class TheUnderPortalBlock extends NetherPortalBlock {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+    public void animateTick(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         for (int i = 0; i < 4; i++) {
             double px = pos.getX() + random.nextFloat();
             double py = pos.getY() + random.nextFloat();
@@ -103,7 +104,7 @@ public class TheUnderPortalBlock extends NetherPortalBlock {
     }
 
     @Override
-    public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    public void entityInside(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
         if (level.isClientSide || !entity.canChangeDimensions()) {
             return;
         }

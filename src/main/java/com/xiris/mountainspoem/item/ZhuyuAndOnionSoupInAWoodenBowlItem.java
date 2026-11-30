@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public class ZhuyuAndOnionSoupInAWoodenBowlItem extends Item {
     public ZhuyuAndOnionSoupInAWoodenBowlItem() {
@@ -18,7 +19,7 @@ public class ZhuyuAndOnionSoupInAWoodenBowlItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
         ItemStack retval = new ItemStack(Items.BOWL);
         super.finishUsingItem(itemstack, world, entity);
         double x = entity.getX();

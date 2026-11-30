@@ -11,6 +11,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import org.jetbrains.annotations.NotNull;
 
 public class PaperPulpBucketItem extends Item {
     public PaperPulpBucketItem() {
@@ -18,7 +19,7 @@ public class PaperPulpBucketItem extends Item {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         LevelAccessor world = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();

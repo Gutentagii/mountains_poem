@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 
@@ -39,7 +40,7 @@ public class WaterHorseScreen extends AbstractContainerScreen<WaterHorseMenu> {
     private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/water_horse.png");
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         this.renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
         if (((Entity) ((LevelAccessor) this.world instanceof Level _level ? new HuHorseEntity(MPEntities.WATER_HORSE.get(), _level) : null)) instanceof LivingEntity livingEntity) {

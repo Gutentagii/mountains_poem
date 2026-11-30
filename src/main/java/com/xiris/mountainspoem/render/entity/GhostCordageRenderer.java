@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.NotNull;
 
 public class GhostCordageRenderer extends EntityRenderer<GhostCordageEntity> {
     private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/ghost_cordage.png");
@@ -24,7 +25,7 @@ public class GhostCordageRenderer extends EntityRenderer<GhostCordageEntity> {
     }
 
     @Override
-    public void render(GhostCordageEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(@NotNull GhostCordageEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         VertexConsumer vb = bufferIn.getBuffer(RenderType.entityCutout(this.getTextureLocation(entityIn)));
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90));
@@ -35,7 +36,7 @@ public class GhostCordageRenderer extends EntityRenderer<GhostCordageEntity> {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(GhostCordageEntity entity) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull GhostCordageEntity entity) {
         return texture;
     }
 }

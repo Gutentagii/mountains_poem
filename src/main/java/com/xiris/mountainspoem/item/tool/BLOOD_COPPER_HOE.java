@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 
 public class BLOOD_COPPER_HOE extends HoeItem {
     public BLOOD_COPPER_HOE() {
@@ -39,14 +40,14 @@ public class BLOOD_COPPER_HOE extends HoeItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
         }, 0, -3f, new Item.Properties());
     }
 
     @Override
-    public boolean mineBlock(ItemStack stack, Level world, BlockState state, BlockPos pos, LivingEntity entity) {
+    public boolean mineBlock(@NotNull ItemStack stack, Level world, @NotNull BlockState state, @NotNull BlockPos pos, @NotNull LivingEntity entity) {
         if (!world.isClientSide()) {
             if (state.is(Blocks.TORCHFLOWER)) {
                 this.spawnSeeds(world, pos, Items.TORCHFLOWER_SEEDS);

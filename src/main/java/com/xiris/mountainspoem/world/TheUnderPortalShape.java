@@ -54,7 +54,7 @@ public class TheUnderPortalShape {
         return Optional.of(new TheUnderPortalShape(level, pos, other)).filter(predicate);
     }
 
-    public TheUnderPortalShape(LevelAccessor level, BlockPos pos, Direction.Axis axis) {
+    public TheUnderPortalShape(LevelAccessor level, @org.jetbrains.annotations.Nullable BlockPos pos, Direction.Axis axis) {
         this.level = level;
         this.axis = axis;
         this.rightDir = axis == Direction.Axis.X ? Direction.WEST : Direction.SOUTH;

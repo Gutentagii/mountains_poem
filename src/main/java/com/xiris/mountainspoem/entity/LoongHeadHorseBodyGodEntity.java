@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -96,7 +97,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
+    protected float getStandingEyeHeight(@NotNull Pose poseIn, @NotNull EntityDimensions sizeIn) {
         return 4F;
     }
 
@@ -108,7 +109,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.5, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -120,29 +121,19 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void tame(Player pPlayer) {
+    public void tame(@NotNull Player pPlayer) {
         super.tame(pPlayer);
         this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2D, 10.0F, 2.0F, false));
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent) {
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel pLevel, @NotNull AgeableMob pOtherParent) {
         return null;
     }
 
     @Override
     public boolean isFood(ItemStack pStack) {
         return pStack.is(Items.GOLDEN_APPLE);
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return false;
     }
 
     @Override
@@ -156,12 +147,12 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.horse.step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
         return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan_hurt"));
     }
 
@@ -184,14 +175,14 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
         compound.putInt("Temper", this.getTemper());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
@@ -200,7 +191,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (this.isFood(stack)) {
             if (this.getHealth() < this.getMaxHealth()) {
@@ -238,7 +229,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void travel(Vec3 travelVector) {
+    public void travel(@NotNull Vec3 travelVector) {
         Entity passenger = this.getControllingPassenger();
         if (this.isVehicle() && passenger instanceof LivingEntity rider) {
             this.setYRot(rider.getYRot());
@@ -275,7 +266,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 

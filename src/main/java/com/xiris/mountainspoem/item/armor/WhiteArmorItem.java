@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
 import java.util.Map;
@@ -32,12 +33,12 @@ public abstract class WhiteArmorItem extends ArmorItem {
     public WhiteArmorItem(ArmorItem.Type type, Item.Properties properties) {
         super(new ArmorMaterial() {
             @Override
-            public int getDurabilityForType(ArmorItem.Type type) {
+            public int getDurabilityForType(ArmorItem.@NotNull Type type) {
                 return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 15;
             }
 
             @Override
-            public int getDefenseForType(ArmorItem.Type type) {
+            public int getDefenseForType(ArmorItem.@NotNull Type type) {
                 return new int[]{2, 6, 5, 2}[type.getSlot().getIndex()];
             }
 
@@ -47,17 +48,17 @@ public abstract class WhiteArmorItem extends ArmorItem {
             }
 
             @Override
-            public SoundEvent getEquipSound() {
+            public @NotNull SoundEvent getEquipSound() {
                 return SoundEvents.EMPTY;
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.WHITE_FOX_FUR.get()));
             }
 
             @Override
-            public String getName() {
+            public @NotNull String getName() {
                 return "white_fox_coat";
             }
 
@@ -83,7 +84,7 @@ public abstract class WhiteArmorItem extends ArmorItem {
             consumer.accept(new IClientItemExtensions() {
                 @Override
                 @OnlyIn(Dist.CLIENT)
-                public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
+                public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
                     HumanoidModel armorModel = new HumanoidModel(new ModelPart(Collections.emptyList(),
                             Map.of("body", new ModelWhite_fox_coat(Minecraft.getInstance().getEntityModels().bakeLayer(ModelWhite_fox_coat.LAYER_LOCATION)).bipedBody, "left_arm",
                                     new ModelWhite_fox_coat(Minecraft.getInstance().getEntityModels().bakeLayer(ModelWhite_fox_coat.LAYER_LOCATION)).bipedLeftArm, "right_arm",
@@ -104,7 +105,7 @@ public abstract class WhiteArmorItem extends ArmorItem {
         }
 
         @Override
-        public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
             super.inventoryTick(itemstack, world, entity, slot, selected);
             if (entity instanceof Player player && Iterables.contains(player.getArmorSlots(), itemstack)) {
                 if (!player.level().isClientSide())

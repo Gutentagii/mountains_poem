@@ -8,6 +8,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.NotNull;
 
 @Mod.EventBusSubscriber
 public class TheUnderDimension {
@@ -18,7 +19,7 @@ public class TheUnderDimension {
         public static void registerDimensionSpecialEffects(RegisterDimensionSpecialEffectsEvent event) {
             DimensionSpecialEffects customEffect = new DimensionSpecialEffects(192f, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
                 @Override
-                public Vec3 getBrightnessDependentFogColor(Vec3 color, float sunHeight) {
+                public @NotNull Vec3 getBrightnessDependentFogColor(@NotNull Vec3 color, float sunHeight) {
                     return color;
                 }
 

@@ -6,6 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import org.jetbrains.annotations.NotNull;
 
 public class TeethGraverItem extends AxeItem {
     public TeethGraverItem() {
@@ -36,7 +37,7 @@ public class TeethGraverItem extends AxeItem {
             }
 
             @Override
-            public Ingredient getRepairIngredient() {
+            public @NotNull Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(MPItems.LEI_TEETH.get()));
             }
         }, 1, -2.5f, new Item.Properties());
@@ -58,7 +59,7 @@ public class TeethGraverItem extends AxeItem {
     }
 
     @Override
-    public boolean isRepairable(ItemStack itemstack) {
+    public boolean isRepairable(@NotNull ItemStack itemstack) {
         return false;
     }
 }

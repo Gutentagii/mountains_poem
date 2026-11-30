@@ -12,6 +12,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class PapermakingBoardCraftingRecipe implements Recipe<SimpleContainer> {
@@ -26,19 +27,19 @@ public class PapermakingBoardCraftingRecipe implements Recipe<SimpleContainer> {
     }
 
     @Override
-    public boolean matches(SimpleContainer pContainer, Level pLevel) {
+    public boolean matches(@NotNull SimpleContainer pContainer, Level pLevel) {
         pLevel.isClientSide();
         return false;
         //return recipeItems.get(0).test(pContainer.getItem(1));
     }
 
     @Override
-    public NonNullList<Ingredient> getIngredients() {
+    public @NotNull NonNullList<Ingredient> getIngredients() {
         return this.recipeItems;
     }
 
     @Override
-    public ItemStack assemble(SimpleContainer pContainer, RegistryAccess access) {
+    public @NotNull ItemStack assemble(@NotNull SimpleContainer pContainer, @NotNull RegistryAccess access) {
         return this.output;
     }
 
@@ -48,22 +49,22 @@ public class PapermakingBoardCraftingRecipe implements Recipe<SimpleContainer> {
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess access) {
+    public @NotNull ItemStack getResultItem(@NotNull RegistryAccess access) {
         return this.output.copy();
     }
 
     @Override
-    public ResourceLocation getId() {
+    public @NotNull ResourceLocation getId() {
         return this.id;
     }
 
     @Override
-    public RecipeType<?> getType() {
+    public @NotNull RecipeType<?> getType() {
         return TYPE;
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public @NotNull RecipeSerializer<?> getSerializer() {
         return Serializer.INSTANCE;
     }
 
@@ -77,7 +78,7 @@ public class PapermakingBoardCraftingRecipe implements Recipe<SimpleContainer> {
         public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "papermaking_board_crafting");
 
         @Override
-        public PapermakingBoardCraftingRecipe fromJson(ResourceLocation pRecipeId, JsonObject pSerializedRecipe) {
+        public @NotNull PapermakingBoardCraftingRecipe fromJson(@NotNull ResourceLocation pRecipeId, @NotNull JsonObject pSerializedRecipe) {
             ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(pSerializedRecipe, "output"));
             JsonArray ingredients = GsonHelper.getAsJsonArray(pSerializedRecipe, "ingredients");
             NonNullList<Ingredient> inputs = NonNullList.withSize(1, Ingredient.EMPTY);
@@ -88,7 +89,7 @@ public class PapermakingBoardCraftingRecipe implements Recipe<SimpleContainer> {
         }
 
         @Override
-        public @Nullable PapermakingBoardCraftingRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+        public @Nullable PapermakingBoardCraftingRecipe fromNetwork(@NotNull ResourceLocation id, FriendlyByteBuf buf) {
             NonNullList<Ingredient> inputs = NonNullList.withSize(buf.readInt(), Ingredient.EMPTY);
             inputs.replaceAll(ignored -> Ingredient.fromNetwork(buf));
             ItemStack output = buf.readItem();

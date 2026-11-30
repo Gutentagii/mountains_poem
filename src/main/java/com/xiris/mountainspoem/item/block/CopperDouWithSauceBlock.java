@@ -36,6 +36,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.util.FakePlayerFactory;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
@@ -52,22 +53,22 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
+    public boolean propagatesSkylightDown(@NotNull BlockState state, @NotNull BlockGetter reader, @NotNull BlockPos pos) {
         return true;
     }
 
     @Override
-    public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+    public int getLightBlock(@NotNull BlockState state, @NotNull BlockGetter worldIn, @NotNull BlockPos pos) {
         return 0;
     }
 
     @Override
-    public VoxelShape getVisualShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getVisualShape(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return Shapes.empty();
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter world, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return Shapes.or(box(1.5, 0, 1.5, 14.5, 1, 14.5), box(4.5, 1, 4.5, 11.5, 7, 11.5), box(1.5, 7, 1.5, 14.5, 14, 14.5));
     }
 
@@ -82,16 +83,15 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override
-    public InteractionResult use(BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit) {
+    public @NotNull InteractionResult use(BlockState blockstate, @NotNull Level world, @NotNull BlockPos pos, Player entity, @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
         int layer = blockstate.getValue(LAYER);
-        BlockPos pos1 = pos;
 
         entity.swing(hand, true);
 
         if (layer == 2)
-            world.setBlock(pos1, MPBlocks.COPPER_DOU.get().defaultBlockState().setValue(FACING, blockstate.getValue(FACING)), 3);
+            world.setBlock(pos, MPBlocks.COPPER_DOU.get().defaultBlockState().setValue(FACING, blockstate.getValue(FACING)), 3);
         else
-            world.setBlock(pos1, blockstate.setValue(LAYER, layer + 1), 3);
+            world.setBlock(pos, blockstate.setValue(LAYER, layer + 1), 3);
 
         ItemStack held = entity.getItemInHand(hand);
 
@@ -140,18 +140,18 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override
-    public MenuProvider getMenuProvider(BlockState state, Level worldIn, BlockPos pos) {
+    public MenuProvider getMenuProvider(@NotNull BlockState state, Level worldIn, @NotNull BlockPos pos) {
         BlockEntity tileEntity = worldIn.getBlockEntity(pos);
         return tileEntity instanceof MenuProvider menuProvider ? menuProvider : null;
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new CopperDouWithSauceBlockEntity(pos, state);
     }
 
     @Override
-    public boolean triggerEvent(BlockState state, Level world, BlockPos pos, int eventID, int eventParam) {
+    public boolean triggerEvent(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, int eventID, int eventParam) {
         super.triggerEvent(state, world, pos, eventID, eventParam);
         BlockEntity blockEntity = world.getBlockEntity(pos);
         return blockEntity != null && blockEntity.triggerEvent(eventID, eventParam);

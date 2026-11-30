@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Objects;
@@ -26,7 +27,7 @@ public class MountainsPoemModJeiPlugin implements IModPlugin {
     public static final RecipeType<DryingBoardCraftingRecipe> DryingBoardCrafting_Type = new RecipeType<>(DryingBoardCraftingRecipeCategory.UID, DryingBoardCraftingRecipe.class);
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public @NotNull ResourceLocation getPluginUid() {
         return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "jei_plugin");
     }
 

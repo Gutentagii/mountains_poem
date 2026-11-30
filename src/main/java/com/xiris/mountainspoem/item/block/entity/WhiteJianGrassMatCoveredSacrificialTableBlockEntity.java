@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.stream.IntStream;
@@ -28,7 +29,7 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlockEntity extends Randomi
     }
 
     @Override
-    public void load(CompoundTag compound) {
+    public void load(@NotNull CompoundTag compound) {
         super.load(compound);
         if (!this.tryLoadLootTable(compound))
             this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
@@ -36,7 +37,7 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlockEntity extends Randomi
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound) {
+    public void saveAdditional(@NotNull CompoundTag compound) {
         super.saveAdditional(compound);
         if (!this.trySaveLootTable(compound))
             ContainerHelper.saveAllItems(compound, this.stacks);
@@ -48,7 +49,7 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlockEntity extends Randomi
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
+    public @NotNull CompoundTag getUpdateTag() {
         return this.saveWithFullMetadata();
     }
 
@@ -66,52 +67,42 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlockEntity extends Randomi
     }
 
     @Override
-    public Component getDefaultName() {
+    public @NotNull Component getDefaultName() {
         return Component.literal("white_jian_grass_mat_covered_sacrificial_table");
     }
 
     @Override
-    public int getMaxStackSize() {
-        return 64;
-    }
-
-    @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inventory) {
+    public @NotNull AbstractContainerMenu createMenu(int id, @NotNull Inventory inventory) {
         return ChestMenu.threeRows(id, inventory);
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.literal("White Jian Grass Mat Covered Sacrificial Table");
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
+    protected @NotNull NonNullList<ItemStack> getItems() {
         return this.stacks;
     }
 
     @Override
-    protected void setItems(NonNullList<ItemStack> stacks) {
+    protected void setItems(@NotNull NonNullList<ItemStack> stacks) {
         this.stacks = stacks;
     }
 
     @Override
-    public boolean canPlaceItem(int index, ItemStack stack) {
-        return true;
-    }
-
-    @Override
-    public int[] getSlotsForFace(Direction side) {
+    public int @NotNull [] getSlotsForFace(@NotNull Direction side) {
         return IntStream.range(0, this.getContainerSize()).toArray();
     }
 
     @Override
-    public boolean canPlaceItemThroughFace(int index, ItemStack stack, @Nullable Direction direction) {
+    public boolean canPlaceItemThroughFace(int index, @NotNull ItemStack stack, @Nullable Direction direction) {
         return this.canPlaceItem(index, stack);
     }
 
     @Override
-    public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction direction) {
+    public boolean canTakeItemThroughFace(int index, @NotNull ItemStack stack, @NotNull Direction direction) {
         return true;
     }
 }
