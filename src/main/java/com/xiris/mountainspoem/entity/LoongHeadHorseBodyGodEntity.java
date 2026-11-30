@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -45,14 +46,12 @@ import java.util.Objects;
 public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEntity {
 
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TEMPER = SynchedEntityData.defineId(LoongHeadHorseBodyGodEntity.class, EntityDataSerializers.INT);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
     private long lastSwing;
-    public String animationprocedure = "empty";
     private int jumpPower;
 
     public static void init() {
@@ -66,15 +65,10 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         this.setPersistenceRequired();
     }
 
-    public LoongHeadHorseBodyGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LOONG_HEAD_HORSE_BODY_GOD.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "zhong_shan");
         this.entityData.define(TEMPER, 0);
     }
@@ -92,11 +86,11 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     public void addTemper(int val) {
-        this.entityData.set(TEMPER, Math.min(100, getTemper() + val));
+        this.entityData.set(TEMPER, Math.min(100, this.getTemper() + val));
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
+    protected float getStandingEyeHeight(@NotNull Pose poseIn, @NotNull EntityDimensions sizeIn) {
         return 4F;
     }
 
@@ -108,7 +102,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.5, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -120,13 +114,13 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void tame(Player pPlayer) {
+    public void tame(@NotNull Player pPlayer) {
         super.tame(pPlayer);
         this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2D, 10.0F, 2.0F, false));
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent) {
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel pLevel, @NotNull AgeableMob pOtherParent) {
         return null;
     }
 
@@ -136,38 +130,28 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return false;
-    }
-
-    @Override
     public double getPassengersRidingOffset() {
         return super.getPassengersRidingOffset() + 1.2;
     }
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan"));
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.horse.step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan_hurt"));
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan_dealth"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan_dealth"));
     }
 
     @Override
@@ -184,14 +168,14 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
         compound.putInt("Temper", this.getTemper());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
@@ -200,9 +184,9 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (isFood(stack)) {
+        if (this.isFood(stack)) {
             if (this.getHealth() < this.getMaxHealth()) {
                 this.heal(10.0F);
                 if (!player.getAbilities().instabuild)
@@ -238,7 +222,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public void travel(Vec3 travelVector) {
+    public void travel(@NotNull Vec3 travelVector) {
         Entity passenger = this.getControllingPassenger();
         if (this.isVehicle() && passenger instanceof LivingEntity rider) {
             this.setYRot(rider.getYRot());
@@ -275,7 +259,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
@@ -286,7 +270,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
         builder = builder.add(Attributes.MAX_HEALTH, 200);
         builder = builder.add(Attributes.ARMOR, 0.1);
@@ -298,27 +282,24 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
-                    && this.onGround() && !this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (!this.onGround()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            return PlayState.STOP;
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+                && this.onGround() && !this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (!this.onGround()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
         return PlayState.STOP;
     }
@@ -338,17 +319,6 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -358,23 +328,14 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         }
     }
 
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
-    }
-
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
     }
 }

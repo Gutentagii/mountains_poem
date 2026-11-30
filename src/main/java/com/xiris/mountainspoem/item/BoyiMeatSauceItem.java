@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.init.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.util.PlantType;
 import com.xiris.mountainspoem.util.PlantUtil;
 import net.minecraft.core.BlockPos;
@@ -16,6 +16,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 
 public class BoyiMeatSauceItem extends Item {
     public BoyiMeatSauceItem() {
@@ -23,8 +24,8 @@ public class BoyiMeatSauceItem extends Item {
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-        ItemStack retval = new ItemStack(MountainsPoemModBlocks.COPPER_DOU.get());
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull LivingEntity entity) {
+        ItemStack retval = new ItemStack(MPBlocks.COPPER_DOU.get());
         super.finishUsingItem(itemstack, world, entity);
         if (itemstack.isEmpty()) {
             return retval;
@@ -38,7 +39,7 @@ public class BoyiMeatSauceItem extends Item {
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public @NotNull InteractionResult useOn(UseOnContext context) {
         LevelAccessor world = context.getLevel();
         BlockPos clickPos = context.getClickedPos();
         Player player = context.getPlayer();
@@ -57,7 +58,7 @@ public class BoyiMeatSauceItem extends Item {
         BlockState clickedState = world.getBlockState(clickPos);
         if (PlantUtil.getPlantType(clickedState.getBlock()) == PlantType.PLAINS) {
 
-            world.setBlock(placePos, MountainsPoemModBlocks.COPPER_DOU_BOYI_MEAT_SAUCE.get().defaultBlockState(), 3);
+            world.setBlock(placePos, MPBlocks.COPPER_DOU_BOYI_MEAT_SAUCE.get().defaultBlockState(), 3);
 
             if (!player.isCreative()) {
                 stack.shrink(1);

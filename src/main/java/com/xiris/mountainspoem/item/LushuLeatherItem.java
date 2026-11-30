@@ -1,7 +1,6 @@
-
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,19 +22,20 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
 public class LushuLeatherItem extends Item {
-	public LushuLeatherItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
-	}
+    public LushuLeatherItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, world, list, flag);
-		list.add(Component.translatable("item.mountains_poem.item.decsr.lushu_leather"));
-	}
+    @Override
+    public void appendHoverText(@NotNull ItemStack itemstack, Level world, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
+        super.appendHoverText(itemstack, world, list, flag);
+        list.add(Component.translatable("item.mountains_poem.item.decsr.lushu_leather"));
+    }
 
     @Override
     public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
@@ -73,7 +73,7 @@ public class LushuLeatherItem extends Item {
 
                 if (player instanceof ServerPlayer serverPlayer) {
                     Advancement adv = serverPlayer.server.getAdvancements()
-                            .getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "pigman"));
+                            .getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pigman"));
                     if (adv != null) {
                         AdvancementProgress ap = serverPlayer.getAdvancements().getOrStartProgress(adv);
                         if (!ap.isDone()) {
@@ -83,8 +83,7 @@ public class LushuLeatherItem extends Item {
                         }
                     }
                 }
-            }
-            else {
+            } else {
                 world.addParticle(ParticleTypes.HEART, x, y, z, 0, 2, 0);
             }
         }
@@ -92,10 +91,10 @@ public class LushuLeatherItem extends Item {
         return retval;
     }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
+    @Override
+    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
             if (itemstack.getMaxDamage() < itemstack.getDamageValue())
                 itemstack.shrink(1);
         }

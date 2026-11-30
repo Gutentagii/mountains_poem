@@ -1,1086 +1,363 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.SouthMountainGodEntity;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.entity.SouthSecondMountainsGodEntity;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
+import com.xiris.mountainspoem.registry.tag.MPBlockTags;
+import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import com.xiris.mountainspoem.util.BlockStateUtil;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.util.ItemHandlerUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandlerModifiable;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
-public class SacrificialTableYouJiFangKuaiShiProcedure {
-    public static void execute(Level world, double x, double y, double z, Player entity) {
-        BlockPos pos = BlockPos.containing(x, y, z);
-        if (entity.getMainHandItem().getItem() == MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT.get().asItem() && world.getBlockState(pos).getBlock() == MountainsPoemModBlocks.SACRIFICIAL_TABLE.get()) {
-            entity.getMainHandItem().shrink(1);
-            if (world instanceof ServerLevel _level) {
-                if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                        (ServerLevel)_level,
-                        BlockPos.containing(x, y, z),
-                        MobSpawnType.TRIGGERED
-                    );
-                }
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_A.get(), x, y, z, 8, 3, 3, 3, 1);
-            }
-            BlockStateUtil.replaceBlock(world, pos, MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get(), true);
+/**
+ * 祭坛交互。三个献祭仪式原本是逐槽展开的匿名容器块（16 个扣减块 + 57 个读写块，占 1082 行里的 850 行），
+ * 这里压成「(dy, slot, 校验, 需求数量, 消耗数量) 表 + 一张铭刻/赐福 Map」。
+ */
+public final class SacrificialTableYouJiFangKuaiShiProcedure {
+    /** 一次赐福：持续时间与等级与原表一致。 */
+    private record Blessing(MobEffect effect, int duration, int amplifier) {
+        void apply(Entity target) {
+            if (target instanceof LivingEntity living && !living.level().isClientSide())
+                living.addEffect(new MobEffectInstance(effect, duration, amplifier));
         }
-        if (entity.getMainHandItem().getItem() == MountainsPoemModItems.BOTTLE_OF_SOUL_SHARDS.get()) {
-            entity.getMainHandItem().shrink(1);
-            if (world instanceof ServerLevel _level) {
-                if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                        (ServerLevel)_level,
-                        BlockPos.containing(x, y, z),
-                        MobSpawnType.TRIGGERED
-                    );
+    }
+
+    /** 祭品需求：dy 为相对祭坛的 Y 偏移，slot 为槽位，minCount 为触发门槛，cost 为仪式扣除数量（0 = 不扣）。 */
+    private record Offering(int dy, int slot, Predicate<ItemStack> test, int minCount, int cost) {
+    }
+
+    private record Ritual(
+            Predicate<BlockState> table,
+            Item pendant,
+            List<Offering> offerings,
+            Supplier<EntityType<?>> boss,
+            Map<Item, String> textures,
+            BiConsumer<Entity, String> textureApplier,
+            Map<Item, List<Blessing>> blessings,
+            List<Blessing> fixedBlessings,
+            ParticleOptions sacrificeParticles,
+            ParticleOptions guiParticles,
+            double blessChance,
+            int shellCost) {
+
+        void perform(Level world, double x, double y, double z, Player player) {
+            if (!player.getMainHandItem().is(MPItemTags.SACRIFICIAL_TOOLS))
+                return;
+            if (player.getOffhandItem().getItem() != this.pendant)
+                return;
+            BlockPos pos = BlockPos.containing(x, y, z);
+            if (!this.table.test(world.getBlockState(pos)))
+                return;
+            if (!world.getBlockState(pos.above()).is(MPBlockTags.GUI_BLOCK))
+                return;
+            if (world.getBlockState(pos.below()).getBlock() != MPBlocks.HOLLOW_MUD_BRICKS.get())
+                return;
+            for (Offering offering : this.offerings) {
+                BlockPos slotPos = pos.offset(0, offering.dy, 0);
+                if (!offering.test.test(ItemHandlerUtil.peek(world, slotPos, offering.slot)))
+                    return;
+                if (ItemHandlerUtil.count(world, slotPos, offering.slot) < offering.minCount)
+                    return;
+            }
+
+            player.swing(InteractionHand.MAIN_HAND, true);
+            if (Math.random() < 0.3)
+                player.getOffhandItem().shrink(1);
+            ItemStack tool = player.getMainHandItem();
+            if (tool.hurt(1, RandomSource.create(), null)) {
+                tool.shrink(1);
+                tool.setDamageValue(0);
+            }
+            for (Offering offering : this.offerings)
+                ItemHandlerUtil.consume(world, pos.offset(0, offering.dy, 0), offering.slot, offering.cost);
+
+            if (world instanceof ServerLevel level) {
+                level.sendParticles(this.sacrificeParticles, x, y, z, 11, 3, 3, 3, 1);
+                level.sendParticles(this.guiParticles, x, y + 1, z, 8, 3, 3, 3, 1);
+            }
+
+            if (Math.random() < 0.5) {
+                strike(world, pos, true);
+                if (world instanceof ServerLevel level) {
+                    Entity boss = this.boss.get().spawn(level, BlockPos.containing(x, y + 3, z), MobSpawnType.MOB_SUMMONED);
+                    if (boss != null && this.textureApplier != null)
+                        this.applyTexture(world, pos, boss);
                 }
-                if (Math.random() < 0.5)
-                    MountainsPoemModEntities.WANDERING_GHOST.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                else if (Math.random() < 0.5)
-                    MountainsPoemModEntities.IMPERIAL_EXAMINATION_GHOST.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                else if (Math.random() < 0.5)
-                    MountainsPoemModEntities.UNDER_GHOST.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
+            } else {
+                if (Math.random() < 0.4)
+                    spawnPhoenix(world, pos);
+                if (Math.random() < this.blessChance)
+                    this.applyBlessings(world, x, y, z);
                 else
-                    MountainsPoemModEntities.HANGED_GHOST.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_E.get(), x, y, z, 8, 3, 3, 3, 1);
+                    strike(world, pos, false);
+            }
+
+            // 玉牌上的「玄壳」只在仪式结束后才消耗（原代码把这一块单独放在分支之后）
+            if (this.shellCost > 0)
+                ItemHandlerUtil.consume(world, pos.below(), 4, this.shellCost);
+        }
+
+        /** 按祭坛下方第 4 格的玄壳种类给刚请下来的神像换贴图。 */
+        private void applyTexture(Level world, BlockPos pos, Entity boss) {
+            Item shell = ItemHandlerUtil.peek(world, pos.below(), 4).getItem();
+            String texture = this.textures.get(shell);
+            if (texture == null)
+                return;
+            Vec3 center = new Vec3(boss.getX(), boss.getY(), boss.getZ());
+            for (Entity nearby : world.getEntitiesOfClass(Entity.class, new AABB(center, center).inflate(0.5D), e -> true))
+                this.textureApplier.accept(nearby, texture);
+        }
+
+        /** 按祭坛下方第 4 格的玄壳种类给周围的人赐福；没有映射表时用固定一组。 */
+        private void applyBlessings(Level world, double x, double y, double z) {
+            List<Blessing> list = this.fixedBlessings;
+            if (list.isEmpty())
+                list = this.blessings.get(ItemHandlerUtil.peek(world, BlockPos.containing(x, y - 1, z), 4).getItem());
+            if (list == null)
+                return;
+            Vec3 center = new Vec3(x, y, z);
+            for (Entity nearby : world.getEntitiesOfClass(Entity.class, new AABB(center, center).inflate(2.0D), e -> true))
+                if (nearby.getType().is(MPEntityTypeTags.HUMAN))
+                    for (Blessing blessing : list)
+                        blessing.apply(nearby);
+        }
+    }
+
+    private static final Ritual SOUTH_MOUNTAIN_GOD = new Ritual(
+            state -> state.getBlock() == MPBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get(),
+            MPItems.THE_SOUTHERN_MOUNTAIN_JADE_PENDANT.get(),
+            List.of(
+                    new Offering(1, 0, stack -> stack.is(MPItemTags.RICE), 64, 64),
+                    new Offering(-1, 0, stack -> stack.is(MPItemTags.COMMON_FOOD_2), 16, 16),
+                    new Offering(-1, 1, stack -> stack.is(MPItemTags.COMMON_FOOD_2), 16, 16),
+                    new Offering(-1, 2, stack -> stack.is(MPItemTags.COMMON_FOOD_2), 16, 16),
+                    new Offering(-1, 3, stack -> stack.getItem() == MPItems.JADETABLET.get(), 16, 16),
+                    new Offering(-1, 4, stack -> stack.is(MPItemTags.COMMON_XUAN_SHELLS), 1, 0)),
+            MPEntities.SOUTH_MOUNTAIN_GOD::get,
+            Map.of(
+                    MPItems.TRIUMPH_XUAN_SHELLS.get(), "south_god_1e",
+                    MPItems.CHIVALROUS_XUAN_SHELLS.get(), "south_god_1f",
+                    MPItems.HARVEST_XUAN_SHELLS.get(), "south_god_1d",
+                    MPItems.VITALITY_XUAN_SHELLS.get(), "south_god_1c",
+                    MPItems.RAIN_XUAN_SHELLS.get(), "south_god_1b",
+                    MPItems.THRONE_XUAN_SHELLS.get(), "south_god_1"),
+            (entity, texture) -> {
+                if (entity instanceof SouthMountainGodEntity god)
+                    god.setTexture(texture);
+            },
+            Map.of(
+                    MPItems.TRIUMPH_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.DAMAGE_BOOST, 3000, 3),
+                            new Blessing(MobEffects.MOVEMENT_SPEED, 1500, 3),
+                            new Blessing(MobEffects.HEALTH_BOOST, 1000, 3)),
+                    MPItems.CHIVALROUS_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.ABSORPTION, 3000, 3),
+                            new Blessing(MobEffects.JUMP, 3000, 3)),
+                    MPItems.HARVEST_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.ABUNDANT.get(), 3000, 3)),
+                    MPItems.VITALITY_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.LUSH.get(), 3000, 3)),
+                    MPItems.RAIN_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.HYDRATED_SKIN.get(), 3000, 3)),
+                    MPItems.THRONE_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.THE_MOUNTAIN_GOD_S_BLESSING.get(), 3000, 3))),
+            List.of(),
+            MPParticleTypes.SACRIFICE_C.get(),
+            MPParticleTypes.GUI_A.get(),
+            0.5D,
+            1);
+
+    private static final Ritual SECOND_SOUTH_MOUNTAIN_GOD = new Ritual(
+            state -> state.is(MPBlockTags.SACRIFICIAL_TABLE_BLOCK),
+            MPItems.THE_SECOND_SOUTHERN_MOUNTAIN_JADE_PENDANT.get(),
+            List.of(
+                    new Offering(1, 0, stack -> stack.is(MPItemTags.RICE), 64, 64),
+                    new Offering(-1, 0, stack -> stack.is(MPItemTags.COMMON_FOOD), 16, 16),
+                    new Offering(-1, 1, stack -> stack.is(MPItemTags.COMMON_FOOD), 16, 16),
+                    new Offering(-1, 2, stack -> stack.is(MPItemTags.COMMON_FOOD), 16, 16),
+                    new Offering(-1, 3, stack -> stack.getItem() == MPItems.MP_JADE_RING.get(), 10, 10),
+                    new Offering(-1, 4, stack -> stack.is(MPItemTags.SPECIAL_XUAN_SHELLS), 1, 0)),
+            MPEntities.SOUTH_SECOND_MOUNTAINS_GOD::get,
+            Map.of(
+                    MPItems.TRIUMPH_XUAN_SHELLS.get(), "south_second_mountains_god",
+                    MPItems.HUNT_XUAN_SHELLS.get(), "south_second_mountains_god4",
+                    MPItems.HARVEST_XUAN_SHELLS.get(), "south_second_mountains_god3",
+                    MPItems.WISDOM_XUAN_SHELLS.get(), "south_second_mountains_god2",
+                    MPItems.RAIN_XUAN_SHELLS.get(), "south_second_mountains_god3",
+                    MPItems.HEALTH_XUAN_SHELLS.get(), "south_second_mountains_god4"),
+            // 请下来的就是 SouthSecondMountainsGodEntity，原代码误判成 SouthMountainGodEntity，贴图一直没生效。
+            (entity, texture) -> {
+                if (entity instanceof SouthSecondMountainsGodEntity god)
+                    god.setTexture(texture);
+            },
+            Map.of(
+                    MPItems.TRIUMPH_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.DAMAGE_BOOST, 3000, 3),
+                            new Blessing(MobEffects.MOVEMENT_SPEED, 1500, 3),
+                            new Blessing(MobEffects.HEALTH_BOOST, 1000, 3)),
+                    MPItems.WISDOM_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.LUCK, 3000, 3),
+                            new Blessing(MobEffects.JUMP, 3000, 3)),
+                    MPItems.HARVEST_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.ABUNDANT.get(), 3000, 3)),
+                    MPItems.HEALTH_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.HEALTH_BOOST, 3000, 3)),
+                    MPItems.RAIN_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MPMobEffects.HYDRATED_SKIN.get(), 3000, 3)),
+                    MPItems.HUNT_XUAN_SHELLS.get(), List.of(
+                            new Blessing(MobEffects.MOVEMENT_SPEED, 3000, 3),
+                            new Blessing(MobEffects.DAMAGE_BOOST, 1500, 3),
+                            new Blessing(MobEffects.JUMP, 1500, 3))),
+            List.of(),
+            MPParticleTypes.SACRIFICE_C.get(),
+            MPParticleTypes.GUI_C.get(),
+            0.6D,
+            0);
+
+    private static final Ritual LOONG_HEAD_HORSE_BODY_GOD = new Ritual(
+            state -> state.is(MPBlockTags.SACRIFICIAL_TABLE_BLOCK),
+            MPItems.THE_NINTH_CENTRAL_MOUNTAIN_JADE_PENDANT.get(),
+            List.of(
+                    new Offering(1, 0, stack -> stack.is(MPItemTags.RICE), 64, 64),
+                    new Offering(-1, 0, stack -> stack.is(MPItemTags.COMMON_FOOD_3), 16, 16),
+                    new Offering(-1, 1, stack -> stack.is(MPItemTags.COMMON_FOOD_3), 16, 16),
+                    new Offering(-1, 2, stack -> stack.is(MPItemTags.COMMON_FOOD_3), 16, 16),
+                    new Offering(-1, 3, stack -> stack.getItem() == MPItems.MP_JADE_RING.get(), 10, 10),
+                    new Offering(-1, 4, stack -> stack.is(MPItemTags.SPECIAL_XUAN_SHELLS), 1, 0)),
+            MPEntities.LOONG_HEAD_HORSE_BODY_GOD::get,
+            Map.of(),
+            null,
+            Map.of(),
+            List.of(
+                    new Blessing(MobEffects.DAMAGE_BOOST, 3000, 3),
+                    new Blessing(MobEffects.MOVEMENT_SPEED, 1500, 3),
+                    new Blessing(MobEffects.HEALTH_BOOST, 1000, 3),
+                    new Blessing(MobEffects.LUCK, 3000, 3),
+                    new Blessing(MobEffects.JUMP, 3000, 3)),
+            MPParticleTypes.SACRIFICE_E.get(),
+            MPParticleTypes.GUI_B.get(),
+            0.6D,
+            0);
+
+    private SacrificialTableYouJiFangKuaiShiProcedure() {
+    }
+
+    public static void execute(Level world, double x, double y, double z, Player player) {
+        BlockPos pos = BlockPos.containing(x, y, z);
+        ItemStack held = player.getMainHandItem();
+        BlockState state = world.getBlockState(pos);
+
+        // 铺草席
+        if (held.getItem() == MPBlocks.WHITE_JIAN_GRASS_MAT.get().asItem()
+                && state.getBlock() == MPBlocks.SACRIFICIAL_TABLE.get()) {
+            held.shrink(1);
+            strike(world, pos, false);
+            particles(world, MPParticleTypes.SACRIFICE_A.get(), x, y, z);
+            BlockStateUtil.replaceBlock(world, pos, MPBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get(), true);
+        }
+
+        // 灵魂碎片瓶：请一只游魂
+        if (held.getItem() == MPItems.BOTTLE_OF_SOUL_SHARDS.get()) {
+            held.shrink(1);
+            if (world instanceof ServerLevel level) {
+                strike(world, pos, false);
+                randomGhost().spawn(level, pos, MobSpawnType.MOB_SUMMONED);
+                level.sendParticles(MPParticleTypes.SACRIFICE_E.get(), x, y, z, 8, 3, 3, 3, 1);
             }
         }
-        if (entity.getMainHandItem().getItem() == Items.SHEARS && world.getBlockState(pos).getBlock() == MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get()) {
-            ItemStack stack = entity.getMainHandItem();
-            if (stack.hurt(1, RandomSource.create(), null)) {
-                stack.shrink(1);
-                stack.setDamageValue(0);
+
+        // 剪刀：把草席剪回来
+        if (held.getItem() == Items.SHEARS
+                && state.getBlock() == MPBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get()) {
+            if (held.hurt(1, RandomSource.create(), null)) {
+                held.shrink(1);
+                held.setDamageValue(0);
             }
-            if (world instanceof ServerLevel _level) {
-                if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                            (ServerLevel)_level,
-                            BlockPos.containing(x, y, z),
-                            MobSpawnType.TRIGGERED
-                    );
-                }
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_A.get(), x, y, z, 8, 3, 3, 3, 1);
-            }
-            BlockStateUtil.replaceBlock(world, pos, MountainsPoemModBlocks.SACRIFICIAL_TABLE.get(), true);
-            if (world instanceof ServerLevel _level)
-                _level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
-                        _level, x, y, z,
-                        MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT.get().asItem().getDefaultInstance()
-                ));
+            strike(world, pos, false);
+            particles(world, MPParticleTypes.SACRIFICE_A.get(), x, y, z);
+            BlockStateUtil.replaceBlock(world, pos, MPBlocks.SACRIFICIAL_TABLE.get(), true);
+            if (world instanceof ServerLevel level)
+                level.addFreshEntity(new ItemEntity(level, x, y, z,
+                        MPBlocks.WHITE_JIAN_GRASS_MAT.get().asItem().getDefaultInstance()));
         }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sacrifcial_tools")))
-                && entity.getOffhandItem().getItem() == MountainsPoemModItems.THE_SOUTHERN_MOUNTAIN_JADE_PENDANT.get()
-                && world.getBlockState(pos).getBlock() == MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get()
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "gui_block"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y + 1, z), 0) >= 64 && (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == MountainsPoemModBlocks.HOLLOW_MUD_BRICKS.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_2"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_2"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_2"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 3)).getItem() == MountainsPoemModItems.JADETABLET.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_xuan_shells"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 0) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 1) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 2) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 3) > 0) {
-            entity.swing(InteractionHand.MAIN_HAND, true);
-            if (Math.random() < 0.3) {
-                entity.getOffhandItem().shrink(1);
-            }
-            {
-                ItemStack _ist = entity.getMainHandItem();
-                if (_ist.hurt(1, RandomSource.create(), null)) {
-                    _ist.shrink(1);
-                    _ist.setDamageValue(0);
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y + 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 64;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 1;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 2;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 3;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_C.get(), x, y, z, 11, 3, 3, 3, 1);
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.GUI_A.get(), x, (y + 1), z, 8, 3, 3, 3, 1);
-            if (Math.random() < 0.5) {
-                if (world instanceof ServerLevel _level) {
-                    LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                    entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                    entityToSpawn.setVisualOnly(true);
-                    _level.addFreshEntity(entityToSpawn);
-                }
-                if (world instanceof ServerLevel _level) {
-                    Entity entityToSpawn = MountainsPoemModEntities.SOUTH_MOUNTAIN_GOD.get().spawn(_level, BlockPos.containing(x, y + 3, z), MobSpawnType.MOB_SUMMONED);
-                    if (entityToSpawn != null) {
-                    }
-                }
-                {
-                    final Vec3 _center = new Vec3(x, (y + 3), z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(1 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.TRIUMPH_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1e");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.CHIVALROUS_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1f");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HARVEST_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1d");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.VITALITY_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1c");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.RAIN_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1b");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.THRONE_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_god_1");
-                        }
-                    }
-                }
-            } else {
-                if (Math.random() < 0.5) {
-                    {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "human")))) {
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.TRIUMPH_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 3000, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1500, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.CHIVALROUS_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3000, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HARVEST_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.ABUNDANT.get(), 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.VITALITY_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LUSH.get(), 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.RAIN_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.THRONE_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.THE_MOUNTAIN_GOD_S_BLESSING.get(), 3000, 3));
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (world instanceof ServerLevel _level) {
-                        LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                        entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                        _level.addFreshEntity(entityToSpawn);
-                    }
-                }
-                if (Math.random() < 0.4) {
-                    if (world instanceof ServerLevel _level) {
-                        Entity entityToSpawn = MountainsPoemModEntities.FENGHUANG_PHOENIX.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                        if (entityToSpawn != null) {
-                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                        }
-                    }
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 4;
-                    final int _amount = 1;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-        }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sacrifcial_tools")))
-                && entity.getOffhandItem().getItem() == MountainsPoemModItems.THE_SECOND_SOUTHERN_MOUNTAIN_JADE_PENDANT.get()
-                && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sacrificial_table_block")))
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "gui_block"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y + 1, z), 0) >= 64 && (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == MountainsPoemModBlocks.HOLLOW_MUD_BRICKS.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 3)).getItem() == MountainsPoemModItems.MP_JADE_RING.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "special_xuan_shells"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 0) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 1) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 2) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 3) >= 10) {
-            entity.swing(InteractionHand.MAIN_HAND, true);
-            if (Math.random() < 0.3) {
-                entity.getOffhandItem().shrink(1);
-            }
-            {
-                ItemStack _ist = entity.getMainHandItem();
-                if (_ist.hurt(1, RandomSource.create(), null)) {
-                    _ist.shrink(1);
-                    _ist.setDamageValue(0);
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y + 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 64;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 1;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 2;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 3;
-                    final int _amount = 10;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_C.get(), x, y, z, 11, 3, 3, 3, 1);
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.GUI_C.get(), x, (y + 1), z, 8, 3, 3, 3, 1);
-            if (Math.random() < 0.5) {
-                if (world instanceof ServerLevel _level) {
-                    LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                    entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                    entityToSpawn.setVisualOnly(true);
-                    _level.addFreshEntity(entityToSpawn);
-                }
-                if (world instanceof ServerLevel _level) {
-                    Entity entityToSpawn = MountainsPoemModEntities.SOUTH_SECOND_MOUNTAINS_GOD.get().spawn(_level, BlockPos.containing(x, y + 3, z), MobSpawnType.MOB_SUMMONED);
-                    if (entityToSpawn != null) {
-                    }
-                }
-                {
-                    final Vec3 _center = new Vec3(x, (y + 3), z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(1 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.TRIUMPH_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HUNT_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god4");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HARVEST_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god3");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.WISDOM_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god2");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.RAIN_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god3");
-                        }
-                        if ((new Object() {
-                            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                BlockEntity _ent = world.getBlockEntity(pos);
-                                if (_ent != null)
-                                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                return _retval.get();
-                            }
-                        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HEALTH_XUAN_SHELLS.get()) {
-                            if (entityiterator instanceof SouthMountainGodEntity animatable)
-                                animatable.setTexture("south_second_mountains_god4");
-                        }
-                    }
-                }
-            } else {
-                if (Math.random() < 0.4) {
-                    if (world instanceof ServerLevel _level) {
-                        Entity entityToSpawn = MountainsPoemModEntities.FENGHUANG_PHOENIX.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                        if (entityToSpawn != null) {
-                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                        }
-                    }
-                }
-                if (Math.random() < 0.6) {
-                    {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "human")))) {
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.TRIUMPH_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 3000, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1500, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.WISDOM_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.LUCK, 3000, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HARVEST_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.ABUNDANT.get(), 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HEALTH_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.RAIN_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 3000, 3));
-                                }
-                                if ((new Object() {
-                                    public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                                        AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                                        BlockEntity _ent = world.getBlockEntity(pos);
-                                        if (_ent != null)
-                                            _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                                        return _retval.get();
-                                    }
-                                }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).getItem() == MountainsPoemModItems.HUNT_XUAN_SHELLS.get()) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3000, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1500, 3));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 1500, 3));
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (world instanceof ServerLevel _level) {
-                        LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                        entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                        _level.addFreshEntity(entityToSpawn);
-                    }
-                }
-            }
-        }
-        if (entity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sacrifcial_tools")))
-                && entity.getOffhandItem().getItem() == MountainsPoemModItems.THE_NINTH_CENTRAL_MOUNTAIN_JADE_PENDANT.get()
-                && world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sacrificial_table_block")))
-                && world.getBlockState(BlockPos.containing(x, y + 1, z)).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "gui_block"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y + 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "rice"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y + 1, z), 0) >= 64 && (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == MountainsPoemModBlocks.HOLLOW_MUD_BRICKS.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 0)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_3"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 1)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_3"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 2)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "common_food_3"))) && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 3)).getItem() == MountainsPoemModItems.MP_JADE_RING.get() && (new Object() {
-            public ItemStack getItemStack(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicReference<ItemStack> _retval = new AtomicReference<>(ItemStack.EMPTY);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).copy()));
-                return _retval.get();
-            }
-        }.getItemStack(world, BlockPos.containing(x, y - 1, z), 4)).is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "special_xuan_shells"))) && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 0) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 1) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 2) >= 16 && new Object() {
-            public int getAmount(LevelAccessor world, BlockPos pos, int slotid) {
-                AtomicInteger _retval = new AtomicInteger(0);
-                BlockEntity _ent = world.getBlockEntity(pos);
-                if (_ent != null)
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> _retval.set(capability.getStackInSlot(slotid).getCount()));
-                return _retval.get();
-            }
-        }.getAmount(world, BlockPos.containing(x, y - 1, z), 3) >= 10) {
-            entity.swing(InteractionHand.MAIN_HAND, true);
-            if (Math.random() < 0.3) {
-                entity.getOffhandItem().shrink(1);
-            }
-            {
-                ItemStack _ist = entity.getMainHandItem();
-                if (_ist.hurt(1, RandomSource.create(), null)) {
-                    _ist.shrink(1);
-                    _ist.setDamageValue(0);
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y + 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 64;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 0;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 1;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 2;
-                    final int _amount = 16;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            {
-                BlockEntity _ent = world.getBlockEntity(BlockPos.containing(x, y - 1, z));
-                if (_ent != null) {
-                    final int _slotid = 3;
-                    final int _amount = 10;
-                    _ent.getCapability(ForgeCapabilities.ITEM_HANDLER, null).ifPresent(capability -> {
-                        if (capability instanceof IItemHandlerModifiable) {
-                            ItemStack _stk = capability.getStackInSlot(_slotid).copy();
-                            _stk.shrink(_amount);
-                            ((IItemHandlerModifiable) capability).setStackInSlot(_slotid, _stk);
-                        }
-                    });
-                }
-            }
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_E.get(), x, y, z, 11, 3, 3, 3, 1);
-            if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.GUI_B.get(), x, (y + 1), z, 8, 3, 3, 3, 1);
-            if (Math.random() < 0.5) {
-                if (world instanceof ServerLevel _level) {
-                    LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                    entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                    entityToSpawn.setVisualOnly(true);
-                    _level.addFreshEntity(entityToSpawn);
-                }
-                if (world instanceof ServerLevel _level) {
-                    Entity entityToSpawn = MountainsPoemModEntities.LOONG_HEAD_HORSE_BODY_GOD.get().spawn(_level, BlockPos.containing(x, y + 3, z), MobSpawnType.MOB_SUMMONED);
-                    if (entityToSpawn != null) {
-                    }
-                }
-            } else {
-                if (Math.random() < 0.4) {
-                    if (world instanceof ServerLevel _level) {
-                        Entity entityToSpawn = MountainsPoemModEntities.FENGHUANG_PHOENIX.get().spawn(_level, pos, MobSpawnType.MOB_SUMMONED);
-                        if (entityToSpawn != null) {
-                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                        }
-                    }
-                }
-                if (Math.random() < 0.6) {
-                    {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "human")))) {
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 3000, 3));
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1500, 3));
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000, 3));
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.LUCK, 3000, 3));
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 3000, 3));
-                            }
-                        }
-                    }
-                } else {
-                    if (world instanceof ServerLevel _level) {
-                        LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-                        entityToSpawn.moveTo(Vec3.atBottomCenterOf(pos));
-                        _level.addFreshEntity(entityToSpawn);
-                    }
-                }
-            }
-        }
+
+        SOUTH_MOUNTAIN_GOD.perform(world, x, y, z, player);
+        SECOND_SOUTH_MOUNTAIN_GOD.perform(world, x, y, z, player);
+        LOONG_HEAD_HORSE_BODY_GOD.perform(world, x, y, z, player);
+    }
+
+    private static final EntityType<?>[] GHOSTS = {
+            MPEntities.WANDERING_GHOST.get(),
+            MPEntities.IMPERIAL_EXAMINATION_GHOST.get(),
+            MPEntities.UNDER_GHOST.get()
+    };
+
+    /** 50% 游魂 / 25% 科考鬼 / 12.5% 地下鬼 / 12.5% 吊死鬼，与原嵌套 0.5 判定同分布。 */
+    private static EntityType<?> randomGhost() {
+        double roll = Math.random();
+        if (roll < 0.5D)
+            return GHOSTS[0];
+        if (roll < 0.75D)
+            return GHOSTS[1];
+        if (roll < 0.875D)
+            return GHOSTS[2];
+        return MPEntities.HANGED_GHOST.get();
+    }
+
+    private static void strike(Level world, BlockPos pos, boolean visualOnly) {
+        if (!(world instanceof ServerLevel level))
+            return;
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt == null)
+            return;
+        bolt.moveTo(Vec3.atBottomCenterOf(pos));
+        bolt.setVisualOnly(visualOnly);
+        level.addFreshEntity(bolt);
+    }
+
+    private static void particles(Level world, ParticleOptions type, double x, double y, double z) {
+        if (world instanceof ServerLevel level)
+            level.sendParticles(type, x, y, z, 8, 3, 3, 3, 1);
+    }
+
+    private static void spawnPhoenix(Level world, BlockPos pos) {
+        if (!(world instanceof ServerLevel level))
+            return;
+        Entity phoenix = MPEntities.FENGHUANG_PHOENIX.get().spawn(level, pos, MobSpawnType.MOB_SUMMONED);
+        if (phoenix != null)
+            phoenix.setYRot(world.getRandom().nextFloat() * 360F);
     }
 }

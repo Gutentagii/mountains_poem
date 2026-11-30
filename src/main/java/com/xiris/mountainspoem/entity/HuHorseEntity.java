@@ -1,12 +1,11 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.procedures.HuHorseDangShiTiGengXinKeShiProcedure;
 import com.xiris.mountainspoem.procedures.HuHorseDangShiTiSiWangShiProcedure;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.screen.menu.WaterHorseMenu;
 import io.netty.buffer.Unpooled;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
-import com.xiris.mountainspoem.procedures.*;
-import com.xiris.mountainspoem.world.inventory.WaterHorseMenu;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -65,6 +64,7 @@ import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.wrapper.CombinedInvWrapper;
 import net.minecraftforge.items.wrapper.EntityArmorInvWrapper;
@@ -72,6 +72,7 @@ import net.minecraftforge.items.wrapper.EntityHandsInvWrapper;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -87,13 +88,10 @@ import java.util.Objects;
 
 public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public HuHorseEntity(EntityType<HuHorseEntity> type, Level world) {
         super(type, world);
@@ -134,15 +132,10 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         };
     }
 
-    public HuHorseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.WATER_HORSE.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "water_horse");
     }
 
@@ -155,7 +148,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    protected PathNavigation createNavigation(Level world) {
+    protected @NotNull PathNavigation createNavigation(@NotNull Level world) {
         return new WaterBoundPathNavigation(this, world);
     }
 
@@ -163,13 +156,13 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     protected void registerGoals() {
         super.registerGoals();
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Monster.class, true, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true, true));
         this.goalSelector.addGoal(3, new FollowParentGoal(this, 0.8));
         this.targetSelector.addGoal(4, new OwnerHurtTargetGoal(this));
         this.goalSelector.addGoal(5, new OwnerHurtByTargetGoal(this));
         this.goalSelector.addGoal(6, new MeleeAttackGoal(this, 1.2, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -177,11 +170,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         this.goalSelector.addGoal(8, new RandomStrollGoal(this, 1.0D, 20));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(10, new FloatGoal(this));
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
     }
 
     @Override
@@ -195,12 +183,12 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.horse.step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
         return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.horse.hurt"));
     }
 
@@ -210,9 +198,9 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurt(@NotNull DamageSource source, float amount) {
         if ((Entity) this instanceof HuHorseEntity huHorse) {
-            huHorse.setAnimation("hurt");
+            huHorse.triggerAnim("procedure", "hurt");
         }
         if (source.getDirectEntity() instanceof ThrownPotion || source.getDirectEntity() instanceof AreaEffectCloud)
             return false;
@@ -232,21 +220,17 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void die(DamageSource source) {
+    public void die(@NotNull DamageSource source) {
         super.die(source);
         HuHorseDangShiTiSiWangShiProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
     }
 
     private final ItemStackHandler inventory = new ItemStackHandler(14) {
-        @Override
-        public int getSlotLimit(int slot) {
-            return 64;
-        }
     };
     private final CombinedInvWrapper combined = new CombinedInvWrapper(this.inventory, new EntityHandsInvWrapper(this), new EntityArmorInvWrapper(this));
 
     @Override
-    public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> capability, @Nullable Direction side) {
+    public <T> @NotNull LazyOptional<T> getCapability(@Nonnull Capability<T> capability, @Nullable Direction side) {
         if (this.isAlive() && capability == ForgeCapabilities.ITEM_HANDLER && side == null)
             return LazyOptional.of(() -> this.combined).cast();
         return super.getCapability(capability, side);
@@ -264,14 +248,14 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.put("InventoryCustom", this.inventory.serializeNBT());
         compound.putString("Texture", this.getTexture());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         Tag inventoryCustom = compound.get("InventoryCustom");
         if (inventoryCustom instanceof CompoundTag inventoryTag)
@@ -281,7 +265,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player sourceentity, @NotNull InteractionHand hand) {
         ItemStack itemstack = sourceentity.getItemInHand(hand);
         InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
 
@@ -290,12 +274,12 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
                 if (sourceentity instanceof ServerPlayer serverPlayer) {
                     NetworkHooks.openScreen(serverPlayer, new MenuProvider() {
                         @Override
-                        public Component getDisplayName() {
+                        public @NotNull Component getDisplayName() {
                             return Component.translatable("entity.mountains_poem.water_horse");
                         }
 
                         @Override
-                        public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        public AbstractContainerMenu createMenu(int id, @NotNull Inventory inventory, @NotNull Player player) {
                             FriendlyByteBuf packetBuffer = new FriendlyByteBuf(Unpooled.buffer());
                             packetBuffer.writeBlockPos(sourceentity.blockPosition());
                             packetBuffer.writeByte(0);
@@ -338,7 +322,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
                 }
             } else if (this.isFood(itemstack)) {
                 this.usePlayerItem(sourceentity, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
+                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, sourceentity)) {
                     this.tame(sourceentity);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -354,7 +338,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         }
 
         if (this.isTame() && this.isOwnedBy(sourceentity) && !sourceentity.isSecondaryUseActive()) {
-            boolean hasEquipment = !getTexture().equals("water_horse");
+            boolean hasEquipment = !this.getTexture().equals("water_horse");
 
             if (hasEquipment && retval == InteractionResult.PASS && !this.isVehicle()) {
                 sourceentity.startRiding(this);
@@ -366,7 +350,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
+    public void awardKillScore(@NotNull Entity entity, int score, @NotNull DamageSource damageSource) {
         super.awardKillScore(entity, score, damageSource);
         if (entity.isVehicle() && entity.getControllingPassenger() instanceof ServerPlayer _player) {
             Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath("minecraft", "adventure/kill_a_mob"));
@@ -385,27 +369,27 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
     @Override
-    public void playerTouch(Player sourceentity) {
+    public void playerTouch(@NotNull Player sourceentity) {
         super.playerTouch(sourceentity);
         LevelAccessor world = this.level();
         if (this == null || sourceentity == null)
             return;
         if (!(this instanceof HuHorseEntity) && ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
-            ((Entity) this).lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
-            ((Entity) sourceentity).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"bump")))), 3);
+            this.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
+            sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bump")))), 3);
             if ((Entity) this instanceof HuHorseEntity huHorse)
-                huHorse.setAnimation("crash");
+                huHorse.triggerAnim("procedure", "crash");
             sourceentity.setDeltaMovement(new Vec3(0, 1, 0));
             {
                 sourceentity.setYRot(0);
                 sourceentity.setXRot(180);
-                ((Entity) sourceentity).setYBodyRot(sourceentity.getYRot());
-                ((Entity) sourceentity).setYHeadRot(sourceentity.getYRot());
+                sourceentity.setYBodyRot(sourceentity.getYRot());
+                sourceentity.setYHeadRot(sourceentity.getYRot());
                 sourceentity.yRotO = sourceentity.getYRot();
                 sourceentity.xRotO = sourceentity.getXRot();
                 if ((Entity) sourceentity instanceof LivingEntity _entity) {
@@ -414,7 +398,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
                 }
             }
             if ((Entity) sourceentity instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"bumped_by_a_water_horse"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bumped_by_a_water_horse"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
@@ -424,8 +408,8 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        HuHorseEntity retval = MountainsPoemModEntities.WATER_HORSE.get().create(serverWorld);
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel serverWorld, @NotNull AgeableMob ageable) {
+        HuHorseEntity retval = MPEntities.WATER_HORSE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -451,7 +435,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void travel(Vec3 dir) {
+    public void travel(@NotNull Vec3 dir) {
         Entity entity = this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
         if (this.isVehicle()) {
             this.setYRot(entity.getYRot());
@@ -488,12 +472,12 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.WATER_HORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.WATER_HORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.2);
         builder = builder.add(Attributes.MAX_HEALTH, 40);
         builder = builder.add(Attributes.ARMOR, 0.1);
@@ -506,28 +490,25 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle() && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isShiftKeyDown()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sneak"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            if (this.isVehicle() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            if (this.isAggressive() && event.isMoving() && !this.isVehicle()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle() && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isShiftKeyDown()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sneak"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        if (this.isVehicle() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        if (this.isAggressive() && event.isMoving() && !this.isVehicle()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("ride"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -548,19 +529,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -570,19 +538,14 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("crash", RawAnimation.begin().thenPlay("crash"))
+                .triggerableAnim("hurt", RawAnimation.begin().thenPlay("hurt"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play")));
     }
 
     @Override

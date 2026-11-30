@@ -1,0 +1,25 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:cooked_long_chi_meat",
+              "mountains_poem:long_chi_meat"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:long_chi_meats",
+      "mountains_poem:meat_8",
+      "mountains_poem:meats_9"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:greenjade",
+              "mountains_poem:inferior_jade",
+              "mountains_poem:whitejade"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:guide_book"
+    ]
+  }
+}

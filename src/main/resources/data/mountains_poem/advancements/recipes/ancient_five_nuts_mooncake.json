@@ -1,0 +1,25 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:ancient_five_nuts_mooncake",
+              "mountains_poem:unbaked_ancient_five_nuts_mooncake"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:baked_ancient_five_nuts_mooncake_recipe",
+      "mountains_poem:baked_ancient_five_nuts_mooncake_recipe_2",
+      "mountains_poem:item_ancient_five_nuts_mooncake"
+    ]
+  }
+}

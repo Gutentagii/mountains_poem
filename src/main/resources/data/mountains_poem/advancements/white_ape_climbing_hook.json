@@ -20,7 +20,25 @@
       "conditions": {
         "recipe_id": "mountains_poem:white_ape_climbing_hook"
       }
+    },
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:white_ape_climbing_hook"
+            ]
+          }
+        ]
+      }
     }
   },
-  "parent": "mountains_poem:monkeys"
+  "parent": "mountains_poem:monkeys",
+  "requirements": [
+    [
+      "craft_climbing_hooks",
+      "has_item"
+    ]
+  ]
 }

@@ -15,8 +15,18 @@
     "hidden": false
   },
   "criteria": {
-    "get_any_frame_0": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:bamboo_frame",
+              "mountains_poem:wooden_frame"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

@@ -1,10 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidationProcedure;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityRemovalWaxProcedure;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -32,15 +31,15 @@ import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownPotion;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -58,13 +57,10 @@ import static com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidati
 
 public class BronzeDevourerEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(BronzeDevourerEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(BronzeDevourerEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BronzeDevourerEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     private Player tamedPlayer = null;
     private boolean canBeTamed = false;
@@ -77,15 +73,10 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         this.setPersistenceRequired();
     }
 
-    public BronzeDevourerEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.BRONZE_DEVOURER.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "bronze_devourer_statue");
     }
 
@@ -102,30 +93,25 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         super.registerGoals();
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, false) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
         this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Player.class, false, false));
-        this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Villager.class, false, false));
-        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, WanderingTrader.class, false, false));
-        this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, IronGolem.class, false, false));
+        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, false, false));
+        this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Villager.class, false, false));
+        this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, WanderingTrader.class, false, false));
+        this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, IronGolem.class, false, false));
 
         this.goalSelector.addGoal(2, new MoveToBlockGoal(this, 0.7D, 16) {
             @Override
-            protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+            protected boolean isValidTarget(@NotNull LevelReader level, @NotNull BlockPos pos) {
                 Block block = level.getBlockState(pos).getBlock();
-                return block == MountainsPoemModBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get();
+                return block == MPBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get();
             }
         });
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
     }
 
     @Override
@@ -135,22 +121,22 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"bronze_devourer_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_ambient"));
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_step"))), 0.15f, 1);
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
+        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_step"))), 0.15f, 1);
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_hurt")));
+    public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_hurt")));
     }
 
     @Override
-    public SoundEvent getDeathSound() {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_dead")));
+    public @NotNull SoundEvent getDeathSound() {
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_dead")));
     }
 
     @Override
@@ -183,21 +169,21 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
-        if (tamedPlayer != null) compound.putUUID("TamedOwner", tamedPlayer.getUUID());
-        compound.putBoolean("CanBeTamed", canBeTamed);
+        if (this.tamedPlayer != null) compound.putUUID("TamedOwner", this.tamedPlayer.getUUID());
+        compound.putBoolean("CanBeTamed", this.canBeTamed);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture")) this.setTexture(compound.getString("Texture"));
         if (compound.contains("TamedOwner") && this.level() instanceof ServerLevelAccessor) {
-            this.tamedPlayer = ((ServerLevelAccessor)this.level()).getLevel().getPlayerByUUID(compound.getUUID("TamedOwner"));
+            this.tamedPlayer = ((ServerLevelAccessor) this.level()).getLevel().getPlayerByUUID(compound.getUUID("TamedOwner"));
         }
-        canBeTamed = compound.getBoolean("CanBeTamed");
+        this.canBeTamed = compound.getBoolean("CanBeTamed");
     }
 
     @Override
@@ -207,7 +193,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         BronzeDevourerEntityMainOxidationProcedure.execute(this);
 
         if (this.getTarget() == null && !this.level().isClientSide() && this.tickCount % 20 == 0) {
-            findAndBreakStatues();
+            this.findAndBreakStatues();
         }
     }
 
@@ -220,9 +206,9 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
 
         for (BlockPos pos : nearby) {
             Block block = this.level().getBlockState(pos).getBlock();
-            if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
+            if (block == MPBlocks.BRONZE_DEVOURER_STATUE.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
 
                 this.level().destroyBlock(pos, false);
                 break;
@@ -231,7 +217,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float damageMultiplier, DamageSource source) {
+    public boolean causeFallDamage(float fallDistance, float damageMultiplier, @NotNull DamageSource source) {
         return false;
     }
 
@@ -246,7 +232,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
@@ -254,7 +240,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.4);
         builder = builder.add(Attributes.MAX_HEALTH, 30);
         builder = builder.add(Attributes.ARMOR, 0.8);
@@ -266,23 +252,20 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
-                    && !this.isAggressive() && !this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+                && !this.isAggressive() && !this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -303,25 +286,6 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    String prevAnim = "empty";
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(this.prevAnim) && !this.animationprocedure.equals("empty"))) {
-            if (!this.animationprocedure.equals(this.prevAnim))
-                event.getController().forceAnimationReset();
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            this.prevAnim = "empty";
-            return PlayState.STOP;
-        }
-        this.prevAnim = this.animationprocedure;
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -331,19 +295,10 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override
@@ -353,12 +308,12 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
         if (!this.level().isClientSide()) {
             CompoundTag data = this.getPersistentData();
             boolean isWeatheredOrOxidized = data.getBoolean("Weathered") || data.getBoolean("Oxidized");
 
-            if (tamedPlayer != null) return InteractionResult.SUCCESS;
+            if (this.tamedPlayer != null) return InteractionResult.SUCCESS;
 
             if (player.getItemInHand(hand).getItem() instanceof AxeItem && isWeatheredOrOxidized) {
                 if (new Random().nextDouble() < 0.7D) {
@@ -378,7 +333,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
                 return InteractionResult.SUCCESS;
             }
 
-            if (player.getItemInHand(hand).is(Items.COPPER_INGOT) && canBeTamed) {
+            if (player.getItemInHand(hand).is(Items.COPPER_INGOT) && this.canBeTamed) {
                 double chance = data.getBoolean("Weathered") || data.getBoolean("Oxidized") ? 0.6D : 0.2D;
                 if (new Random().nextDouble() < chance) {
                     this.tamedPlayer = player;
