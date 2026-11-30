@@ -1,5 +1,5 @@
 
-package com.xiris.mountainspoem.item;
+package com.xiris.mountainspoem.item.tool;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;

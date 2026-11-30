@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.render.misc;
 
-import com.xiris.mountainspoem.item.PlagueHalberdItem;
+import com.xiris.mountainspoem.item.tool.PlagueHalberdItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.world.entity.player.Player;

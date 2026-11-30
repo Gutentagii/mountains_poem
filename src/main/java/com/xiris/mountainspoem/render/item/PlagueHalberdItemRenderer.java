@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.render.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.xiris.mountainspoem.item.PlagueHalberdItem;
+import com.xiris.mountainspoem.item.tool.PlagueHalberdItem;
 import com.xiris.mountainspoem.render.model.PlagueHalberdItemModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

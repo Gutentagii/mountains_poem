@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.render.model;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.item.PlagueHalberdItem;
+import com.xiris.mountainspoem.item.tool.PlagueHalberdItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
