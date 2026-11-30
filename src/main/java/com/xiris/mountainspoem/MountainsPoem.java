@@ -35,7 +35,7 @@ public class MountainsPoem {
     }
 
     @SubscribeEvent
-    private void init(final FMLCommonSetupEvent event) {
+    public void init(final FMLCommonSetupEvent event) {
         ComposterBlock.COMPOSTABLES.put(MPItems.YAN_FRUIT.get(), 0.18f);
     }
 }
