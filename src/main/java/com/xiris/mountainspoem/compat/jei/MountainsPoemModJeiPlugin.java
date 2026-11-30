@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.compat.jei;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.recipe.DippingSauceRecipe;
 import com.xiris.mountainspoem.recipe.DryingBoardCraftingRecipe;
 import com.xiris.mountainspoem.recipe.PapermakingBoardCraftingRecipe;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
@@ -27,7 +27,7 @@ public class MountainsPoemModJeiPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "jei_plugin");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "jei_plugin");
     }
 
     @Override
@@ -50,7 +50,7 @@ public class MountainsPoemModJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(new ItemStack(MountainsPoemModBlocks.PAPERMAKING_BOARD.get().asItem()), PapermakingBoardCrafting_Type);
-        registration.addRecipeCatalyst(new ItemStack(MountainsPoemModBlocks.DRYING_BOARD.get().asItem()), DryingBoardCrafting_Type);
+        registration.addRecipeCatalyst(new ItemStack(MPBlocks.PAPERMAKING_BOARD.get().asItem()), PapermakingBoardCrafting_Type);
+        registration.addRecipeCatalyst(new ItemStack(MPBlocks.DRYING_BOARD.get().asItem()), DryingBoardCrafting_Type);
     }
 }

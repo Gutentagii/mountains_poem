@@ -2,11 +2,11 @@ package com.xiris.mountainspoem.item.tool;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
+import com.xiris.mountainspoem.registry.MPSounds;
 import com.xiris.mountainspoem.render.item.PlagueHalberdItemRenderer;
 import com.xiris.mountainspoem.util.EntityUtils;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -163,7 +163,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
 
         Vec3 pos = entity.position();
         double x1 = pos.x, y1 = pos.y, z1 = pos.z;
-        if (entity.getMainHandItem().is(MountainsPoemModItems.PLAGUE_HALBERD.get())) {
+        if (entity.getMainHandItem().is(MPItems.PLAGUE_HALBERD.get())) {
             Level projectileLevel = entity.level();
             if (!projectileLevel.isClientSide()) {
                 Projectile _entityToSpawn = EntityUtils.getArrow(projectileLevel, entity, 5, 1, 0);
@@ -175,8 +175,8 @@ public class PlagueHalberdItem extends Item implements GeoItem {
             if (itemstack.getItem() instanceof PlagueHalberdItem)
                 itemstack.getOrCreateTag().putString("geckoAnim", "attack");
             entity.swing(InteractionHand.MAIN_HAND, true);
-            world.playSound(null, x1, y1, z1, MountainsPoemModSounds.FEI_BULL_STEP.get(), SoundSource.NEUTRAL, 2, 1);
-            if (entity.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lucky_tools")))) {
+            world.playSound(null, x1, y1, z1, MPSounds.FEI_BULL_STEP.get(), SoundSource.NEUTRAL, 2, 1);
+            if (entity.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lucky_tools")))) {
                 if (entity.getOffhandItem().isDamageableItem()) {
                     ItemStack stack = entity.getOffhandItem();
                     if (stack.hurt(3, RandomSource.create(), null)) {
@@ -187,11 +187,11 @@ public class PlagueHalberdItem extends Item implements GeoItem {
                 } else {
                     entity.getOffhandItem().shrink(1);
                     entity.swing(InteractionHand.OFF_HAND, true);
-                    world.playSound(null, x1, y1, z1, MountainsPoemModSounds.HALBERD.get(), SoundSource.NEUTRAL, 1, 1);
+                    world.playSound(null, x1, y1, z1, MPSounds.HALBERD.get(), SoundSource.NEUTRAL, 1, 1);
                 }
             } else if (Math.random() < 0.7)
                 if (!entity.level().isClientSide())
-                    entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 200, 1));
+                    entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 200, 1));
         }
         return ar;
     }
@@ -204,9 +204,9 @@ public class PlagueHalberdItem extends Item implements GeoItem {
         double y = entity.getY();
         double z = entity.getZ();
         if (world instanceof ServerLevel _level)
-            _level.sendParticles(MountainsPoemModParticleTypes.PLAGUES.get(), x, y, z, 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.PLAGUES.get(), x, y, z, 5, 3, 3, 3, 1);
         if (world instanceof Level _level)
-            _level.playSound(null, x, y, z, MountainsPoemModSounds.HALBERD.get(), SoundSource.NEUTRAL, 1, 1);
+            _level.playSound(null, x, y, z, MPSounds.HALBERD.get(), SoundSource.NEUTRAL, 1, 1);
         return retval;
     }
 }

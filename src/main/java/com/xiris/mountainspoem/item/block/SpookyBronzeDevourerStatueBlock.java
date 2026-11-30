@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -76,7 +76,7 @@ public class SpookyBronzeDevourerStatueBlock extends FallingBlock {
         super.playerDestroy(level, player, blockPos, blockState, blockEntity, itemStack);
 
         if (level instanceof ServerLevel serverLevel) {
-            this.summonEntity(serverLevel, blockPos, MountainsPoemModEntities.BRONZE_DEVOURER.get());
+            this.summonEntity(serverLevel, blockPos, MPEntities.BRONZE_DEVOURER.get());
         }
     }
 

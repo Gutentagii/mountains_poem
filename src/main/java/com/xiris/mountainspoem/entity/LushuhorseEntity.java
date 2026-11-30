@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -58,7 +58,7 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     }
 
     public LushuhorseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LUSHUHORSE.get(), world);
+        this(MPEntities.LUSHUHORSE.get(), world);
     }
 
     @Override
@@ -103,7 +103,7 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.LUSHU_LEATHER.get()));
+        this.spawnAtLocation(new ItemStack(MPItems.LUSHU_LEATHER.get()));
     }
 
     @Override
@@ -175,14 +175,14 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        LushuhorseEntity retval = MountainsPoemModEntities.LUSHUHORSE.get().create(serverWorld);
+        LushuhorseEntity retval = MPEntities.LUSHUHORSE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.YAN_FRUIT.get(), Items.MELON_SLICE).contains(stack.getItem());
+        return List.of(MPItems.YAN_FRUIT.get(), Items.MELON_SLICE).contains(stack.getItem());
     }
 
     @Override
@@ -192,7 +192,7 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.LUSHUHORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.LUSHUHORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

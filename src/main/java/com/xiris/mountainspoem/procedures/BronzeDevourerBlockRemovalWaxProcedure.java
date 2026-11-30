@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -16,9 +16,9 @@ public class BronzeDevourerBlockRemovalWaxProcedure {
         BlockState currentState = world.getBlockState(pos);
 
         if (player.getMainHandItem().getItem() == Items.HONEYCOMB) {
-            if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WAXED.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get()) {
+            if (block == MPBlocks.BRONZE_DEVOURER_STATUE_WAXED.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get()) {
                 return;
             }
 
@@ -31,12 +31,12 @@ public class BronzeDevourerBlockRemovalWaxProcedure {
             }
 
             Block waxedBlock = block;
-            if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE.get()) {
-                waxedBlock = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WAXED.get();
-            } else if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()) {
-                waxedBlock = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get();
-            } else if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
-                waxedBlock = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get();
+            if (block == MPBlocks.BRONZE_DEVOURER_STATUE.get()) {
+                waxedBlock = MPBlocks.BRONZE_DEVOURER_STATUE_WAXED.get();
+            } else if (block == MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()) {
+                waxedBlock = MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get();
+            } else if (block == MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
+                waxedBlock = MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get();
             }
 
             world.setBlock(pos, waxedBlock.defaultBlockState(), 3);
@@ -58,14 +58,14 @@ public class BronzeDevourerBlockRemovalWaxProcedure {
 
             BlockState newState = null;
 
-            if (currentState.is(MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get())) {
-                newState = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get().defaultBlockState();
-            } else if (currentState.is(MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get())) {
-                newState = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get().defaultBlockState();
-            } else if (currentState.is(MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get())) {
-                newState = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE.get().defaultBlockState();
-            } else if (currentState.is(MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get())) {
-                newState = MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WAXED.get().defaultBlockState();
+            if (currentState.is(MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get())) {
+                newState = MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get().defaultBlockState();
+            } else if (currentState.is(MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED_WAXED.get())) {
+                newState = MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get().defaultBlockState();
+            } else if (currentState.is(MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get())) {
+                newState = MPBlocks.BRONZE_DEVOURER_STATUE.get().defaultBlockState();
+            } else if (currentState.is(MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED_WAXED.get())) {
+                newState = MPBlocks.BRONZE_DEVOURER_STATUE_WAXED.get().defaultBlockState();
             }
 
             if (newState != null) {

@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -54,7 +54,7 @@ public class BloodCopperDaggerAxeItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+                return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
         }, 3, -3.2f, new Item.Properties());
     }
@@ -82,6 +82,6 @@ public class BloodCopperDaggerAxeItem extends SwordItem {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "copper_ge_2")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "copper_ge_2")});
     }
 }

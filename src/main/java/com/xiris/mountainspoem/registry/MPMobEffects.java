@@ -1,10 +1,6 @@
-
-/*
- *	MCreator note: This file will be REGENERATED on each build.
- */
 package com.xiris.mountainspoem.registry;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.effect.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -12,8 +8,8 @@ import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-public class MountainsPoemModMobEffects {
-    public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(Registries.MOB_EFFECT, MountainsPoemMod.MOD_ID);
+public final class MPMobEffects {
+    public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(Registries.MOB_EFFECT, MountainsPoem.MOD_ID);
 
     public static final Supplier<MobEffect> DEHYDRATION = REGISTRY.register("dehydration", DehydrationMobEffect::new);
     public static final Supplier<MobEffect> PESTILENCE = REGISTRY.register("pestilence", PestilenceMobEffect::new);

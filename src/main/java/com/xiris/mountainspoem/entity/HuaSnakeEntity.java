@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -58,7 +58,7 @@ public class HuaSnakeEntity extends Monster implements GeoEntity {
     }
 
     public HuaSnakeEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.HUA_SNAKE.get(), world);
+        this(MPEntities.HUA_SNAKE.get(), world);
     }
 
     @Override
@@ -231,7 +231,7 @@ public class HuaSnakeEntity extends Monster implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.HUA_SNAKE.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.HUA_SNAKE.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER)));
     }
 

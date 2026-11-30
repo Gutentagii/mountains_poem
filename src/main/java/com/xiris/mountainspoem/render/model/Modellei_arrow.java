@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.render.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -17,7 +17,7 @@ import net.minecraft.world.entity.Entity;
 public class Modellei_arrow<T extends Entity> extends EntityModel<T> {
     // This layer location should be baked with EntityRendererProvider.Context in
     // the entity renderer and passed into this model's constructor
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "modellei_arrow"), "main");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "modellei_arrow"), "main");
     public final ModelPart bb_main;
 
     public Modellei_arrow(ModelPart root) {

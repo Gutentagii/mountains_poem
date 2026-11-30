@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.compat.jei;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModPotions;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPPotions;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -25,7 +25,7 @@ import java.util.List;
 public class MountainsPoemModBrewingRecipes implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "brewing_recipes");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "brewing_recipes");
     }
 
     @Override
@@ -36,33 +36,33 @@ public class MountainsPoemModBrewingRecipes implements IModPlugin {
         ItemStack potion2 = new ItemStack(Items.POTION);
         List<ItemStack> ingredientStack = new ArrayList<>();
         List<ItemStack> inputStack = new ArrayList<>();
-        ingredientStack.add(new ItemStack(MountainsPoemModItems.SHATANG_FRUIT.get()));
+        ingredientStack.add(new ItemStack(MPItems.SHATANG_FRUIT.get()));
         PotionUtils.setPotion(potion, Potions.MUNDANE);
         PotionUtils.setPotion(potion2, Potions.WATER_BREATHING);
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
-        ingredientStack.add(new ItemStack(MountainsPoemModItems.ZHENG_SALIVA.get()));
+        ingredientStack.add(new ItemStack(MPItems.ZHENG_SALIVA.get()));
         PotionUtils.setPotion(potion, Potions.MUNDANE);
-        PotionUtils.setPotion(potion2, MountainsPoemModPotions.STRANGE_ODOR.get());
+        PotionUtils.setPotion(potion2, MPPotions.STRANGE_ODOR.get());
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
-        ingredientStack.add(new ItemStack(MountainsPoemModBlocks.ZHUYU_GRASS.get()));
+        ingredientStack.add(new ItemStack(MPBlocks.ZHUYU_GRASS.get()));
         PotionUtils.setPotion(potion, Potions.WATER);
-        brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), new ItemStack(MountainsPoemModItems.ZHUYU_GRASS_JUICE.get())));
+        brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), new ItemStack(MPItems.ZHUYU_GRASS_JUICE.get())));
         ingredientStack.clear();
-        ingredientStack.add(new ItemStack(MountainsPoemModBlocks.TING_ZHU.get()));
+        ingredientStack.add(new ItemStack(MPBlocks.TING_ZHU.get()));
         PotionUtils.setPotion(potion, Potions.MUNDANE);
         PotionUtils.setPotion(potion2, Potions.POISON);
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
         ingredientStack.add(new ItemStack(Items.FERMENTED_SPIDER_EYE));
-        inputStack.add(new ItemStack(MountainsPoemModItems.TING_ZHU_JUICE_BOTTLE.get()));
+        inputStack.add(new ItemStack(MPItems.TING_ZHU_JUICE_BOTTLE.get()));
         PotionUtils.setPotion(potion, Potions.HARMING);
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), List.copyOf(inputStack), potion.copy()));
         ingredientStack.clear();
         inputStack.clear();
         ingredientStack = new ArrayList<>(
-                BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sanguine_plants_item")))
+                BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_plants_item")))
                         .stream()
                         .map(item -> new ItemStack(item.value()))
                         .toList()
@@ -71,14 +71,14 @@ public class MountainsPoemModBrewingRecipes implements IModPlugin {
         PotionUtils.setPotion(potion2, Potions.STRONG_HARMING);
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
-        ingredientStack.add(new ItemStack(MountainsPoemModItems.ZHENG_SALIVA.get()));
+        ingredientStack.add(new ItemStack(MPItems.ZHENG_SALIVA.get()));
         PotionUtils.setPotion(potion, Potions.MUNDANE);
-        PotionUtils.setPotion(potion2, MountainsPoemModPotions.STRANGE_ODOR.get());
+        PotionUtils.setPotion(potion2, MPPotions.STRANGE_ODOR.get());
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
-        ingredientStack.add(new ItemStack(MountainsPoemModItems.WHITE_FOX_MEAT.get()));
+        ingredientStack.add(new ItemStack(MPItems.WHITE_FOX_MEAT.get()));
         PotionUtils.setPotion(potion, Potions.MUNDANE);
-        PotionUtils.setPotion(potion2, MountainsPoemModPotions.EVIL_QI_RESISTANCE.get());
+        PotionUtils.setPotion(potion2, MPPotions.EVIL_QI_RESISTANCE.get());
         brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), potion2.copy()));
         ingredientStack.clear();
         registration.addRecipes(RecipeTypes.BREWING, brewingRecipes);

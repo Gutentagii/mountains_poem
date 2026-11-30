@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -70,7 +70,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     }
 
     public WhiteMonkeyEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.WHITE_APE.get(), world);
+        this(MPEntities.WHITE_APE.get(), world);
     }
 
     @Override
@@ -107,7 +107,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             }
         });
         this.goalSelector.addGoal(2, new RandomStrollGoal(this, 1.0D, 20));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1, Ingredient.of(MountainsPoemModItems.GOLDEN_YAN_FRUIT.get()), false));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1, Ingredient.of(MPItems.GOLDEN_YAN_FRUIT.get()), false));
         this.targetSelector.addGoal(4, new HurtByTargetGoal(this).setAlertOthers(WhiteMonkeyEntity.class));
         this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(6, new FloatGoal(this));
@@ -123,26 +123,26 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_APE_MEAT.get()));
+        this.spawnAtLocation(new ItemStack(MPItems.WHITE_APE_MEAT.get()));
 
         if (!this.level().isClientSide() && Math.random() < 0.3) {
-            this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_APE_CURVED_NAILS.get()));
+            this.spawnAtLocation(new ItemStack(MPItems.WHITE_APE_CURVED_NAILS.get()));
         }
     }
 
     @Override
     public SoundEvent getAmbientSound() {
-        return MountainsPoemModSounds.WHITE_MONKEYS.get();
+        return MPSounds.WHITE_MONKEYS.get();
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return MountainsPoemModSounds.MONKEY_HURT.get();
+        return MPSounds.MONKEY_HURT.get();
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return MountainsPoemModSounds.MONKEY_HURT.get();
+        return MPSounds.MONKEY_HURT.get();
     }
 
     @Override
@@ -201,7 +201,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             if (this.isOnFire()) {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/bai_yuan_2"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/bai_yuan_2"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -215,7 +215,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             } else {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/bai_yuan_1"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/bai_yuan_1"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -275,7 +275,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                 this.CDTime = -1;
                 int count = 3 + this.random.nextInt(2);
                 for (int i = 0; i < count; i++) {
-                    this.spawnAtLocation(new ItemStack(MountainsPoemModItems.YAN_FRUIT.get()));
+                    this.spawnAtLocation(new ItemStack(MPItems.YAN_FRUIT.get()));
                 }
             }
 
@@ -309,7 +309,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             for (int y = -1; y <= 1; y++) {
                 for (int z = -1; z <= 1; z++) {
                     BlockState state = this.level().getBlockState(center.offset(x, y, z));
-                    if (state.is(MountainsPoemModBlocks.FRUITFUL_YAN_LEAVES.get())) {
+                    if (state.is(MPBlocks.FRUITFUL_YAN_LEAVES.get())) {
                         return true;
                     }
                 }
@@ -350,13 +350,13 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                     double x = this.getX() + (this.random.nextDouble() - 0.5);
                     double y = this.getY() + this.random.nextDouble() * 1.5;
                     double z = this.getZ() + (this.random.nextDouble() - 0.5);
-                    _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_M.get(),
+                    _level.sendParticles(MPParticleTypes.SACRIFICE_M.get(),
                             x, y, z, 1, 0, 0, 0, 0.1);
                 }
 
                 if (this.random.nextFloat() < 0.2F) {
                     int count = 1 + this.random.nextInt(2);
-                    this.spawnAtLocation(MountainsPoemModItems.YAN_FRUIT.get(), count);
+                    this.spawnAtLocation(MPItems.YAN_FRUIT.get(), count);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -364,7 +364,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             if (stack.is(Items.SHEARS)) {
                 stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
                 if (this.random.nextFloat() < 0.8F) {
-                    this.spawnAtLocation(MountainsPoemModItems.WHITE_APE_CURVED_NAILS.get());
+                    this.spawnAtLocation(MPItems.WHITE_APE_CURVED_NAILS.get());
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -380,14 +380,14 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        WhiteMonkeyEntity retval = MountainsPoemModEntities.WHITE_APE.get().create(serverWorld);
+        WhiteMonkeyEntity retval = MPEntities.WHITE_APE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.YAN_FRUIT.get(), MountainsPoemModItems.GOLDEN_YAN_FRUIT.get()).contains(stack.getItem());
+        return List.of(MPItems.YAN_FRUIT.get(), MPItems.GOLDEN_YAN_FRUIT.get()).contains(stack.getItem());
     }
 
     @Override
@@ -397,7 +397,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.WHITE_APE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.WHITE_APE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

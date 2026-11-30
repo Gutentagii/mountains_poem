@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,7 +25,7 @@ public class WhiteFoxMeatItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.GU_RESISTANCE.get(), 600, 0));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.GU_RESISTANCE.get(), 600, 0));
         return retval;
     }
 
@@ -33,9 +33,9 @@ public class WhiteFoxMeatItem extends Item {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer) {
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "foxdmeat")});
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "meat_2")});
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "meats_3")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "foxdmeat")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "meat_2")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "meats_3")});
         }
     }
 }

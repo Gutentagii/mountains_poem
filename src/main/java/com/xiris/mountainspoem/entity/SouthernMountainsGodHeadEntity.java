@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -62,7 +62,7 @@ public class SouthernMountainsGodHeadEntity extends Monster implements GeoEntity
     }
 
     public SouthernMountainsGodHeadEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.SOUTHERN_MOUNTAINS_GOD_HEAD.get(), world);
+        this(MPEntities.SOUTHERN_MOUNTAINS_GOD_HEAD.get(), world);
     }
 
     @Override
@@ -154,22 +154,22 @@ public class SouthernMountainsGodHeadEntity extends Monster implements GeoEntity
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_attack"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_attack"));
     }
 
     @Override
     public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_step")), 0.15f, 1);
+        this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_step")), 0.15f, 1);
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_dead"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_dead"));
     }
 
     @Override

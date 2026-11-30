@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModPotions;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPPotions;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,13 +29,13 @@ public class ZhengSaliva2BrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isIngredient(ItemStack ingredient) {
-        return Ingredient.of(new ItemStack(MountainsPoemModItems.ZHENG_SALIVA.get())).test(ingredient);
+        return Ingredient.of(new ItemStack(MPItems.ZHENG_SALIVA.get())).test(ingredient);
     }
 
     @Override
     public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
         if (this.isInput(input) && this.isIngredient(ingredient)) {
-            return PotionUtils.setPotion(new ItemStack(input.getItem()), MountainsPoemModPotions.STRANGE_ODOR.get());
+            return PotionUtils.setPotion(new ItemStack(input.getItem()), MPPotions.STRANGE_ODOR.get());
         }
         return ItemStack.EMPTY;
     }

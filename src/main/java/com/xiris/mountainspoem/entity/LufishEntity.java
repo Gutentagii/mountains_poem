@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -99,7 +99,7 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
     }
 
     public LufishEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LUFISH.get(), world);
+        this(MPEntities.LUFISH.get(), world);
     }
 
     @Override
@@ -148,7 +148,7 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lufish"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lufish"));
     }
 
     @Override
@@ -176,8 +176,8 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
 
         if (!this.isBaby() && world instanceof ServerLevel serverWorld) {
             ResourceLocation lootTable = this.isOnFire()
-                    ? ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/luf_2")
-                    : ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/luf_1");
+                    ? ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/luf_2")
+                    : ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/luf_1");
 
             LootParams params = new LootParams.Builder(serverWorld)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -239,7 +239,7 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.LUFISH.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.LUFISH.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER)));
     }
 

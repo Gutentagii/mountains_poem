@@ -1,21 +1,15 @@
-
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package com.xiris.mountainspoem.registry;
 
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
-
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-public class MountainsPoemModPaintings {
-    public static final DeferredRegister<PaintingVariant> REGISTRY = DeferredRegister.create(Registries.PAINTING_VARIANT, MountainsPoemMod.MOD_ID);
+@SuppressWarnings("unused")
+public final class MPPaintingVariants {
+    public static final DeferredRegister<PaintingVariant> REGISTRY = DeferredRegister.create(Registries.PAINTING_VARIANT, MountainsPoem.MOD_ID);
 
     public static final Supplier<PaintingVariant> PLUM_BLOSSOMS = REGISTRY.register("plum_blossoms", () -> new PaintingVariant(16, 16));
     public static final Supplier<PaintingVariant> GREEN = REGISTRY.register("green", () -> new PaintingVariant(16, 16));

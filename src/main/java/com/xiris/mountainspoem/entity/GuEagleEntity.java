@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -71,7 +71,7 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     }
 
     public GuEagleEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.GU_EAGLE.get(), world);
+        this(MPEntities.GU_EAGLE.get(), world);
     }
 
     @Override
@@ -230,7 +230,7 @@ public class GuEagleEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "gu_eagle"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "gu_eagle"));
     }
 
     @Override
@@ -321,7 +321,7 @@ public class GuEagleEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        GuEagleEntity retval = MountainsPoemModEntities.GU_EAGLE.get().create(serverWorld);
+        GuEagleEntity retval = MPEntities.GU_EAGLE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -364,7 +364,7 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.GU_EAGLE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.GU_EAGLE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 

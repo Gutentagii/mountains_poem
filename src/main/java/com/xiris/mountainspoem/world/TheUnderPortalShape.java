@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.world;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +27,7 @@ public class TheUnderPortalShape {
     public static final int MAX_HEIGHT = 21;
 
     private static final Predicate<BlockState> FRAME = state ->
-            state.is(MountainsPoemModBlocks.UNDER_ROCK_BRICKS.get());
+            state.is(MPBlocks.UNDER_ROCK_BRICKS.get());
 
     private final LevelAccessor level;
     private final Direction.Axis axis;
@@ -135,7 +135,7 @@ public class TheUnderPortalShape {
                 if (!isEmpty(state)) {
                     return i;
                 }
-                if (state.is(MountainsPoemModBlocks.THE_UNDER_PORTAL.get())) {
+                if (state.is(MPBlocks.THE_UNDER_PORTAL.get())) {
                     this.numPortalBlocks++;
                 }
             }
@@ -146,7 +146,7 @@ public class TheUnderPortalShape {
     private static boolean isEmpty(BlockState state) {
         return state.isAir()
                 || state.is(BlockTags.FIRE)
-                || state.is(MountainsPoemModBlocks.THE_UNDER_PORTAL.get());
+                || state.is(MPBlocks.THE_UNDER_PORTAL.get());
     }
 
     public boolean isValid() {
@@ -160,7 +160,7 @@ public class TheUnderPortalShape {
     }
 
     public void createPortalBlocks() {
-        BlockState state = MountainsPoemModBlocks.THE_UNDER_PORTAL.get()
+        BlockState state = MPBlocks.THE_UNDER_PORTAL.get()
                 .defaultBlockState()
                 .setValue(NetherPortalBlock.AXIS, this.axis);
         BlockPos.betweenClosed(this.bottomLeft,

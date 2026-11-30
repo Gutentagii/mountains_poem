@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -74,7 +74,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     }
 
     public QingGenBirdEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.QING_GENG_BIRD.get(), world);
+        this(MPEntities.QING_GENG_BIRD.get(), world);
     }
 
     @Override
@@ -153,7 +153,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
         this.targetSelector.addGoal(6, new HurtByTargetGoal(this).setAlertOthers());
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.8));
-        this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(MountainsPoemModItems.WOODS_WORMS.get()), true));
+        this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(MPItems.WOODS_WORMS.get()), true));
         this.goalSelector.addGoal(10, new PanicGoal(this, 1));
         this.goalSelector.addGoal(11, new PanicGoal(this, 0.8));
     }
@@ -165,7 +165,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "qing_geng"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "qing_geng"));
     }
 
     @Override
@@ -200,7 +200,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
 
         if (!this.isBaby() && !world.isClientSide() && world instanceof ServerLevel serverLevel) {
             String path = this.isOnFire() ? "entities/qing_geng_2" : "entities/qing_geng_1";
-            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
+            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -246,7 +246,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
                     if (entity instanceof QingGenBirdEntity bird)
                         bird.setAnimation("dance");
                     if ((LevelAccessor) world instanceof Level _level)
-                        world.playSound(null, x, y, z, MountainsPoemModSounds.QINGGEN.get(), SoundSource.NEUTRAL, 1, 1.2f);
+                        world.playSound(null, x, y, z, MPSounds.QINGGEN.get(), SoundSource.NEUTRAL, 1, 1.2f);
                 }
             living.getMainHandItem().shrink(1);
             if ((Entity) sourceentity instanceof LivingEntity _entity)
@@ -278,14 +278,14 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        QingGenBirdEntity retval = MountainsPoemModEntities.QING_GENG_BIRD.get().create(serverWorld);
+        QingGenBirdEntity retval = MPEntities.QING_GENG_BIRD.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.WOODS_WORMS.get(), Items.SALMON, Items.COD, Items.TROPICAL_FISH).contains(stack.getItem());
+        return List.of(MPItems.WOODS_WORMS.get(), Items.SALMON, Items.COD, Items.TROPICAL_FISH).contains(stack.getItem());
     }
 
     @Override
@@ -305,7 +305,7 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.QING_GENG_BIRD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.QING_GENG_BIRD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

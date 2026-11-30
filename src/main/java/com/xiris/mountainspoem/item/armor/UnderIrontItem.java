@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.model.armor.ModelUnder_iron;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -46,12 +46,12 @@ public abstract class UnderIrontItem extends ArmorItem {
 
             @Override
             public SoundEvent getEquipSound() {
-                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "halberd")));
+                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "halberd")));
             }
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.UNDER_IRONS.get()));
+                return Ingredient.of(new ItemStack(MPItems.UNDER_IRONS.get()));
             }
 
             @Override

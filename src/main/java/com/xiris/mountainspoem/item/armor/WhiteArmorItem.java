@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.armor;
 
 import com.google.common.collect.Iterables;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.model.armor.ModelWhite_fox_coat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -53,7 +53,7 @@ public abstract class WhiteArmorItem extends ArmorItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.WHITE_FOX_FUR.get()));
+                return Ingredient.of(new ItemStack(MPItems.WHITE_FOX_FUR.get()));
             }
 
             @Override

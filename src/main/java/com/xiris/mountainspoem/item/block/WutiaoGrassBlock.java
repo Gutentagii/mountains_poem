@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.BlockGetter;
@@ -32,8 +32,8 @@ public class WutiaoGrassBlock extends FlowerBlock {
         return groundState.is(Blocks.PACKED_MUD) ||
                 groundState.is(Blocks.GRASS_BLOCK) ||
                 groundState.is(Blocks.DIRT) ||
-                groundState.is(MountainsPoemModBlocks.LUSH_GRASS_BLOCK.get()) ||
-                groundState.is(MountainsPoemModBlocks.LUSH_DIRT.get()) ||
+                groundState.is(MPBlocks.LUSH_GRASS_BLOCK.get()) ||
+                groundState.is(MPBlocks.LUSH_DIRT.get()) ||
                 groundState.is(Blocks.PODZOL);
     }
 

@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -37,6 +37,6 @@ public class YanleavesBlock extends LeavesBlock implements BonemealableBlock {
     @Override
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
         if (Math.random() < 0.7)
-            BlockStateUtil.replaceBlock(world, pos, MountainsPoemModBlocks.FRUITFUL_YAN_LEAVES.get(), false);
+            BlockStateUtil.replaceBlock(world, pos, MPBlocks.FRUITFUL_YAN_LEAVES.get(), false);
     }
 }

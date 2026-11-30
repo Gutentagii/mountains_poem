@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.screen.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.HuHorseEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.screen.menu.WaterHorseMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -36,13 +36,13 @@ public class WaterHorseScreen extends AbstractContainerScreen<WaterHorseMenu> {
         this.imageHeight = 166;
     }
 
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/water_horse.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/water_horse.png");
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
         this.renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
-        if (((Entity) ((LevelAccessor) this.world instanceof Level _level ? new HuHorseEntity(MountainsPoemModEntities.WATER_HORSE.get(), _level) : null)) instanceof LivingEntity livingEntity) {
+        if (((Entity) ((LevelAccessor) this.world instanceof Level _level ? new HuHorseEntity(MPEntities.WATER_HORSE.get(), _level) : null)) instanceof LivingEntity livingEntity) {
             InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 53, this.topPos + 63, 15, 0f + (float) Math.atan((this.leftPos + 53 - mouseX) / 40.0), (float) Math.atan((this.topPos + 14 - mouseY) / 40.0), livingEntity);
         }
         this.renderTooltip(guiGraphics, mouseX, mouseY);
@@ -55,7 +55,7 @@ public class WaterHorseScreen extends AbstractContainerScreen<WaterHorseMenu> {
         RenderSystem.defaultBlendFunc();
         guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 
-        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/empty_armor_horse.png"), this.leftPos + 7, this.topPos + 26, 0, 0, 16, 16, 16, 16);
+        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/empty_armor_horse.png"), this.leftPos + 7, this.topPos + 26, 0, 0, 16, 16, 16, 16);
 
         RenderSystem.disableBlend();
     }

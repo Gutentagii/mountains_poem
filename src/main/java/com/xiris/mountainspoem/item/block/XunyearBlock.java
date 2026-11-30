@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -25,8 +25,8 @@ public class XunyearBlock extends FlowerBlock implements BonemealableBlock {
     @Override
     public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
         return groundState.is(Blocks.GRASS_BLOCK) ||
-                groundState.is(MountainsPoemModBlocks.LUSH_GRASS_BLOCK.get()) ||
-                groundState.is(MountainsPoemModBlocks.LUSH_DIRT.get()) ||
+                groundState.is(MPBlocks.LUSH_GRASS_BLOCK.get()) ||
+                groundState.is(MPBlocks.LUSH_DIRT.get()) ||
                 groundState.is(Blocks.DIRT) ||
                 groundState.is(Blocks.COARSE_DIRT);
     }
@@ -51,6 +51,6 @@ public class XunyearBlock extends FlowerBlock implements BonemealableBlock {
     @Override
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
         if (Math.random() < 0.7 && world.isEmptyBlock(pos.above()))
-            world.setBlock(pos.above(), MountainsPoemModBlocks.XUN_LEAVES_BERRY.get().defaultBlockState(), 3);
+            world.setBlock(pos.above(), MPBlocks.XUN_LEAVES_BERRY.get().defaultBlockState(), 3);
     }
 }

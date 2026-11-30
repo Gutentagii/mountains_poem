@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -74,7 +74,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     }
 
     public NineTailedFoxEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.NINE_TAILED_FOX.get(), world);
+        this(MPEntities.NINE_TAILED_FOX.get(), world);
     }
 
     @Override
@@ -138,12 +138,12 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_FOX_MEAT.get()));
+        this.spawnAtLocation(new ItemStack(MPItems.WHITE_FOX_MEAT.get()));
     }
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "hujiuwei"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "hujiuwei"));
     }
 
     @Override
@@ -173,7 +173,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
 
         if (!this.isBaby() && !world.isClientSide() && world instanceof ServerLevel serverLevel) {
             String path = this.isOnFire() ? "entities/hujiuwei_2" : "entities/hujiuwei_1";
-            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
+            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -269,7 +269,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        NineTailedFoxEntity fox = MountainsPoemModEntities.NINE_TAILED_FOX.get().create(serverWorld);
+        NineTailedFoxEntity fox = MPEntities.NINE_TAILED_FOX.get().create(serverWorld);
         fox.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(fox.blockPosition()), MobSpawnType.BREEDING, null, null);
         return fox;
     }
@@ -286,7 +286,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.NINE_TAILED_FOX.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.NINE_TAILED_FOX.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 

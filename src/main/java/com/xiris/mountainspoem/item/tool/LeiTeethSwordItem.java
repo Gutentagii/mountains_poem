@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,7 +41,7 @@ public class LeiTeethSwordItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.LEI_TEETH.get()));
+                return Ingredient.of(new ItemStack(MPItems.LEI_TEETH.get()));
             }
         }, 3, -2.5f, new Item.Properties());
     }
@@ -51,7 +51,7 @@ public class LeiTeethSwordItem extends SwordItem {
         boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         if (Math.random() < 0.7)
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 300, 0));
+                _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 300, 0));
         return retval;
     }
 }

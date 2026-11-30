@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -59,7 +59,7 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
     }
 
     public WoodWormsEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.WOOD_WORMS.get(), world);
+        this(MPEntities.WOOD_WORMS.get(), world);
     }
 
     @Override
@@ -87,18 +87,18 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
-        this.goalSelector.addGoal(2, new RemoveBlockGoal(MountainsPoemModBlocks.PAN_LOG.get(), this, 1, 2));
-        this.goalSelector.addGoal(3, new RemoveBlockGoal(MountainsPoemModBlocks.PAN_PLANKS.get(), this, 1, 2));
-        this.goalSelector.addGoal(4, new RemoveBlockGoal(MountainsPoemModBlocks.PAN_WOOD.get(), this, 1, 2));
-        this.goalSelector.addGoal(5, new RemoveBlockGoal(MountainsPoemModBlocks.HUANG_GUAN_LOG.get(), this, 1, 2));
-        this.goalSelector.addGoal(6, new RemoveBlockGoal(MountainsPoemModBlocks.HUANG_GUAN_PLANKS.get(), this, 1, 2));
-        this.goalSelector.addGoal(7, new RemoveBlockGoal(MountainsPoemModBlocks.HUANG_GUAN_WOOD.get(), this, 1, 2));
-        this.goalSelector.addGoal(8, new RemoveBlockGoal(MountainsPoemModBlocks.YAN_LOG.get(), this, 1, 2));
-        this.goalSelector.addGoal(9, new RemoveBlockGoal(MountainsPoemModBlocks.YAN_PLANKS.get(), this, 1, 2));
-        this.goalSelector.addGoal(10, new RemoveBlockGoal(MountainsPoemModBlocks.YAN_WOOD.get(), this, 1, 2));
-        this.goalSelector.addGoal(11, new RemoveBlockGoal(MountainsPoemModBlocks.SHATANG_LOG.get(), this, 1, 2));
-        this.goalSelector.addGoal(12, new RemoveBlockGoal(MountainsPoemModBlocks.SHATANG_PLANKS.get(), this, 1, 2));
-        this.goalSelector.addGoal(13, new RemoveBlockGoal(MountainsPoemModBlocks.SHATANG_WOOD.get(), this, 1, 2));
+        this.goalSelector.addGoal(2, new RemoveBlockGoal(MPBlocks.PAN_LOG.get(), this, 1, 2));
+        this.goalSelector.addGoal(3, new RemoveBlockGoal(MPBlocks.PAN_PLANKS.get(), this, 1, 2));
+        this.goalSelector.addGoal(4, new RemoveBlockGoal(MPBlocks.PAN_WOOD.get(), this, 1, 2));
+        this.goalSelector.addGoal(5, new RemoveBlockGoal(MPBlocks.HUANG_GUAN_LOG.get(), this, 1, 2));
+        this.goalSelector.addGoal(6, new RemoveBlockGoal(MPBlocks.HUANG_GUAN_PLANKS.get(), this, 1, 2));
+        this.goalSelector.addGoal(7, new RemoveBlockGoal(MPBlocks.HUANG_GUAN_WOOD.get(), this, 1, 2));
+        this.goalSelector.addGoal(8, new RemoveBlockGoal(MPBlocks.YAN_LOG.get(), this, 1, 2));
+        this.goalSelector.addGoal(9, new RemoveBlockGoal(MPBlocks.YAN_PLANKS.get(), this, 1, 2));
+        this.goalSelector.addGoal(10, new RemoveBlockGoal(MPBlocks.YAN_WOOD.get(), this, 1, 2));
+        this.goalSelector.addGoal(11, new RemoveBlockGoal(MPBlocks.SHATANG_LOG.get(), this, 1, 2));
+        this.goalSelector.addGoal(12, new RemoveBlockGoal(MPBlocks.SHATANG_PLANKS.get(), this, 1, 2));
+        this.goalSelector.addGoal(13, new RemoveBlockGoal(MPBlocks.SHATANG_WOOD.get(), this, 1, 2));
         this.goalSelector.addGoal(14, new RemoveBlockGoal(Blocks.BIRCH_LOG, this, 1, 2));
         this.goalSelector.addGoal(15, new RemoveBlockGoal(Blocks.BIRCH_PLANKS, this, 1, 2));
         this.goalSelector.addGoal(16, new RemoveBlockGoal(Blocks.BIRCH_WOOD, this, 1, 2));
@@ -157,7 +157,7 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WOODS_WORMS.get()));
+        this.spawnAtLocation(new ItemStack(MPItems.WOODS_WORMS.get()));
     }
 
     @Override
@@ -177,17 +177,17 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
         double y = this.getY();
         double z = this.getZ();
         if ((Entity) this instanceof WoodWormsEntity animatable)
-            if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "yanforest")))
+            if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "yanforest")))
                 animatable.setTexture("wood_worms_1");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "newjiangforest")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "newjiangforest")))
                 animatable.setTexture("wood_worms_2");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "huang_guan_forest")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "huang_guan_forest")))
                 animatable.setTexture("wood_worms_3");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "pan_forest")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pan_forest")))
                 animatable.setTexture("wood_worms_4");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "peach_blossom_forest")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "peach_blossom_forest")))
                 animatable.setTexture("wood_worms_5");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "shatang_forest")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "shatang_forest")))
                 animatable.setTexture("wood_worms_6");
             else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath("minecraft", "savanna")))
                 animatable.setTexture("wood_worms_7");
@@ -247,7 +247,7 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
                 animatable.setTexture("wood_worms_19");
             else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath("minecraft", "mangrove_swamp")))
                 animatable.setTexture("wood_worms_20");
-            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "jianmei_bamboo_jungle")))
+            else if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "jianmei_bamboo_jungle")))
                 animatable.setTexture("wood_worms_18");
 
         return retval;
@@ -279,14 +279,14 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        WoodWormsEntity retval = MountainsPoemModEntities.WOOD_WORMS.get().create(serverWorld);
+        WoodWormsEntity retval = MPEntities.WOOD_WORMS.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModBlocks.PAN_LOG.get().asItem(), MountainsPoemModBlocks.SHATANG_LOG.get().asItem(), Blocks.OAK_LOG.asItem()).contains(stack.getItem());
+        return List.of(MPBlocks.PAN_LOG.get().asItem(), MPBlocks.SHATANG_LOG.get().asItem(), Blocks.OAK_LOG.asItem()).contains(stack.getItem());
     }
 
     @Override
@@ -296,7 +296,7 @@ public class WoodWormsEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.WOOD_WORMS.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.WOOD_WORMS.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

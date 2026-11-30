@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -23,7 +23,7 @@ public class SacrificialTableBlockEntity extends RandomizableContainerBlockEntit
     private NonNullList<ItemStack> stacks = NonNullList.withSize(9, ItemStack.EMPTY);
 
     public SacrificialTableBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.SACRIFICIAL_TABLE.get(), position, state);
+        super(MPBlockEntities.SACRIFICIAL_TABLE.get(), position, state);
     }
 
     @Override

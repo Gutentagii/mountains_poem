@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +27,7 @@ public class ShatangFruitItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.BUOYANCY.get(), 600, 0, false, false));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.BUOYANCY.get(), 600, 0, false, false));
         return retval;
     }
 }

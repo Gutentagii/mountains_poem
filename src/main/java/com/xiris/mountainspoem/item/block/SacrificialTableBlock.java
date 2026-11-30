@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.item.block;
 
 import com.xiris.mountainspoem.item.block.entity.SacrificialTableBlockEntity;
 import com.xiris.mountainspoem.procedures.SacrificialTableYouJiFangKuaiShiProcedure;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -85,11 +85,11 @@ public class SacrificialTableBlock extends HorizontalDirectionalBlock implements
         int y = pos.getY();
         int z = pos.getZ();
         if (Math.random() < 0.4)
-            world.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_P.get(), x, y, z, 5, 2, 3, 2, 1);
+            world.sendParticles(MPParticleTypes.SACRIFICE_P.get(), x, y, z, 5, 2, 3, 2, 1);
         else if (Math.random() > 0.8)
-            world.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_Q.get(), x, y, z, 5, 2, 3, 2, 1);
+            world.sendParticles(MPParticleTypes.SACRIFICE_Q.get(), x, y, z, 5, 2, 3, 2, 1);
         else if (Math.random() >= 0.4 && Math.random() <= 0.8)
-            world.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 5, 2, 3, 2, 1);
+            world.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 5, 2, 3, 2, 1);
     }
 
     @Override

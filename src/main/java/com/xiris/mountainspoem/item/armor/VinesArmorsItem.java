@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.item.armor.VinesArmorsArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
@@ -62,7 +62,7 @@ public class VinesArmorsItem extends ArmorItem implements GeoItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.DIP_OIL_VINES_PLATE.get()));
+                return Ingredient.of(new ItemStack(MPItems.DIP_OIL_VINES_PLATE.get()));
             }
 
             @Override

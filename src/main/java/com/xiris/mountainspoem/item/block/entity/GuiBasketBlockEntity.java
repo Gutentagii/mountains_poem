@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import com.xiris.mountainspoem.screen.menu.GuiBasketsMenu;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ public class GuiBasketBlockEntity extends RandomizableContainerBlockEntity imple
     private NonNullList<ItemStack> stacks = NonNullList.withSize(2, ItemStack.EMPTY);
 
     public GuiBasketBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.GUI_BASKET.get(), position, state);
+        super(MPBlockEntities.GUI_BASKET.get(), position, state);
     }
 
     @Override

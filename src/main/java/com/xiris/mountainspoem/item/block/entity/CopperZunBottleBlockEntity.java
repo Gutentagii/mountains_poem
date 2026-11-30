@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import com.xiris.mountainspoem.screen.menu.ZunBottlesMenu;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ public class CopperZunBottleBlockEntity extends RandomizableContainerBlockEntity
     private NonNullList<ItemStack> stacks = NonNullList.withSize(16, ItemStack.EMPTY);
 
     public CopperZunBottleBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.COPPER_ZUN_BOTTLE.get(), position, state);
+        super(MPBlockEntities.COPPER_ZUN_BOTTLE.get(), position, state);
     }
 
     @Override

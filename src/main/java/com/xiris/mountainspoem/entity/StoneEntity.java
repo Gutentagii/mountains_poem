@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -41,7 +41,7 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public StoneEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.STONE.get(), world);
+        this(MPEntities.STONE.get(), world);
     }
 
     public StoneEntity(EntityType<? extends StoneEntity> type, double x, double y, double z, Level world) {
@@ -74,8 +74,8 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
         super.onHitEntity(entityHitResult);
         LevelAccessor world = this.level();
         Entity entity = entityHitResult.getEntity();
-        if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "stone_damage_immune")))) {
-            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "stone_throw")))),
+        if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "stone_damage_immune")))) {
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "stone_throw")))),
                     Mth.nextInt(RandomSource.create(), 1, 3));
             if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "skeletons")))) {
                 if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
@@ -93,7 +93,7 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
         double x = blockHitResult.getBlockPos().getX();
         double y = blockHitResult.getBlockPos().getY();
         double z = blockHitResult.getBlockPos().getZ();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fragile_block"))))
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fragile_block"))))
             if (Math.random() < 0.3)
                 world.destroyBlock(BlockPos.containing(x, y, z), false);
     }
@@ -114,7 +114,7 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public static StoneEntity shoot(Level world, LivingEntity entity, RandomSource random, float power, double damage, int knockback) {
-        StoneEntity entityarrow = new StoneEntity(MountainsPoemModEntities.STONE.get(), entity, world);
+        StoneEntity entityarrow = new StoneEntity(MPEntities.STONE.get(), entity, world);
         entityarrow.shoot(entity.getViewVector(1).x, entity.getViewVector(1).y, entity.getViewVector(1).z, power * 2, 0);
         entityarrow.setSilent(true);
         entityarrow.setCritArrow(true);
@@ -126,7 +126,7 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public static StoneEntity shoot(LivingEntity entity, LivingEntity target) {
-        StoneEntity entityarrow = new StoneEntity(MountainsPoemModEntities.STONE.get(), entity, entity.level());
+        StoneEntity entityarrow = new StoneEntity(MPEntities.STONE.get(), entity, entity.level());
         double dx = target.getX() - entity.getX();
         double dy = target.getY() + target.getEyeHeight() - 1.1;
         double dz = target.getZ() - entity.getZ();

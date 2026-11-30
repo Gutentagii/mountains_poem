@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -84,19 +84,19 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
         if (currentState == 0) {
             ItemStack held = entity.getItemInHand(hand);
 
-            if (held.is(MountainsPoemModItems.WOODEN_MESH_WITH_PAPER_PULP.get())) {
+            if (held.is(MPItems.WOODEN_MESH_WITH_PAPER_PULP.get())) {
                 held.shrink(1);
-                if (!entity.getInventory().add(new ItemStack(MountainsPoemModItems.WOODEN_MESH.get())))
-                    entity.drop(new ItemStack(MountainsPoemModItems.WOODEN_MESH.get()), false);
+                if (!entity.getInventory().add(new ItemStack(MPItems.WOODEN_MESH.get())))
+                    entity.drop(new ItemStack(MPItems.WOODEN_MESH.get()), false);
 
                 this.startDrying(world, pos);
                 return InteractionResult.SUCCESS;
             }
 
-            if (held.is(MountainsPoemModItems.BAMBOO_MESH_WITH_PAPER_PULP.get())) {
+            if (held.is(MPItems.BAMBOO_MESH_WITH_PAPER_PULP.get())) {
                 held.shrink(1);
-                if (!entity.getInventory().add(new ItemStack(MountainsPoemModItems.BAMBOO_MESH.get())))
-                    entity.drop(new ItemStack(MountainsPoemModItems.BAMBOO_MESH.get()), false);
+                if (!entity.getInventory().add(new ItemStack(MPItems.BAMBOO_MESH.get())))
+                    entity.drop(new ItemStack(MPItems.BAMBOO_MESH.get()), false);
 
                 this.startDrying(world, pos);
                 return InteractionResult.SUCCESS;

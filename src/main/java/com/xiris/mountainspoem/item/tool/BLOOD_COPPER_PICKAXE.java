@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -60,18 +60,18 @@ public class BLOOD_COPPER_PICKAXE extends PickaxeItem {
         if (!world.isClientSide() && entity instanceof Player player) {
             Block block = blockstate.getBlock();
             boolean isCopperOre = block == Blocks.COPPER_ORE || block == Blocks.DEEPSLATE_COPPER_ORE
-                    || block == MountainsPoemModBlocks.BLOOD_COPPER_ORE.get()
-                    || block == MountainsPoemModBlocks.DEEPSLATE_BLOOD_COPPER_ORE.get();
+                    || block == MPBlocks.BLOOD_COPPER_ORE.get()
+                    || block == MPBlocks.DEEPSLATE_BLOOD_COPPER_ORE.get();
 
             if (isCopperOre && player.getRandom().nextFloat() <= 0.2F) {
                 List<ItemStack> allItems = player.getInventory().items;
                 for (ItemStack stack : allItems) {
                     if (stack.isEmpty()) continue;
-                    if (stack.getItem() == MountainsPoemModItems.BLOOD_COPPER_AXE.get()
-                            || stack.getItem() == MountainsPoemModItems.BLOOD_COPPER_HOE.get()
-                            || stack.getItem() == MountainsPoemModItems.BLOOD_COPPER_SHOVEL.get()
-                            || stack.getItem() == MountainsPoemModItems.BLOOD_COPPER_SWORD.get()
-                            || stack.getItem() == MountainsPoemModItems.BLOOD_COPPER_PICKAXE.get()) {
+                    if (stack.getItem() == MPItems.BLOOD_COPPER_AXE.get()
+                            || stack.getItem() == MPItems.BLOOD_COPPER_HOE.get()
+                            || stack.getItem() == MPItems.BLOOD_COPPER_SHOVEL.get()
+                            || stack.getItem() == MPItems.BLOOD_COPPER_SWORD.get()
+                            || stack.getItem() == MPItems.BLOOD_COPPER_PICKAXE.get()) {
                         if (stack.isDamageableItem()) {
                             int newDamage = stack.getDamageValue() - 20;
                             if (newDamage < 0) newDamage = 0;

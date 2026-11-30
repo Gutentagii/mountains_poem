@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.BronzeDevourerEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -50,7 +50,7 @@ public class PeachwoodSwordItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModBlocks.PEACH_BLOSSOM_PLANKS.get()));
+                return Ingredient.of(new ItemStack(MPBlocks.PEACH_BLOSSOM_PLANKS.get()));
             }
         }, 3, -2.2f, new Item.Properties());
     }
@@ -59,14 +59,14 @@ public class PeachwoodSwordItem extends SwordItem {
     public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
         boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
-        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ghost"))))
+        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "ghost"))))
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
                 _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 2));
             }
         if (entity instanceof BronzeDevourerEntity) {
             if (!entity.level().isClientSide()) entity.discard();
-            world.setBlock(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), MountainsPoemModBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get().defaultBlockState(), 3);
+            world.setBlock(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), MPBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get().defaultBlockState(), 3);
         }
         return retval;
     }
@@ -75,6 +75,6 @@ public class PeachwoodSwordItem extends SwordItem {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "peachwood_sword")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "peachwood_sword")});
     }
 }

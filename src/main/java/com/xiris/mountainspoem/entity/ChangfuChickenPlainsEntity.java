@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
@@ -84,7 +84,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     public ChangfuChickenPlainsEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.CHANGFU_CHICKEN.get(), world);
+        this(MPEntities.CHANGFU_CHICKEN.get(), world);
     }
 
     @Override
@@ -119,7 +119,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
                     ItemStack mainHand = player.getMainHandItem();
                     if (mainHand.isEmpty()) return false;
 
-                    boolean holdsChicken = mainHand.is(Items.CHICKEN) || mainHand.is(MountainsPoemModItems.CHANGFU_CHICKEN.get());
+                    boolean holdsChicken = mainHand.is(Items.CHICKEN) || mainHand.is(MPItems.CHANGFU_CHICKEN.get());
                     boolean isNotCreative = !player.isCreative();
                     boolean isClose = this.distanceTo(player) < 12.0D;
                     boolean isAttackerOfBoundChicken = this.boundChicken != null && livingEntity.getLastHurtMob() == this.boundChicken;
@@ -150,7 +150,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "changfu_bird"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "changfu_bird"));
     }
 
     @Override
@@ -260,7 +260,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
                 double x = this.getX() + (this.random.nextDouble() - 0.5D) * 1.5D;
                 double y = this.getY() + this.random.nextDouble() * 1.5D;
                 double z = this.getZ() + (this.random.nextDouble() - 0.5D) * 1.5D;
-                this.level().addParticle(MountainsPoemModParticleTypes.SACRIFICE_N.get(), x, y, z, 0, 0, 0);
+                this.level().addParticle(MPParticleTypes.SACRIFICE_N.get(), x, y, z, 0, 0, 0);
             }
         }
 
@@ -278,7 +278,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
             if (this.isOnFire()) {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/changfu_2"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/changfu_2"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -292,7 +292,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
             } else {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/changfu_1"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/changfu_1"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -337,14 +337,14 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         double z = this.getZ();
         Level world = this.level();
 
-        if (sourceentity.getMainHandItem().is(MountainsPoemModItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MountainsPoemModItems.XUAN_SHELLS.get())) {
+        if (sourceentity.getMainHandItem().is(MPItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MPItems.XUAN_SHELLS.get())) {
             sourceentity.getOffhandItem().shrink(1);
 
             if (!world.isClientSide()) {
-                ItemEntity item = new ItemEntity(world, x, y, z, new ItemStack(MountainsPoemModItems.ENGRAVED_XUAN_SHELLS_CHANGFU.get()));
+                ItemEntity item = new ItemEntity(world, x, y, z, new ItemStack(MPItems.ENGRAVED_XUAN_SHELLS_CHANGFU.get()));
                 world.addFreshEntity(item);
 
-                world.playSound(null, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), SoundSource.PLAYERS, 1, 1);
+                world.playSound(null, x, y, z, MPSounds.CARVED_SHELLS.get(), SoundSource.PLAYERS, 1, 1);
             }
 
             if (!sourceentity.getAbilities().instabuild) {
@@ -357,7 +357,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             if (sourceentity instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "engrave_xuan_shells"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "engrave_xuan_shells"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
@@ -392,7 +392,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        ChangfuChickenPlainsEntity retval = MountainsPoemModEntities.CHANGFU_CHICKEN.get().create(serverWorld);
+        ChangfuChickenPlainsEntity retval = MPEntities.CHANGFU_CHICKEN.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -416,7 +416,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.CHANGFU_CHICKEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.CHANGFU_CHICKEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

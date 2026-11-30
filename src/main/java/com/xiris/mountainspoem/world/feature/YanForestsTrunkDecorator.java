@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.world.feature;
 
 import com.mojang.serialization.Codec;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Rotation;
@@ -35,25 +35,25 @@ public class YanForestsTrunkDecorator extends TrunkVineDecorator {
             if (context.random().nextInt(3) > 0) {
                 BlockPos pos = blockpos.west();
                 if (context.isAir(pos)) {
-                    context.setBlock(pos, oriented(MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.EAST));
+                    context.setBlock(pos, oriented(MPBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.EAST));
                 }
             }
             if (context.random().nextInt(3) > 0) {
                 BlockPos pos = blockpos.east();
                 if (context.isAir(pos)) {
-                    context.setBlock(pos, oriented(MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.WEST));
+                    context.setBlock(pos, oriented(MPBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.WEST));
                 }
             }
             if (context.random().nextInt(3) > 0) {
                 BlockPos pos = blockpos.north();
                 if (context.isAir(pos)) {
-                    context.setBlock(pos, oriented(MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.SOUTH));
+                    context.setBlock(pos, oriented(MPBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.SOUTH));
                 }
             }
             if (context.random().nextInt(3) > 0) {
                 BlockPos pos = blockpos.south();
                 if (context.isAir(pos)) {
-                    context.setBlock(pos, oriented(MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.NORTH));
+                    context.setBlock(pos, oriented(MPBlocks.UNDER_DIRT.get().defaultBlockState(), Direction.NORTH));
                 }
             }
         });

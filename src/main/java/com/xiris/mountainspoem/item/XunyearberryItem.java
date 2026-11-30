@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -32,7 +32,7 @@ public class XunyearberryItem extends Item {
         ItemStack itemstack = context.getItemInHand();
         if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "dirt")))) {
             if (world.isEmptyBlock(BlockPos.containing(x, y + 1, z))) {
-                world.setBlock(BlockPos.containing(x, y + 1, z), MountainsPoemModBlocks.XUN_LEAVES.get().defaultBlockState(), 3);
+                world.setBlock(BlockPos.containing(x, y + 1, z), MPBlocks.XUN_LEAVES.get().defaultBlockState(), 3);
                 itemstack.shrink(1);
                 if (entity instanceof LivingEntity _entity)
                     _entity.swing(InteractionHand.MAIN_HAND, true);

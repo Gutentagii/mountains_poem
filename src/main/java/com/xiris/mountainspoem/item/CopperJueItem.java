@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -32,7 +32,7 @@ public class CopperJueItem extends Item {
                 || (world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))
                 || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))) {
             itemstack.shrink(1);
-            entity.getInventory().placeItemBackInInventory(new ItemStack(MountainsPoemModItems.WATER_COPPER_JUE.get()));
+            entity.getInventory().placeItemBackInInventory(new ItemStack(MPItems.WATER_COPPER_JUE.get()));
             entity.swing(InteractionHand.MAIN_HAND, true);
         }
         return ar;
@@ -52,7 +52,7 @@ public class CopperJueItem extends Item {
                 || (world.getBlockState(BlockPos.containing(x, y + 1, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "water_block")))) {
             itemstack.shrink(1);
             Player _player = entity;
-            _player.getInventory().placeItemBackInInventory(new ItemStack(MountainsPoemModItems.WATER_COPPER_JUE.get()));
+            _player.getInventory().placeItemBackInInventory(new ItemStack(MPItems.WATER_COPPER_JUE.get()));
             LivingEntity _entity = entity;
             _entity.swing(InteractionHand.MAIN_HAND, true);
         }

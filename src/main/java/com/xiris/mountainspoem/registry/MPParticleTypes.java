@@ -1,13 +1,6 @@
-
-/*
- *    MCreator note: This file will be REGENERATED on each build.
- */
 package com.xiris.mountainspoem.registry;
 
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
-
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
@@ -15,8 +8,8 @@ import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-public class MountainsPoemModParticleTypes {
-    public static final DeferredRegister<ParticleType<?>> REGISTRY = DeferredRegister.create(Registries.PARTICLE_TYPE, MountainsPoemMod.MOD_ID);
+public final class MPParticleTypes {
+    public static final DeferredRegister<ParticleType<?>> REGISTRY = DeferredRegister.create(Registries.PARTICLE_TYPE, MountainsPoem.MOD_ID);
 
     public static final Supplier<SimpleParticleType> FENG_HUANG = REGISTRY.register("feng_huang", () -> new SimpleParticleType(true));
     public static final Supplier<SimpleParticleType> PEACH_BLOSSOMS = REGISTRY.register("peach_blossoms", () -> new SimpleParticleType(true));

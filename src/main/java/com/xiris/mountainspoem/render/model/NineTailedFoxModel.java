@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.render.model;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.NineTailedFoxEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -13,17 +13,17 @@ import software.bernie.geckolib.model.data.EntityModelData;
 public class NineTailedFoxModel extends GeoModel<NineTailedFoxEntity> {
     @Override
     public ResourceLocation getAnimationResource(NineTailedFoxEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "animations/hujiuwei.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "animations/hujiuwei.animation.json");
     }
 
     @Override
     public ResourceLocation getModelResource(NineTailedFoxEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "geo/hujiuwei.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "geo/hujiuwei.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(NineTailedFoxEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/hujiuwei/" + entity.getTexture() + ".png");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/hujiuwei/" + entity.getTexture() + ".png");
     }
 
     @Override

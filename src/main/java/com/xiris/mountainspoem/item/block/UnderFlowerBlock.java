@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.BlockGetter;
@@ -20,9 +20,9 @@ public class UnderFlowerBlock extends FlowerBlock {
 
     @Override
     public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
-        return groundState.is(MountainsPoemModBlocks.SANGUINE_SAND.get()) ||
-                groundState.is(MountainsPoemModBlocks.UNDER_GRASS_BLOCK.get()) ||
-                groundState.is(MountainsPoemModBlocks.UNDER_DIRT.get()) ||
+        return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
+                groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
+                groundState.is(MPBlocks.UNDER_DIRT.get()) ||
                 groundState.is(Blocks.NETHERRACK) ||
                 groundState.is(Blocks.CRIMSON_NYLIUM) ||
                 groundState.is(Blocks.WARPED_NYLIUM);

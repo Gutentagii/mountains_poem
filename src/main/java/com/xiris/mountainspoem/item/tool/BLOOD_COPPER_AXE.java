@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -94,7 +94,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
                 double x = target.getX() + (random.nextDouble() - 0.5) * 3.0D;
                 double y = target.getY() + random.nextDouble() * 2.0D;
                 double z = target.getZ() + (random.nextDouble() - 0.5) * 3.0D;
-                world.addParticle(MountainsPoemModParticleTypes.SACRIFICE_P.get(), x, y, z, 2, 3, 2);
+                world.addParticle(MPParticleTypes.SACRIFICE_P.get(), x, y, z, 2, 3, 2);
             }
 
             if (target instanceof Zombie

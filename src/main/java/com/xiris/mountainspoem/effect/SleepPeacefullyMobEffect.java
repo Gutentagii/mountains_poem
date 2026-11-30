@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -35,11 +35,11 @@ public class SleepPeacefullyMobEffect extends MobEffect {
         final Vec3 _center = new Vec3(x, y, z);
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "nightmare")))) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "nightmare")))) {
                 if (!(world instanceof Level _lvl1 && _lvl1.isDay())) {
                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), 2);
                     if (world instanceof ServerLevel _level)
-                        _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 1, 0, 0, 0, 1);
+                        _level.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 1, 0, 0, 0, 1);
                 } else {
                     if (Math.random() < 0.7) {
                         entityiterator.setSecondsOnFire(15);
@@ -47,7 +47,7 @@ public class SleepPeacefullyMobEffect extends MobEffect {
                             _entity.setTarget(_entity);
                     }
                     if (world instanceof ServerLevel _level)
-                        _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_Q.get(), x, y, z, 3, 0, 0, 0, 1);
+                        _level.sendParticles(MPParticleTypes.SACRIFICE_Q.get(), x, y, z, 3, 0, 0, 0, 1);
                 }
             }
         }

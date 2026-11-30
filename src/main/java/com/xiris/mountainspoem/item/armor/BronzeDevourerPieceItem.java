@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.item.armor.BronzeDevourerPieceArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
@@ -54,12 +54,12 @@ public class BronzeDevourerPieceItem extends ArmorItem implements GeoItem {
 
             @Override
             public SoundEvent getEquipSound() {
-                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "item_equip_bronze")));
+                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_equip_bronze")));
             }
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.SPOOKY_BRONZE_DEVOURER_STATUE_PIECE.get()));
+                return Ingredient.of(new ItemStack(MPItems.SPOOKY_BRONZE_DEVOURER_STATUE_PIECE.get()));
             }
 
             @Override

@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.screen.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.screen.menu.CopperCuttersMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,7 +30,7 @@ public class CopperCuttersScreen extends AbstractContainerScreen<CopperCuttersMe
         this.imageHeight = 166;
     }
 
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/copper_cutters.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/copper_cutters.png");
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
@@ -46,9 +46,9 @@ public class CopperCuttersScreen extends AbstractContainerScreen<CopperCuttersMe
         RenderSystem.defaultBlendFunc();
         guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 
-        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/book.png"), this.leftPos + 60, this.topPos + 34, 0, 0, 17, 17, 17, 17);
+        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/book.png"), this.leftPos + 60, this.topPos + 34, 0, 0, 17, 17, 17, 17);
 
-        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/block_pattern.png"), this.leftPos + 24, this.topPos + 52, 0, 0, 16, 16, 16, 16);
+        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/block_pattern.png"), this.leftPos + 24, this.topPos + 52, 0, 0, 16, 16, 16, 16);
 
         RenderSystem.disableBlend();
     }

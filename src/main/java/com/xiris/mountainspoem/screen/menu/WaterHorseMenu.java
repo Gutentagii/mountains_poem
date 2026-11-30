@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.screen.menu;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModMenus;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ public class WaterHorseMenu extends AbstractContainerMenu implements Supplier<Ma
     private BlockEntity boundBlockEntity = null;
 
     public WaterHorseMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-        super(MountainsPoemModMenus.WATER_HORSE.get(), id);
+        super(MPMenus.WATER_HORSE.get(), id);
         this.entity = inv.player;
         this.world = inv.player.level();
         this.internal = new ItemStackHandler(14);
@@ -82,7 +82,7 @@ public class WaterHorseMenu extends AbstractContainerMenu implements Supplier<Ma
 
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "water_horse_armor")));
+                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "water_horse_armor")));
             }
         }));
         this.customSlots.put(1, this.addSlot(new SlotItemHandler(this.internal, 1, 7, 44) {
@@ -90,7 +90,7 @@ public class WaterHorseMenu extends AbstractContainerMenu implements Supplier<Ma
 
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "combat_xuan_shells")));
+                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "combat_xuan_shells")));
             }
         }));
         this.customSlots.put(2, this.addSlot(new SlotItemHandler(this.internal, 2, 88, 17) {

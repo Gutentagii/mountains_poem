@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.render.entity.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.FuriousSouthernMountainsGodHeadEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -13,7 +13,7 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class FuriousSouthernMountainsGodHeadLayer extends GeoRenderLayer<FuriousSouthernMountainsGodHeadEntity> {
-    private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/south_god_head_layer.png");
+    private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/south_god_head_layer.png");
 
     public FuriousSouthernMountainsGodHeadLayer(GeoRenderer<FuriousSouthernMountainsGodHeadEntity> entityRenderer) {
         super(entityRenderer);

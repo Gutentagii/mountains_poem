@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
@@ -37,7 +37,7 @@ public class UnderIronSwordItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.UNDER_IRONS.get()));
+                return Ingredient.of(new ItemStack(MPItems.UNDER_IRONS.get()));
             }
         }, 3, -2.5f, new Item.Properties());
     }

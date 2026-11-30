@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.registry;
 
 import com.google.common.collect.ImmutableSet;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
@@ -22,15 +22,15 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = MountainsPoemMod.MOD_ID)
-public class MountainsPoemModVillagerProfessions {
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = MountainsPoem.MOD_ID)
+public class MPVillagerProfessions {
     private static final Map<String, ProfessionPoiType> POI_TYPES = new HashMap<>();
 
-    public static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, MountainsPoemMod.MOD_ID);
+    public static final DeferredRegister<VillagerProfession> PROFESSIONS = DeferredRegister.create(Registries.VILLAGER_PROFESSION, MountainsPoem.MOD_ID);
 
-    public static final Supplier<VillagerProfession> COPPER_SMITH = registerProfession("copper_smith", MountainsPoemModBlocks.GILDED_COPPER_BLOCK, () -> SoundEvents.COPPER_HIT);
-    public static final Supplier<VillagerProfession> JADE_MASON = registerProfession("jade_mason", MountainsPoemModBlocks.JADE_CARVER, () -> SoundEvents.STONE_HIT);
-    public static final Supplier<VillagerProfession> HUAXIA_SORCERER = registerProfession("huaxia_sorcerer", MountainsPoemModBlocks.SACRIFICIAL_TABLE, () -> SoundEvents.CANDLE_EXTINGUISH);
+    public static final Supplier<VillagerProfession> COPPER_SMITH = registerProfession("copper_smith", MPBlocks.GILDED_COPPER_BLOCK, () -> SoundEvents.COPPER_HIT);
+    public static final Supplier<VillagerProfession> JADE_MASON = registerProfession("jade_mason", MPBlocks.JADE_CARVER, () -> SoundEvents.STONE_HIT);
+    public static final Supplier<VillagerProfession> HUAXIA_SORCERER = registerProfession("huaxia_sorcerer", MPBlocks.SACRIFICIAL_TABLE, () -> SoundEvents.CANDLE_EXTINGUISH);
 
     private static Supplier<VillagerProfession> registerProfession(String name, Supplier<Block> block, Supplier<SoundEvent> soundEvent) {
         POI_TYPES.put(name, new ProfessionPoiType(block, null));
@@ -38,7 +38,7 @@ public class MountainsPoemModVillagerProfessions {
             Predicate<Holder<PoiType>> poiPredicate = poiTypeHolder ->
                     (POI_TYPES.get(name).poiType != null) && (poiTypeHolder == POI_TYPES.get(name).poiType);
             return new VillagerProfession(
-                    MountainsPoemMod.MOD_ID + ":" + name,
+                    MountainsPoem.MOD_ID + ":" + name,
                     poiPredicate, poiPredicate,
                     ImmutableSet.of(),
                     ImmutableSet.of(),
@@ -56,7 +56,7 @@ public class MountainsPoemModVillagerProfessions {
 
                 Optional<Holder<PoiType>> existingCheck = PoiTypes.forState(block.defaultBlockState());
                 if (existingCheck.isPresent()) {
-                    MountainsPoemMod.LOGGER.error("Skipping villager profession {}: POI block {} is already used", name, block);
+                    MountainsPoem.LOGGER.error("Skipping villager profession {}: POI block {} is already used", name, block);
                     continue;
                 }
 

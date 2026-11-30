@@ -1,13 +1,6 @@
-
-/*
- *	MCreator note: This file will be REGENERATED on each build.
- */
 package com.xiris.mountainspoem.registry;
 
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
-
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.enchantment.ControlOfWaterHorsesEnchantment;
 import com.xiris.mountainspoem.enchantment.RockAttachedEnchantment;
 import com.xiris.mountainspoem.enchantment.SoulStrengthEnchantment;
@@ -18,8 +11,8 @@ import net.minecraftforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-public class MountainsPoemModEnchantments {
-    public static final DeferredRegister<Enchantment> REGISTRY = DeferredRegister.create(Registries.ENCHANTMENT, MountainsPoemMod.MOD_ID);
+public final class MPEnchantments {
+    public static final DeferredRegister<Enchantment> REGISTRY = DeferredRegister.create(Registries.ENCHANTMENT, MountainsPoem.MOD_ID);
 
     public static final Supplier<Enchantment> SOUL_STRENGTH = REGISTRY.register("soul_strength", SoulStrengthEnchantment::new);
     public static final Supplier<Enchantment> TIGHT = REGISTRY.register("tight", TightEnchantment::new);

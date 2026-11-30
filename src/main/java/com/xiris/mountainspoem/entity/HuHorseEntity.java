@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.procedures.HuHorseDangShiTiGengXinKeShiProcedure;
 import com.xiris.mountainspoem.procedures.HuHorseDangShiTiSiWangShiProcedure;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.screen.menu.WaterHorseMenu;
 import io.netty.buffer.Unpooled;
 import net.minecraft.advancements.Advancement;
@@ -135,7 +135,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     public HuHorseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.WATER_HORSE.get(), world);
+        this(MPEntities.WATER_HORSE.get(), world);
     }
 
     @Override
@@ -397,7 +397,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
             return;
         if (!(this instanceof HuHorseEntity) && ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
             this.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
-            sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bump")))), 3);
+            sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bump")))), 3);
             if ((Entity) this instanceof HuHorseEntity huHorse)
                 huHorse.setAnimation("crash");
             sourceentity.setDeltaMovement(new Vec3(0, 1, 0));
@@ -414,7 +414,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
                 }
             }
             if ((Entity) sourceentity instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bumped_by_a_water_horse"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bumped_by_a_water_horse"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
@@ -425,7 +425,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        HuHorseEntity retval = MountainsPoemModEntities.WATER_HORSE.get().create(serverWorld);
+        HuHorseEntity retval = MPEntities.WATER_HORSE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -488,7 +488,7 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.WATER_HORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.WATER_HORSE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -76,7 +76,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
     }
 
     public ZhengEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.ZHENG.get(), world);
+        this(MPEntities.ZHENG.get(), world);
     }
 
     @Override
@@ -118,7 +118,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zheng1"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zheng1"));
     }
 
     @Override
@@ -128,12 +128,12 @@ public class ZhengEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zheng_2"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zheng_2"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zheng_2"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zheng_2"));
     }
 
     @Override
@@ -160,12 +160,12 @@ public class ZhengEntity extends Animal implements GeoEntity {
         Entity entity = this;
         Level world = this.level();
 
-        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zheng_foods")))) {
+        if ((Entity) sourceentity instanceof LivingEntity living && living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zheng_foods")))) {
             living.swing(InteractionHand.MAIN_HAND, true);
             living.getMainHandItem().shrink(1);
             if ((LevelAccessor) world instanceof Level _level)
-                world.playSound(null, x, y, z, MountainsPoemModSounds.ZHENG1.get(), SoundSource.NEUTRAL, 1, 2);
-            if (living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "disgusting_foods")))) {
+                world.playSound(null, x, y, z, MPSounds.ZHENG1.get(), SoundSource.NEUTRAL, 1, 2);
+            if (living.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "disgusting_foods")))) {
                 if ((LevelAccessor) world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.SPIT, x, y, z, 5, 2, 3, 2, 1);
                 if (Math.random() < 0.7) {
@@ -173,7 +173,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
                         if (entity instanceof ZhengEntity zheng)
                             zheng.setAnimation("spit");
                     if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.STRONG_ODOR.get(), 60, 1));
+                        _entity.addEffect(new MobEffectInstance(MPMobEffects.STRONG_ODOR.get(), 60, 1));
                 }
             } else {
                 if ((LevelAccessor) world instanceof ServerLevel _level)
@@ -183,15 +183,15 @@ public class ZhengEntity extends Animal implements GeoEntity {
                 }
             }
         }
-        if (entity instanceof LivingEntity _livEnt13 && _livEnt13.hasEffect(MountainsPoemModMobEffects.STRONG_ODOR.get()) && (((ZhengEntity) entity).animationprocedure).equals("spit")) {
+        if (entity instanceof LivingEntity _livEnt13 && _livEnt13.hasEffect(MPMobEffects.STRONG_ODOR.get()) && (((ZhengEntity) entity).animationprocedure).equals("spit")) {
             if ((Entity) sourceentity instanceof LivingEntity _livEnt && _livEnt.getMainHandItem().getItem() == Items.GLASS_BOTTLE) {
                 if ((Entity) sourceentity instanceof LivingEntity _entity)
                     _entity.swing(InteractionHand.MAIN_HAND, true);
                 _livEnt.getMainHandItem().shrink(1);
                 if ((LevelAccessor) world instanceof ServerLevel _level)
-                    _level.addFreshEntity(new ItemEntity(_level, x, y, z, MountainsPoemModItems.ZHENG_SALIVA.get().getDefaultInstance()));
+                    _level.addFreshEntity(new ItemEntity(_level, x, y, z, MPItems.ZHENG_SALIVA.get().getDefaultInstance()));
                 if ((LevelAccessor) world instanceof Level _level)
-                    world.playSound(null, x, y, z, MountainsPoemModSounds.ZHENG1.get(), SoundSource.NEUTRAL, 1, 2);
+                    world.playSound(null, x, y, z, MPSounds.ZHENG1.get(), SoundSource.NEUTRAL, 1, 2);
             }
         }
         return retval;
@@ -204,7 +204,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
         final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound)
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "big_cat"))))
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "big_cat"))))
                 if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
                     _entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 2));
                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 2));
@@ -219,14 +219,14 @@ public class ZhengEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        ZhengEntity retval = MountainsPoemModEntities.ZHENG.get().create(serverWorld);
+        ZhengEntity retval = MPEntities.ZHENG.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return Objects.equals(MountainsPoemModItems.LEI_MEAT.get(), stack.getItem());
+        return Objects.equals(MPItems.LEI_MEAT.get(), stack.getItem());
     }
 
     @Override
@@ -236,7 +236,7 @@ public class ZhengEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.ZHENG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.ZHENG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

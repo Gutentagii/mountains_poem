@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.item.block;
 
 import com.xiris.mountainspoem.item.block.entity.WhiteJianGrassMatCoveredSacrificialTableBlockEntity;
 import com.xiris.mountainspoem.procedures.SacrificialTableYouJiFangKuaiShiProcedure;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -90,18 +90,18 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlock extends HorizontalDir
         int z = pos.getZ();
         if ((LevelAccessor) world instanceof ServerLevel _level)
             if (Math.random() < 0.4)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_P.get(), x, y, z, 5, 2, 3, 2, 1);
+                _level.sendParticles(MPParticleTypes.SACRIFICE_P.get(), x, y, z, 5, 2, 3, 2, 1);
             else if (Math.random() > 0.8)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_Q.get(), x, y, z, 5, 2, 3, 2, 1);
+                _level.sendParticles(MPParticleTypes.SACRIFICE_Q.get(), x, y, z, 5, 2, 3, 2, 1);
             else if (Math.random() >= 0.4 && Math.random() <= 0.8)
-                _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 5, 2, 3, 2, 1);
+                _level.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 5, 2, 3, 2, 1);
     }
 
     @Override
     public void playerDestroy(Level level, Player player, BlockPos blockPos, BlockState blockState, @Nullable BlockEntity blockEntity, ItemStack itemStack) {
         super.playerDestroy(level, player, blockPos, blockState, blockEntity, itemStack);
         if (level instanceof ServerLevel _level)
-            _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_N.get(), blockPos.getX(), blockPos.getY(), blockPos.getZ(), 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.SACRIFICE_N.get(), blockPos.getX(), blockPos.getY(), blockPos.getZ(), 5, 3, 3, 3, 1);
     }
 
     @Override
@@ -111,7 +111,7 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlock extends HorizontalDir
         double y = pos.getY();
         double z = pos.getZ();
         if (world instanceof ServerLevel _level)
-            _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_N.get(), x, y, z, 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.SACRIFICE_N.get(), x, y, z, 5, 3, 3, 3, 1);
     }
 
     @Override

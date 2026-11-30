@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,7 +28,7 @@ public class ShatangFruitsBrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isIngredient(ItemStack ingredient) {
-        return Ingredient.of(new ItemStack(MountainsPoemModItems.SHATANG_FRUIT.get())).test(ingredient);
+        return Ingredient.of(new ItemStack(MPItems.SHATANG_FRUIT.get())).test(ingredient);
     }
 
     @Override

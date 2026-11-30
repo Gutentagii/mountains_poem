@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -70,15 +70,15 @@ public class PapermakingBoardBlock extends Block {
             if (isActive) {
                 ItemStack stack = player.getItemInHand(hand);
 
-                if (stack.is(MountainsPoemModItems.WOODEN_MESH.get())) {
+                if (stack.is(MPItems.WOODEN_MESH.get())) {
                     stack.shrink(1);
                     world.setBlock(pos, state.setValue(BLOCKSTATE, false), 3);
-                    player.getInventory().placeItemBackInInventory(new ItemStack(MountainsPoemModItems.WOODEN_MESH_WITH_PAPER_PULP.get()));
+                    player.getInventory().placeItemBackInInventory(new ItemStack(MPItems.WOODEN_MESH_WITH_PAPER_PULP.get()));
                 }
-                if (stack.is(MountainsPoemModItems.BAMBOO_MESH.get())) {
+                if (stack.is(MPItems.BAMBOO_MESH.get())) {
                     stack.shrink(1);
                     world.setBlock(pos, state.setValue(BLOCKSTATE, false), 3);
-                    player.getInventory().placeItemBackInInventory(new ItemStack(MountainsPoemModItems.BAMBOO_MESH_WITH_PAPER_PULP.get()));
+                    player.getInventory().placeItemBackInInventory(new ItemStack(MPItems.BAMBOO_MESH_WITH_PAPER_PULP.get()));
                 }
             }
         }

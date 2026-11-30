@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,7 +28,7 @@ public class ItemTingZhuJuiceBrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isIngredient(ItemStack ingredient) {
-        return Ingredient.of(new ItemStack(MountainsPoemModBlocks.TING_ZHU.get())).test(ingredient);
+        return Ingredient.of(new ItemStack(MPBlocks.TING_ZHU.get())).test(ingredient);
     }
 
     @Override

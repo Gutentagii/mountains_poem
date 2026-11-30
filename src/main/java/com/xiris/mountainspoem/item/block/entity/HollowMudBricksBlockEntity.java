@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import com.xiris.mountainspoem.screen.menu.DirtBoxMenu;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ public class HollowMudBricksBlockEntity extends RandomizableContainerBlockEntity
     private NonNullList<ItemStack> stacks = NonNullList.withSize(6, ItemStack.EMPTY);
 
     public HollowMudBricksBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.HOLLOW_MUD_BRICKS.get(), position, state);
+        super(MPBlockEntities.HOLLOW_MUD_BRICKS.get(), position, state);
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -49,7 +49,7 @@ public class BloodcopperswordItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+                return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
         }, 3, -3f, new Item.Properties().fireResistant());
     }
@@ -73,7 +73,7 @@ public class BloodcopperswordItem extends SwordItem {
                 double x = target.getX() + (random.nextDouble() - 0.5) * 2.5D;
                 double y = target.getY() + random.nextDouble() * 2.2D;
                 double z = target.getZ() + (random.nextDouble() - 0.5) * 2.5D;
-                world.addParticle(MountainsPoemModParticleTypes.SACRIFICE_H.get(), x, y, z, 0, 0.1, 0);
+                world.addParticle(MPParticleTypes.SACRIFICE_H.get(), x, y, z, 0, 0.1, 0);
             }
 
             if (target instanceof Zombie || target instanceof Skeleton || target instanceof WitherSkeleton

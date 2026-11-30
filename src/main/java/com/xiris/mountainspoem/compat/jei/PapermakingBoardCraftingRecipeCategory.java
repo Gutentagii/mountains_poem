@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.compat.jei;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.recipe.PapermakingBoardCraftingRecipe;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -16,14 +16,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class PapermakingBoardCraftingRecipeCategory implements IRecipeCategory<PapermakingBoardCraftingRecipe> {
-    public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "papermaking_board_crafting");
-    public final static ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/paper_making.png");
+    public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "papermaking_board_crafting");
+    public final static ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/paper_making.png");
     private final IDrawable background;
     private final IDrawable icon;
 
     public PapermakingBoardCraftingRecipeCategory(IGuiHelper helper) {
         this.background = helper.createDrawable(TEXTURE, 0, 0, 127, 99);
-        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(MountainsPoemModItems.WOODEN_MESH_WITH_PAPER_PULP.get()));
+        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(MPItems.WOODEN_MESH_WITH_PAPER_PULP.get()));
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -17,7 +17,7 @@ public class TheMountainGodSBlessingMobEffect extends MobEffect {
     public void applyEffectTick(LivingEntity entity, int amplifier) {
         entity.clearFire();
         if ((Entity) entity instanceof LivingEntity _entity) {
-            _entity.removeEffect(MountainsPoemModMobEffects.EVIL_QI.get());
+            _entity.removeEffect(MPMobEffects.EVIL_QI.get());
             if (!_entity.level().isClientSide()) {
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2, 0));
                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2, 0));

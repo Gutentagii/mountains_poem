@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPSounds;
 import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -39,23 +39,23 @@ public class ChiselItem extends AxeItem {
         LivingEntity entity = context.getPlayer();
         ItemStack itemstack = context.getItemInHand();
         BlockPos pos = BlockPos.containing(x, y, z);
-        if (world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zun_bottle")))) {
+        if (world.getBlockState(pos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zun_bottle")))) {
             if (itemstack.hurt(1, RandomSource.create(), null)) {
                 itemstack.shrink(1);
                 itemstack.setDamageValue(0);
             }
             Map<Item, Block> blockMap = new LinkedHashMap<>();
-            blockMap.put(MountainsPoemModItems.BOYI_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_BOYI.get());
-            blockMap.put(MountainsPoemModItems.CHANGFU_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_CHANGFU.get());
-            blockMap.put(MountainsPoemModItems.PIGLIN_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_PIGLIN.get());
-            blockMap.put(MountainsPoemModItems.CHICKEN_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_CHICKEN.get());
-            blockMap.put(MountainsPoemModItems.LEI_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_LEI.get());
-            blockMap.put(MountainsPoemModItems.LONG_CHI_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_LONG_CHI.get());
-            blockMap.put(MountainsPoemModItems.ZHENG_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_ZHENG.get());
-            blockMap.put(MountainsPoemModItems.ENDER_DRAGON_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_ENDER_DRAGON.get());
-            blockMap.put(MountainsPoemModItems.SOUTH_MOUNTAINS_GOD_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_SOUTH_MOUNTAINS_GOD.get());
-            blockMap.put(MountainsPoemModItems.ZHI_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_ZHI.get());
-            blockMap.put(MountainsPoemModItems.BLANK_TOTEM_SCROLLS.get(), MountainsPoemModBlocks.COPPER_ZUN_BOTTLE.get());
+            blockMap.put(MPItems.BOYI_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_BOYI.get());
+            blockMap.put(MPItems.CHANGFU_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_CHANGFU.get());
+            blockMap.put(MPItems.PIGLIN_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_PIGLIN.get());
+            blockMap.put(MPItems.CHICKEN_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_CHICKEN.get());
+            blockMap.put(MPItems.LEI_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_LEI.get());
+            blockMap.put(MPItems.LONG_CHI_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_LONG_CHI.get());
+            blockMap.put(MPItems.ZHENG_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_ZHENG.get());
+            blockMap.put(MPItems.ENDER_DRAGON_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_ENDER_DRAGON.get());
+            blockMap.put(MPItems.SOUTH_MOUNTAINS_GOD_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_SOUTH_MOUNTAINS_GOD.get());
+            blockMap.put(MPItems.ZHI_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE_ZHI.get());
+            blockMap.put(MPItems.BLANK_TOTEM_SCROLLS.get(), MPBlocks.COPPER_ZUN_BOTTLE.get());
             ItemStack stack = entity.getOffhandItem();
             for (Map.Entry<Item, Block> entry : blockMap.entrySet())
                 if (stack.is(entry.getKey())) {
@@ -63,7 +63,7 @@ public class ChiselItem extends AxeItem {
                     break;
                 }
             if (world instanceof Level _level)
-                _level.playSound(null, x, y, z, MountainsPoemModSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
+                _level.playSound(null, x, y, z, MPSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
         }
         return InteractionResult.SUCCESS;
     }

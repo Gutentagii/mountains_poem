@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -28,7 +28,7 @@ public class CookedRiceWithChangfuChickenSauceItem extends Item {
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
             _entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 0));
             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100, 0));
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.NOCTURNAL_JOURNEYMAN.get(), 100, 0));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 100, 0));
         }
         if (itemstack.isEmpty()) {
             return retval;

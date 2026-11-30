@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.nbt.CompoundTag;
@@ -71,7 +71,7 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
     }
 
     public XuanTortoiseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.XUAN_TORTOISE.get(), world);
+        this(MPEntities.XUAN_TORTOISE.get(), world);
     }
 
     @Override
@@ -107,7 +107,7 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
         });
         this.goalSelector.addGoal(3, new RandomStrollGoal(this, 0.3D));
         this.goalSelector.addGoal(3, new TemptGoal(this, 1.0D,
-                Ingredient.of(MountainsPoemModItems.WOODS_WORMS.get()), false));
+                Ingredient.of(MPItems.WOODS_WORMS.get()), false));
         this.goalSelector.addGoal(4, new BreedGoal(this, 1.0D));
         this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.0D));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
@@ -126,7 +126,7 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "xuan_tort"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "xuan_tort"));
     }
 
     @Override
@@ -189,10 +189,10 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
             if (entity instanceof LivingEntity _entity) {
                 _entity.swing(InteractionHand.MAIN_HAND, true);
                 if (!_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 2));
+                    _entity.addEffect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 2));
             }
             if (living instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "specialist_in_breeding"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "specialist_in_breeding"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone()) {
                     for (String criteria : ap.getRemainingCriteria())
@@ -216,14 +216,14 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        XuanTortoiseEntity retval = MountainsPoemModEntities.XUAN_TORTOISE.get().create(serverWorld);
+        XuanTortoiseEntity retval = MPEntities.XUAN_TORTOISE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return stack.is(MountainsPoemModItems.WOODS_WORMS.get());
+        return stack.is(MPItems.WOODS_WORMS.get());
     }
 
     @Override
@@ -248,7 +248,7 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.XUAN_TORTOISE.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.XUAN_TORTOISE.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos).is(Blocks.WATER)));
     }
 

@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +22,7 @@ public class CookedLufishItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.CARBUNCLES_RESISTANCE.get(), 3000, 0));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.CARBUNCLES_RESISTANCE.get(), 3000, 0));
         return retval;
     }
 }

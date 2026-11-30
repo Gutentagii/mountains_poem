@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -67,7 +67,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     public LoongHeadHorseBodyGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LOONG_HEAD_HORSE_BODY_GOD.get(), world);
+        this(MPEntities.LOONG_HEAD_HORSE_BODY_GOD.get(), world);
     }
 
     @Override
@@ -152,7 +152,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan"));
     }
 
     @Override
@@ -162,12 +162,12 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "zhongshan_dealth"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "zhongshan_dealth"));
     }
 
     @Override

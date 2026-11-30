@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.compat.jei;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.recipe.DippingSauceRecipe;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -16,14 +16,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public class DippingSauceRecipeCategory implements IRecipeCategory<DippingSauceRecipe> {
-    public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "dipping_sauce");
-    public final static ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/gui_background.png");
+    public final static ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "dipping_sauce");
+    public final static ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/gui_background.png");
     private final IDrawable background;
     private final IDrawable icon;
 
     public DippingSauceRecipeCategory(IGuiHelper helper) {
         this.background = helper.createDrawable(TEXTURE, 0, 0, 72, 70);
-        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(MountainsPoemModItems.LEI_MEAT_SAUCE.get()));
+        this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(MPItems.LEI_MEAT_SAUCE.get()));
     }
 
     @Override

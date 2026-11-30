@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.world;
 
 import com.google.common.collect.ImmutableSet;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,7 +49,7 @@ public class TheUnderTeleporter implements ITeleporter {
     public static void registerPointOfInterest(RegisterEvent event) {
         event.register(ForgeRegistries.Keys.POI_TYPES, helper -> {
             PoiType poiType = new PoiType(
-                    ImmutableSet.copyOf(MountainsPoemModBlocks.THE_UNDER_PORTAL.get().getStateDefinition().getPossibleStates()),
+                    ImmutableSet.copyOf(MPBlocks.THE_UNDER_PORTAL.get().getStateDefinition().getPossibleStates()),
                     0, 1);
             helper.register("the_under_portal", poiType);
             poi = ForgeRegistries.POI_TYPES.getHolder(poiType).orElseThrow();
@@ -176,7 +176,7 @@ public class TheUnderTeleporter implements ITeleporter {
                 for (int b = 0; b < 2; b++) {
                     for (int c = -1; c < 3; c++) {
                         BlockState state = c < 0
-                                ? MountainsPoemModBlocks.UNDER_ROCK_BRICKS.get().defaultBlockState()
+                                ? MPBlocks.UNDER_ROCK_BRICKS.get().defaultBlockState()
                                 : Blocks.AIR.defaultBlockState();
                         mutable.setWithOffset(bestPos,
                                 b * direction.getStepX() + a * side.getStepX(),
@@ -197,12 +197,12 @@ public class TheUnderTeleporter implements ITeleporter {
                 if (a == -1 || a == 2 || b == -1 || b == 3) {
                     mutable.setWithOffset(bestPos, a * direction.getStepX(), b, a * direction.getStepZ());
                     this.level.setBlock(mutable,
-                            MountainsPoemModBlocks.UNDER_ROCK_BRICKS.get().defaultBlockState(), 3);
+                            MPBlocks.UNDER_ROCK_BRICKS.get().defaultBlockState(), 3);
                 }
             }
         }
 
-        BlockState portalState = MountainsPoemModBlocks.THE_UNDER_PORTAL.get()
+        BlockState portalState = MPBlocks.THE_UNDER_PORTAL.get()
                 .defaultBlockState()
                 .setValue(NetherPortalBlock.AXIS, axis);
         for (int a = 0; a < 2; a++) {

@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -69,11 +69,11 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(MountainsPoemModItems.UNBAKED_MOONCAKE_GINGER.get()));
+        this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(MPItems.UNBAKED_MOONCAKE_GINGER.get()));
     }
 
     public WanderingGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.WANDERING_GHOST.get(), world);
+        this(MPEntities.WANDERING_GHOST.get(), world);
     }
 
     @Override
@@ -143,7 +143,7 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
             if (!player.getCooldowns().isOnCooldown(player.getOffhandItem().getItem())) {
                 player.setHealth(player.getHealth() + (player.getOffhandItem().getItem().isEdible() ? player.getOffhandItem().getItem().getFoodProperties().getSaturationModifier() : 0));
                 if (world instanceof ServerLevel _level)
-                    _level.sendParticles(MountainsPoemModParticleTypes.GUI_A.get(), this.getX(), this.getY(), this.getZ(), 5, 1, 1, 1, 1);
+                    _level.sendParticles(MPParticleTypes.GUI_A.get(), this.getX(), this.getY(), this.getZ(), 5, 1, 1, 1, 1);
                 player.getOffhandItem().shrink(1);
                 player.getCooldowns().addCooldown(player.getOffhandItem().getItem(), 60);
             }
@@ -290,7 +290,7 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        WanderingGhostEntity retval = MountainsPoemModEntities.WANDERING_GHOST.get().create(serverWorld);
+        WanderingGhostEntity retval = MPEntities.WANDERING_GHOST.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -308,7 +308,7 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.WANDERING_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.WANDERING_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 

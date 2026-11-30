@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +19,7 @@ public class XuanscaleItem extends Item {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (selected) {
             if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 60, 2));
+                _entity.addEffect(new MobEffectInstance(MPMobEffects.HYDRATED_SKIN.get(), 60, 2));
         }
     }
 }

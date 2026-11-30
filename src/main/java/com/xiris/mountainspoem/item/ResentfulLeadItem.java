@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.entity.GhostCordageEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +20,7 @@ public class ResentfulLeadItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide()) {
-            GhostCordageEntity projectile = new GhostCordageEntity(MountainsPoemModEntities.GHOST_CORDAGE.get(), level);
+            GhostCordageEntity projectile = new GhostCordageEntity(MPEntities.GHOST_CORDAGE.get(), level);
             projectile.setOwner(player);
             projectile.setBaseDamage(3.0F);
             projectile.setKnockback(1);

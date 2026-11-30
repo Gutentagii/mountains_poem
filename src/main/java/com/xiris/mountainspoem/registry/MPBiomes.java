@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.registry;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +29,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Mod.EventBusSubscriber
-public class MountainsPoemModBiomes {
+public class MPBiomes {
+    //FIXME:: Remove reflection
     private static Field PARAMETERS_FIELD;
     private static Field GENERATOR_FIELD;
 
@@ -140,8 +141,8 @@ public class MountainsPoemModBiomes {
                         addBiome(list, biomes, "under_rock_hill", -0.5f, 0.5f, 0.8f, 1f, 0.7f, 1.1f, 0.1f, 0.5002f, 1, -1f, 1f);
 
                         List<SurfaceRules.RuleSource> rules = new ArrayList<>();
-                        rules.add(anySurface(key("ancient_battlefields"), MountainsPoemModBlocks.UNDER_GRASS_BLOCK.get().defaultBlockState(), MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState()));
-                        rules.add(anySurface(key("under_rock_hill"), MountainsPoemModBlocks.UNDER_ROCK.get().defaultBlockState(), MountainsPoemModBlocks.UNDER_ROCK.get().defaultBlockState()));
+                        rules.add(anySurface(key("ancient_battlefields"), MPBlocks.UNDER_GRASS_BLOCK.get().defaultBlockState(), MPBlocks.UNDER_DIRT.get().defaultBlockState()));
+                        rules.add(anySurface(key("under_rock_hill"), MPBlocks.UNDER_ROCK.get().defaultBlockState(), MPBlocks.UNDER_ROCK.get().defaultBlockState()));
                         rules.add(settings.surfaceRule());
 
                         NoiseGeneratorSettings newSettings = new NoiseGeneratorSettings(
@@ -203,6 +204,6 @@ public class MountainsPoemModBiomes {
     }
 
     private static ResourceKey<Biome> key(String name) {
-        return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, name));
+        return ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, name));
     }
 }

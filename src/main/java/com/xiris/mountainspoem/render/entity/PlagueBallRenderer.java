@@ -3,7 +3,7 @@ package com.xiris.mountainspoem.render.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.PlagueBallEntity;
 import com.xiris.mountainspoem.render.model.Modelplague_ball;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/plague_ball.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/plague_ball.png");
     private final Modelplague_ball model;
 
     public PlagueBallRenderer(EntityRendererProvider.Context context) {

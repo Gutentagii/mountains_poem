@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,7 +40,7 @@ public class LushuHeartMobEffect extends MobEffect {
                     _level.playSound(null, x, y, z, SoundEvents.PIG_STEP, SoundSource.NEUTRAL, 4, 1);
                 world.addParticle(ParticleTypes.HEART, x, y, z, 0, 2, 0);
                 if ((Entity) entity instanceof ServerPlayer player) {
-                    Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "pigman"));
+                    Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pigman"));
                     AdvancementProgress ap = player.getAdvancements().getOrStartProgress(advancement);
                     if (!ap.isDone())
                         for (String criteria : ap.getRemainingCriteria())

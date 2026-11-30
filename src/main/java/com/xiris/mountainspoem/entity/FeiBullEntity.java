@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -76,7 +76,7 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     }
 
     public FeiBullEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.FEI_BULL.get(), world);
+        this(MPEntities.FEI_BULL.get(), world);
     }
 
     @Override
@@ -235,22 +235,22 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull"));
     }
 
     @Override
     public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull_step"))), 0.15f, 1);
+        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull_step"))), 0.15f, 1);
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull")));
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull")));
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")));
     }
 
     @Override
@@ -260,12 +260,12 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
             if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-                if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "human"))))
-                    _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 30, 1));
+                if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "human"))))
+                    _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
                 if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "raiders"))))
-                    _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 30, 1));
+                    _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
                 if (this.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "aquatic"))))
-                    _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 30, 1));
+                    _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 30, 1));
             }
         }
         if (source.is(DamageTypes.IN_FIRE))
@@ -299,7 +299,7 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
         double y = this.getY();
         double z = this.getZ();
         if (world instanceof Level)
-            ((Level) world).playSound(null, x, y, z, MountainsPoemModSounds.FEI_BULL.get(), SoundSource.NEUTRAL, 3, 1);
+            ((Level) world).playSound(null, x, y, z, MPSounds.FEI_BULL.get(), SoundSource.NEUTRAL, 3, 1);
         if (world instanceof ServerLevel _level) {
             LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
             entityToSpawn.moveTo(Vec3.atBottomCenterOf(BlockPos.containing(x, y, z)));
@@ -334,7 +334,7 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
             if (e instanceof Player player && player.isAlive()
                     && !player.isCreative() && !player.isSpectator()) {
                 player.addEffect(new MobEffectInstance(
-                        MountainsPoemModMobEffects.PESTILENCE.get(), 60, 1));
+                        MPMobEffects.PESTILENCE.get(), 60, 1));
             }
         }
         this.refreshDimensions();

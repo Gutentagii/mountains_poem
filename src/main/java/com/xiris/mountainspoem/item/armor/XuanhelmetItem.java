@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
@@ -39,7 +39,7 @@ public abstract class XuanhelmetItem extends ArmorItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.XUAN_SCALE.get()));
+                return Ingredient.of(new ItemStack(MPItems.XUAN_SCALE.get()));
             }
 
             @Override

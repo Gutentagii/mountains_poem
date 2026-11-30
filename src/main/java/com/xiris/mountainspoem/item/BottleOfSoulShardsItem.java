@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -56,7 +56,7 @@ public class BottleOfSoulShardsItem extends Item {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer player) {
             player.awardRecipesByKey(new ResourceLocation[]{
-                    ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "dead_pendant")
+                    ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "dead_pendant")
             });
         }
     }

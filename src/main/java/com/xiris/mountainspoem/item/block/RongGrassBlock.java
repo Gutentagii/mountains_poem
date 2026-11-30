@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -51,7 +51,7 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
         }
 
         if (Math.random() < 0.05 && world instanceof ServerLevel serverLevel) {
-            this.summonEntity(serverLevel, blockPos, MountainsPoemModEntities.WOOD_WORMS.get());
+            this.summonEntity(serverLevel, blockPos, MPEntities.WOOD_WORMS.get());
         }
     }
 
@@ -81,10 +81,10 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
 
         for (BlockPos p : offsets) {
             BlockPos targetPos = pos1.offset(p);
-            if (Math.random() < 0.2 && world.getBlockState(targetPos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "rong_grass_replaceable")))) {
-                world.setBlock(targetPos, MountainsPoemModBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
+            if (Math.random() < 0.2 && world.getBlockState(targetPos).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "rong_grass_replaceable")))) {
+                world.setBlock(targetPos, MPBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
                 if (Math.random() < 0.3 && world.isEmptyBlock(targetPos.above())) {
-                    world.setBlock(targetPos.above(), MountainsPoemModBlocks.RONG_GRASS.get().defaultBlockState(), 3);
+                    world.setBlock(targetPos.above(), MPBlocks.RONG_GRASS.get().defaultBlockState(), 3);
                 }
             }
         }

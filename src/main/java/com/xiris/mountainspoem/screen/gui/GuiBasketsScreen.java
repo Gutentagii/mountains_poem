@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.screen.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.screen.menu.GuiBasketsMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,7 +30,7 @@ public class GuiBasketsScreen extends AbstractContainerScreen<GuiBasketsMenu> {
         this.imageHeight = 166;
     }
 
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/gui_baskets.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/gui_baskets.png");
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
@@ -46,7 +46,7 @@ public class GuiBasketsScreen extends AbstractContainerScreen<GuiBasketsMenu> {
         RenderSystem.defaultBlendFunc();
         guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
 
-        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/rice.png"), this.leftPos + 83, this.topPos + 25, 0, 0, 16, 16, 16, 16);
+        guiGraphics.blit(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/rice.png"), this.leftPos + 83, this.topPos + 25, 0, 0, 16, 16, 16, 16);
 
         RenderSystem.disableBlend();
     }

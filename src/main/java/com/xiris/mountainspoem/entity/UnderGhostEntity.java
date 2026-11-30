@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -52,7 +52,7 @@ public class UnderGhostEntity extends Monster implements GeoEntity {
     }
 
     public UnderGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.UNDER_GHOST.get(), world);
+        this(MPEntities.UNDER_GHOST.get(), world);
     }
 
     @Override
@@ -166,7 +166,7 @@ public class UnderGhostEntity extends Monster implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.UNDER_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.UNDER_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

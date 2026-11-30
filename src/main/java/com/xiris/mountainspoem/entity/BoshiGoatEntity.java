@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
@@ -73,7 +73,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     }
 
     public BoshiGoatEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.BOYI_GOAT.get(), world);
+        this(MPEntities.BOYI_GOAT.get(), world);
     }
 
     @Override
@@ -103,7 +103,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         });
         this.goalSelector.addGoal(2, new RandomStrollGoal(this, 1.0D, 20));
         this.goalSelector.addGoal(3, new EatBlockGoal(this));
-        this.goalSelector.addGoal(4, new TemptGoal(this, 1, Ingredient.of(MountainsPoemModItems.GOLDEN_XUN_LEAVES_BERRIES.get()), true));
+        this.goalSelector.addGoal(4, new TemptGoal(this, 1, Ingredient.of(MPItems.GOLDEN_XUN_LEAVES_BERRIES.get()), true));
         this.targetSelector.addGoal(5, new HurtByTargetGoal(this).setAlertOthers());
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(7, new FloatGoal(this));
@@ -124,7 +124,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "boshi"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "boshi"));
     }
 
     @Override
@@ -155,7 +155,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
             if (this.isOnFire()) {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/boshi_2"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/boshi_2"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -169,7 +169,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
             } else {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/boshi_1"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/boshi_1"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -216,14 +216,14 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         double z = this.getZ();
         Level world = this.level();
 
-        if (sourceentity.getMainHandItem().is(MountainsPoemModItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MountainsPoemModItems.XUAN_SHELLS.get())) {
+        if (sourceentity.getMainHandItem().is(MPItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MPItems.XUAN_SHELLS.get())) {
             sourceentity.getOffhandItem().shrink(1);
             if (!world.isClientSide()) {
-                ItemStack give = new ItemStack(MountainsPoemModItems.ENGRAVED_XUAN_SHELLS_BOYI.get());
+                ItemStack give = new ItemStack(MPItems.ENGRAVED_XUAN_SHELLS_BOYI.get());
                 ItemEntity item = new ItemEntity(world, x, y, z, give);
                 world.addFreshEntity(item);
 
-                this.playSound(world, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), 1, 1);
+                this.playSound(world, x, y, z, MPSounds.CARVED_SHELLS.get(), 1, 1);
             }
 
             if (!sourceentity.getAbilities().instabuild) {
@@ -235,7 +235,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
             }
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             if (sourceentity instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "engrave_xuan_shells"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "engrave_xuan_shells"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
@@ -303,14 +303,14 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        BoshiGoatEntity retval = MountainsPoemModEntities.BOYI_GOAT.get().create(serverWorld);
+        BoshiGoatEntity retval = MPEntities.BOYI_GOAT.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.XUN_LEAVES_BERRIES.get(), MountainsPoemModItems.GOLDEN_XUN_LEAVES_BERRIES.get()).contains(stack.getItem());
+        return List.of(MPItems.XUN_LEAVES_BERRIES.get(), MPItems.GOLDEN_XUN_LEAVES_BERRIES.get()).contains(stack.getItem());
     }
 
     @Override
@@ -320,7 +320,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.BOYI_GOAT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.BOYI_GOAT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -23,7 +23,7 @@ public class JadeCarverBlockEntity extends RandomizableContainerBlockEntity impl
     private NonNullList<ItemStack> stacks = NonNullList.withSize(9, ItemStack.EMPTY);
 
     public JadeCarverBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.JADE_CARVER.get(), position, state);
+        super(MPBlockEntities.JADE_CARVER.get(), position, state);
     }
 
     @Override

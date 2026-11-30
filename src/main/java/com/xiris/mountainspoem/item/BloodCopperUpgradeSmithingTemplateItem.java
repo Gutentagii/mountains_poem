@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.network.chat.Component;
@@ -40,7 +40,7 @@ public class BloodCopperUpgradeSmithingTemplateItem extends Item {
             if (!ap.isDone())
                 for (String criteria : ap.getRemainingCriteria())
                     player.getAdvancements().award(advancement, criteria);
-            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "blood_copper_upgrade_smithing_templates")});
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "blood_copper_upgrade_smithing_templates")});
         }
     }
 }

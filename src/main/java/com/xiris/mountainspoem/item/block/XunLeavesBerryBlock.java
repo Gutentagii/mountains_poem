@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -54,7 +54,7 @@ public class XunLeavesBerryBlock extends HorizontalDirectionalBlock {
     @Override
     public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
         super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
-        if (!world.getBlockState(pos.below()).is(MountainsPoemModBlocks.XUN_LEAVES.get())) {
+        if (!world.getBlockState(pos.below()).is(MPBlocks.XUN_LEAVES.get())) {
             dropResources(world.getBlockState(pos), world, pos, null);
             world.destroyBlock(pos, false);
         }

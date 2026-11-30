@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,7 +33,7 @@ public class PestilenceMobEffect extends MobEffect {
         entity.setAirSupply((int) (entity.getAirSupply() - 0.5));
         entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 1);
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.DEHYDRATION.get(), 1, 1));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.DEHYDRATION.get(), 1, 1));
             _entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1, 1));
         }
     }

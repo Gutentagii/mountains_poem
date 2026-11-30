@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -33,7 +33,7 @@ public class AnimalOilBottleItem extends Item {
         ItemStack retval = new ItemStack(Items.GLASS_BOTTLE);
         super.finishUsingItem(itemstack, world, entity);
         if (!entity.level().isClientSide())
-            entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 1500, 1));
+            entity.addEffect(new MobEffectInstance(MPMobEffects.HYDRATED_SKIN.get(), 1500, 1));
         if (itemstack.isEmpty()) {
             return retval;
         } else {

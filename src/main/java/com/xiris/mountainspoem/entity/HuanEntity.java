@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -51,7 +51,7 @@ public class HuanEntity extends Animal implements GeoEntity {
     }
 
     public HuanEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.HUAN.get(), world);
+        this(MPEntities.HUAN.get(), world);
     }
 
     @Override
@@ -132,7 +132,7 @@ public class HuanEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        HuanEntity retval = MountainsPoemModEntities.HUAN.get().create(serverWorld);
+        HuanEntity retval = MPEntities.HUAN.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -150,7 +150,7 @@ public class HuanEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.HUAN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.HUAN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

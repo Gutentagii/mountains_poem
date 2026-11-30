@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -60,7 +60,7 @@ public class ShanGaoPigEntity extends Animal implements GeoEntity {
     }
 
     public ShanGaoPigEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.SHAN_GAO_PIG.get(), world);
+        this(MPEntities.SHAN_GAO_PIG.get(), world);
     }
 
     @Override
@@ -238,14 +238,14 @@ public class ShanGaoPigEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        ShanGaoPigEntity retval = MountainsPoemModEntities.SHAN_GAO_PIG.get().create(serverWorld);
+        ShanGaoPigEntity retval = MPEntities.SHAN_GAO_PIG.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.YAN_FRUIT.get(), MountainsPoemModItems.DANFRUIT.get(), MountainsPoemModItems.SHATANG_FRUIT.get(), Items.APPLE).contains(stack.getItem());
+        return List.of(MPItems.YAN_FRUIT.get(), MPItems.DANFRUIT.get(), MPItems.SHATANG_FRUIT.get(), Items.APPLE).contains(stack.getItem());
     }
 
     @Override
@@ -255,7 +255,7 @@ public class ShanGaoPigEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.SHAN_GAO_PIG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.SHAN_GAO_PIG.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

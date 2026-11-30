@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.util.PlantType;
 import com.xiris.mountainspoem.util.PlantUtil;
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ public class LeiMeatSauceItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-        ItemStack retval = new ItemStack(MountainsPoemModBlocks.COPPER_DOU.get());
+        ItemStack retval = new ItemStack(MPBlocks.COPPER_DOU.get());
         super.finishUsingItem(itemstack, world, entity);
         if (itemstack.isEmpty()) {
             return retval;
@@ -57,7 +57,7 @@ public class LeiMeatSauceItem extends Item {
         boolean isPlantValid = PlantUtil.getPlantType(clickedState.getBlock()) == PlantType.PLAINS;
 
         if (isPlantValid) {
-            world.setBlock(placePos, MountainsPoemModBlocks.COPPER_DOU_LEI_MEAT_SAUCE.get().defaultBlockState(), 3);
+            world.setBlock(placePos, MPBlocks.COPPER_DOU_LEI_MEAT_SAUCE.get().defaultBlockState(), 3);
 
             if (!player.isCreative()) {
                 stack.shrink(1);

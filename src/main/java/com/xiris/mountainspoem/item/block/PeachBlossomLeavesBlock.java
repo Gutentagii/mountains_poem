@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -18,6 +18,6 @@ public class PeachBlossomLeavesBlock extends LeavesBlock {
     public void tick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
         super.tick(blockstate, world, pos, random);
         if (world.isEmptyBlock(pos.below()))
-            world.sendParticles((Math.random() < 0.7 ? MountainsPoemModParticleTypes.PEACH_BLOSSOMS : MountainsPoemModParticleTypes.PEACH_BLOSSOMS_2).get(), pos.getX(), pos.getY(), pos.getZ(), 3, 0.2, 0.2, 0.2, 0.5);
+            world.sendParticles((Math.random() < 0.7 ? MPParticleTypes.PEACH_BLOSSOMS : MPParticleTypes.PEACH_BLOSSOMS_2).get(), pos.getX(), pos.getY(), pos.getZ(), 3, 0.2, 0.2, 0.2, 0.5);
     }
 }

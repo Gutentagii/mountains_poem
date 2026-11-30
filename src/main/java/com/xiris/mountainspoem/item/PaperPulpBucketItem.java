@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +27,7 @@ public class PaperPulpBucketItem extends Item {
 
         if (player == null)
             return InteractionResult.PASS;
-        if (state.is(MountainsPoemModBlocks.PAPERMAKING_BOARD.get())) {
+        if (state.is(MPBlocks.PAPERMAKING_BOARD.get())) {
             if (state.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty blockstateProp) {
                 if (blockstateProp.getPossibleValues().contains(1)) {
                     if (!world.isClientSide()) {

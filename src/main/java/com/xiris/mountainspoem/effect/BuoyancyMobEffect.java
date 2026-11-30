@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.iafenvoy.neptune.util.Timeout;
+import com.xiris.mountainspoem.util.Timeout;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;

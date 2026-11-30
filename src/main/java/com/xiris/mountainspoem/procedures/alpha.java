@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -13,7 +13,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = MountainsPoemMod.MOD_ID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = MountainsPoem.MOD_ID, value = Dist.CLIENT)
 public final class alpha {
     private static final String FEEDBACK_URL = "https://www.mcmod.cn/class/15910.html";
 

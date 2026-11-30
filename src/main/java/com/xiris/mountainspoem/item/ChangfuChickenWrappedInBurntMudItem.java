@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -23,7 +23,7 @@ public class ChangfuChickenWrappedInBurntMudItem extends Item {
         double y = entity.getY();
         double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity living && !living.level().isClientSide()) {
-            living.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 1));
+            living.addEffect(new MobEffectInstance(MPMobEffects.NOCTURNAL_JOURNEYMAN.get(), 600, 1));
             if (Math.random() < 0.1)
                 living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 1));
         }

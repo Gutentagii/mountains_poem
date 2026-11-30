@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -56,7 +56,7 @@ public class IcyFangsMaceItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.ICY_FANGS.get()));
+                return Ingredient.of(new ItemStack(MPItems.ICY_FANGS.get()));
             }
         }, 3, -2.7f, new Item.Properties());
     }
@@ -72,12 +72,12 @@ public class IcyFangsMaceItem extends SwordItem {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 3));
             if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.ICE.get(), x, y, z, 5, 1, 1, 1, 1);
+                _level.sendParticles(MPParticleTypes.ICE.get(), x, y, z, 5, 1, 1, 1, 1);
         }
         if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("minecraft", "skeletons")))) {
             entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), 5);
             if (world instanceof ServerLevel _level) {
-                Entity entityToSpawn = MountainsPoemModEntities.SOUL_SHARD.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                Entity entityToSpawn = MPEntities.SOUL_SHARD.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
                 if (entityToSpawn != null)
                     entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
             }
@@ -93,6 +93,6 @@ public class IcyFangsMaceItem extends SwordItem {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "icy_fangs_mace_item")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "icy_fangs_mace_item")});
     }
 }

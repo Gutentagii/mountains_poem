@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -72,7 +72,7 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
     }
 
     public FenghuangPhoenixEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.FENGHUANG_PHOENIX.get(), world);
+        this(MPEntities.FENGHUANG_PHOENIX.get(), world);
     }
 
     @Override
@@ -160,17 +160,17 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fenghuang"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fenghuang"));
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fenghuang_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fenghuang_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fenghuang_dealth"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fenghuang_dealth"));
     }
 
     @Override
@@ -251,7 +251,7 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
         LevelAccessor world = this.level();
         if ((this.animationprocedure).equals("fly"))
             if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.FENG_HUANG.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
+                _level.sendParticles(MPParticleTypes.FENG_HUANG.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
         this.refreshDimensions();
     }
 
@@ -262,14 +262,14 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        FenghuangPhoenixEntity retval = MountainsPoemModEntities.FENGHUANG_PHOENIX.get().create(serverWorld);
+        FenghuangPhoenixEntity retval = MPEntities.FENGHUANG_PHOENIX.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(MountainsPoemModItems.JINYU_JADE.get(), MountainsPoemModItems.DANFRUIT.get()).contains(stack.getItem());
+        return List.of(MPItems.JINYU_JADE.get(), MPItems.DANFRUIT.get()).contains(stack.getItem());
     }
 
     @Override

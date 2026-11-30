@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import com.xiris.mountainspoem.world.TheUnderPortalShape;
 import com.xiris.mountainspoem.world.TheUnderTeleporter;
 import net.minecraft.core.BlockPos;
@@ -92,7 +92,7 @@ public class TheUnderPortalBlock extends NetherPortalBlock {
                 pz = pos.getZ() + 0.5D + 0.25D * j;
                 vz = random.nextFloat() * 2.0D * j;
             }
-            level.addParticle(MountainsPoemModParticleTypes.THE_UNDER_WORLD.get(), px, py, pz, vx, vy, vz);
+            level.addParticle(MPParticleTypes.THE_UNDER_WORLD.get(), px, py, pz, vx, vy, vz);
         }
         if (random.nextInt(110) == 0) {
             level.playSound(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,

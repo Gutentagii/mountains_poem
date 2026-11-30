@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -40,9 +40,9 @@ public class DirtWithRongGrassTubersBlock extends Block implements BonemealableB
     public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
         if (Math.random() < 0.7) {
             if (world.isEmptyBlock(pos.above()))
-                world.setBlock(pos.above(), MountainsPoemModBlocks.RONG_GRASS.get().defaultBlockState(), 3);
-            if (world.getBlockState(pos.below()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "rong_grass_replaceable"))))
-                world.setBlock(pos.below(), MountainsPoemModBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
+                world.setBlock(pos.above(), MPBlocks.RONG_GRASS.get().defaultBlockState(), 3);
+            if (world.getBlockState(pos.below()).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "rong_grass_replaceable"))))
+                world.setBlock(pos.below(), MPBlocks.DIRT_WITH_RONG_GRASS_TUBERS.get().defaultBlockState(), 3);
         }
     }
 }

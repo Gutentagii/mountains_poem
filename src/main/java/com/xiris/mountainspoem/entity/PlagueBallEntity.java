@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -27,14 +27,14 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
-    public static final ItemStack PROJECTILE_ITEM = new ItemStack(MountainsPoemModItems.PLAGUE_HORN.get());
+    public static final ItemStack PROJECTILE_ITEM = new ItemStack(MPItems.PLAGUE_HORN.get());
 
     public PlagueBallEntity(EntityType<? extends PlagueBallEntity> type, Level world) {
         super(type, world);
     }
 
     public PlagueBallEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.PLAGUE_BALL.get(), world);
+        this(MPEntities.PLAGUE_BALL.get(), world);
     }
 
     public PlagueBallEntity(EntityType<? extends PlagueBallEntity> type, double x, double y, double z, Level world) {
@@ -66,7 +66,7 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
     public void onHitEntity(EntityHitResult entityHitResult) {
         super.onHitEntity(entityHitResult);
         if (entityHitResult.getEntity() instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.PESTILENCE.get(), 60, 1));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.PESTILENCE.get(), 60, 1));
     }
 
     @Override
@@ -90,7 +90,7 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
         super.tick();
         LevelAccessor world = this.level();
         if (world instanceof ServerLevel _level)
-            _level.sendParticles(MountainsPoemModParticleTypes.PLAGUES.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.PLAGUES.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
         if (this.inGround)
             this.discard();
     }
@@ -104,7 +104,7 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public static PlagueBallEntity shoot(Level world, LivingEntity entity, RandomSource random, float power, double damage, int knockback) {
-        PlagueBallEntity entityarrow = new PlagueBallEntity(MountainsPoemModEntities.PLAGUE_BALL.get(), entity, world);
+        PlagueBallEntity entityarrow = new PlagueBallEntity(MPEntities.PLAGUE_BALL.get(), entity, world);
         entityarrow.shoot(entity.getViewVector(1).x, entity.getViewVector(1).y, entity.getViewVector(1).z, power * 2, 0);
         entityarrow.setSilent(true);
         entityarrow.setCritArrow(false);
@@ -112,12 +112,12 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
         entityarrow.setKnockback(knockback);
         entityarrow.setSecondsOnFire(100);
         world.addFreshEntity(entityarrow);
-        world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull")), SoundSource.PLAYERS, 1, 1f / (random.nextFloat() * 0.5f + 1) + (power / 2));
+        world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")), SoundSource.PLAYERS, 1, 1f / (random.nextFloat() * 0.5f + 1) + (power / 2));
         return entityarrow;
     }
 
     public static PlagueBallEntity shoot(LivingEntity entity, LivingEntity target) {
-        PlagueBallEntity entityarrow = new PlagueBallEntity(MountainsPoemModEntities.PLAGUE_BALL.get(), entity, entity.level());
+        PlagueBallEntity entityarrow = new PlagueBallEntity(MPEntities.PLAGUE_BALL.get(), entity, entity.level());
         double dx = target.getX() - entity.getX();
         double dy = target.getY() + target.getEyeHeight() - 1.1;
         double dz = target.getZ() - entity.getZ();
@@ -128,7 +128,7 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
         entityarrow.setCritArrow(false);
         entityarrow.setSecondsOnFire(100);
         entity.level().addFreshEntity(entityarrow);
-        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "fei_bull")), SoundSource.PLAYERS, 1, 1f / (RandomSource.create().nextFloat() * 0.5f + 1));
+        entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "fei_bull")), SoundSource.PLAYERS, 1, 1f / (RandomSource.create().nextFloat() * 0.5f + 1));
         return entityarrow;
     }
 }

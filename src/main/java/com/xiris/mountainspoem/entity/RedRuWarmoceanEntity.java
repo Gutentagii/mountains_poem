@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -107,7 +107,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
     }
 
     public RedRuWarmoceanEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.RED_RU.get(), world);
+        this(MPEntities.RED_RU.get(), world);
     }
 
     @Override
@@ -155,12 +155,12 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.RED_RU_FISH.get()));
+        this.spawnAtLocation(new ItemStack(MPItems.RED_RU_FISH.get()));
     }
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "red_ru"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "red_ru"));
     }
 
     @Override
@@ -188,7 +188,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
 
         if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
             String path = this.isOnFire() ? "entities/red_ru_2" : "entities/red_ru_1";
-            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
+            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -212,7 +212,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
         double z = this.getZ();
         this.setAirSupply(400);
 
-        if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "deleted_mod_element")))
+        if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "deleted_mod_element")))
             this.setTexture("red_ru_hot");
         if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath("minecraft", "swamp")))
             this.setTexture("red_ru_hot");
@@ -293,7 +293,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.RED_RU.get(),
+        SpawnPlacements.register(MPEntities.RED_RU.get(),
                 SpawnPlacements.Type.IN_WATER,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) ->

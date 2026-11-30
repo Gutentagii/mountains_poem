@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.screen.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.screen.menu.DirtBoxMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,7 +30,7 @@ public class DirtBoxScreen extends AbstractContainerScreen<DirtBoxMenu> {
         this.imageHeight = 166;
     }
 
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/screens/dirt_box.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/screens/dirt_box.png");
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {

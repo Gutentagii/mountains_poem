@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -55,7 +55,7 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     }
 
     public ImperialExaminationGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.IMPERIAL_EXAMINATION_GHOST.get(), world);
+        this(MPEntities.IMPERIAL_EXAMINATION_GHOST.get(), world);
     }
 
     @Override
@@ -157,14 +157,14 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     public void baseTick() {
         super.baseTick();
         LevelAccessor world = this.level();
-        if ((world.getBlockState(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bookshelf")))) {
+        if ((world.getBlockState(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bookshelf")))) {
             if ((Entity) this instanceof ImperialExaminationGhostEntity ghost)
                 ghost.setAnimation("wave");
             world.destroyBlock(BlockPos.containing(this.getLookAngle().x, this.getLookAngle().y, this.getLookAngle().z), false);
             if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.MAGIC.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
+                _level.sendParticles(MPParticleTypes.MAGIC.get(), this.getX(), this.getY(), this.getZ(), 5, 3, 3, 3, 1);
             if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.XIANGYUN.get(), (this.getLookAngle().x), (this.getLookAngle().y), (this.getLookAngle().z), 5, 1, 1, 1, 1);
+                _level.sendParticles(MPParticleTypes.XIANGYUN.get(), (this.getLookAngle().x), (this.getLookAngle().y), (this.getLookAngle().z), 5, 1, 1, 1, 1);
         }
         this.refreshDimensions();
     }
@@ -175,7 +175,7 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.IMPERIAL_EXAMINATION_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.IMPERIAL_EXAMINATION_GHOST.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 

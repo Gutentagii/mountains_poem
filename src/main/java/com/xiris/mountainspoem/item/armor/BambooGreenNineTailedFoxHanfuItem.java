@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPSounds;
 import com.xiris.mountainspoem.render.item.armor.BambooGreenNineTailedFoxHanfuArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
@@ -51,12 +51,12 @@ public class BambooGreenNineTailedFoxHanfuItem extends ArmorItem implements GeoI
 
             @Override
             public SoundEvent getEquipSound() {
-                return MountainsPoemModSounds.ITEM_EQUIP_HANFU.get();
+                return MPSounds.ITEM_EQUIP_HANFU.get();
             }
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.WHITE_FOX_FUR.get()));
+                return Ingredient.of(new ItemStack(MPItems.WHITE_FOX_FUR.get()));
             }
 
             @Override

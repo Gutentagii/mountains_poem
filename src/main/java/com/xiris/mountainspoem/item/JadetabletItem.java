@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.Minecraft;
@@ -40,8 +40,8 @@ public class JadetabletItem extends Item {
 
         if (entity instanceof LivingEntity _livEnt) {
             ItemStack mainHand = _livEnt.getMainHandItem();
-            if (mainHand.getItem() == MountainsPoemModItems.JADETABLET.get()) {
-                if (_livEnt.getOffhandItem().getItem() == MountainsPoemModItems.LUSHU_LEATHER.get()) {
+            if (mainHand.getItem() == MPItems.JADETABLET.get()) {
+                if (_livEnt.getOffhandItem().getItem() == MPItems.LUSHU_LEATHER.get()) {
                     if (world.isClientSide())
                         Minecraft.getInstance().gameRenderer.displayItemActivation(_livEnt.getOffhandItem());
                     _livEnt.getOffhandItem().shrink(1);
@@ -51,13 +51,13 @@ public class JadetabletItem extends Item {
                     }
 
                     if (Math.random() < 0.2 && !entity.level().isClientSide()) {
-                        _livEnt.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LUSHU_HEART.get(), 200, 0));
+                        _livEnt.addEffect(new MobEffectInstance(MPMobEffects.LUSHU_HEART.get(), 200, 0));
                     }
 
                     this.hurtItem(itemstack, _livEnt);
                 }
 
-                if (_livEnt.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "combat_xuan_shells")))) {
+                if (_livEnt.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "combat_xuan_shells")))) {
                     if (world.isClientSide())
                         Minecraft.getInstance().gameRenderer.displayItemActivation(_livEnt.getOffhandItem());
                     _livEnt.getOffhandItem().shrink(1);
@@ -102,7 +102,7 @@ public class JadetabletItem extends Item {
 
     private void grantAdvancement(Entity entity) {
         if (entity instanceof ServerPlayer _player) {
-            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lucky_tool"));
+            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lucky_tool"));
             if (advancement != null) {
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone()) {

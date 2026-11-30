@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.screen.menu;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModMenus;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
     private BlockEntity boundBlockEntity = null;
 
     public CopperCuttersMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-        super(MountainsPoemModMenus.COPPER_CUTTERS.get(), id);
+        super(MPMenus.COPPER_CUTTERS.get(), id);
         this.entity = inv.player;
         this.world = inv.player.level();
         this.internal = new ItemStackHandler(4);
@@ -90,7 +90,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
 
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "block_pattern")));
+                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "block_pattern")));
             }
         }));
         this.customSlots.put(2, this.addSlot(new SlotItemHandler(this.internal, 2, 61, 35) {
@@ -98,7 +98,7 @@ public class CopperCuttersMenu extends AbstractContainerMenu implements Supplier
 
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "mobs_pattern")));
+                return stack.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "mobs_pattern")));
             }
         }));
         this.customSlots.put(3, this.addSlot(new SlotItemHandler(this.internal, 3, 124, 35) {

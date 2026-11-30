@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +14,7 @@ public class BoshiBlessingMobEffect extends MobEffect {
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
         if ((Entity) entity instanceof LivingEntity _entity)
-            _entity.removeEffect(MountainsPoemModMobEffects.LOST_SOULS.get());
+            _entity.removeEffect(MPMobEffects.LOST_SOULS.get());
     }
 
     @Override

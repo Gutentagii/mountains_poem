@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -77,7 +77,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     public LeiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LEI.get(), world);
+        this(MPEntities.LEI.get(), world);
     }
 
     @Override
@@ -135,17 +135,17 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_ambient"));
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_death"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_death"));
     }
 
     @Override
@@ -171,7 +171,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
 
     private void dropLoot(ServerLevel level, double x, double y, double z, String path) {
-        ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
+        ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -189,7 +189,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (world.getBiome(BlockPos.containing(this.getX(), this.getY(), this.getZ())).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "shatang_forest"))) {
+        if (world.getBiome(BlockPos.containing(this.getX(), this.getY(), this.getZ())).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "shatang_forest"))) {
             this.setTexture("lei_lion_4");
         }
         return retval;
@@ -257,12 +257,12 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         Level world = this.level();
 
         // 喂食
-        if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_foods")))) {
+        if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_foods")))) {
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             sourceentity.getMainHandItem().shrink(1);
 
             if (!world.isClientSide()) {
-                world.playSound(null, x, y, z, MountainsPoemModSounds.LEI.get(), SoundSource.NEUTRAL, 1, 2);
+                world.playSound(null, x, y, z, MPSounds.LEI.get(), SoundSource.NEUTRAL, 1, 2);
             }
 
             if (this.isBaby() && (this.getTexture().equals("lei_lion_3") || this.getTexture().equals("lei_lion_6"))) {
@@ -293,7 +293,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                     this.dropLoot(serverWorld, x, y, z, "lei_hair_1");
 
                 if (!world.isClientSide()) {
-                    world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
+                    world.playSound(null, x, y, z, MPSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
                 }
 
                 this.setTexture("lei_lion_3");
@@ -315,7 +315,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                     this.dropLoot(serverWorld, x, y, z, "lei_hair_2");
 
                 if (!world.isClientSide()) {
-                    world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
+                    world.playSound(null, x, y, z, MPSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
                 }
 
                 this.setTexture("lei_lion_6");
@@ -340,7 +340,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
             if (entity instanceof LeiEntity lei)
                 lei.setAnimation("play");
             if (world instanceof Level _level && !_level.isClientSide())
-                _level.playSound(null, this.getX(), this.getY(), this.getZ(), MountainsPoemModSounds.LEI.get(), SoundSource.NEUTRAL, 1, 1);
+                _level.playSound(null, this.getX(), this.getY(), this.getZ(), MPSounds.LEI.get(), SoundSource.NEUTRAL, 1, 1);
         }
     }
 
@@ -384,7 +384,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        LeiEntity retval = MountainsPoemModEntities.LEI.get().create(serverWorld);
+        LeiEntity retval = MPEntities.LEI.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -401,7 +401,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.LEI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.LEI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

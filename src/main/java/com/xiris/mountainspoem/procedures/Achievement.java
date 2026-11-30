@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.resources.ResourceLocation;
@@ -19,9 +19,9 @@ public class Achievement {
         Player player = event.getEntity();
         ItemStack stack = event.getStack();
 
-        if (stack.is(MountainsPoemModItems.WHITE_APE_CLIMBING_HOOK.get()) && player instanceof ServerPlayer sp) {
+        if (stack.is(MPItems.WHITE_APE_CLIMBING_HOOK.get()) && player instanceof ServerPlayer sp) {
             Advancement advancement = sp.server.getAdvancements().getAdvancement(
-                    ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "white_ape_climbing_hook")
+                    ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "white_ape_climbing_hook")
             );
             if (advancement != null) {
                 AdvancementProgress progress = sp.getAdvancements().getOrStartProgress(advancement);

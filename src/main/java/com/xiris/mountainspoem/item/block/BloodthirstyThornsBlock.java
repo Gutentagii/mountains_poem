@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModEnchantments;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -32,13 +32,13 @@ public class BloodthirstyThornsBlock extends DoublePlantBlock {
 
     @Override
     public boolean mayPlaceOn(BlockState groundState, BlockGetter worldIn, BlockPos pos) {
-        return groundState.is(MountainsPoemModBlocks.SANGUINE_SAND.get()) ||
-                groundState.is(MountainsPoemModBlocks.UNDER_GRASS_BLOCK.get()) ||
-                groundState.is(MountainsPoemModBlocks.UNDER_DIRT.get()) ||
+        return groundState.is(MPBlocks.SANGUINE_SAND.get()) ||
+                groundState.is(MPBlocks.UNDER_GRASS_BLOCK.get()) ||
+                groundState.is(MPBlocks.UNDER_DIRT.get()) ||
                 groundState.is(Blocks.NETHERRACK) ||
                 groundState.is(Blocks.CRIMSON_NYLIUM) ||
                 groundState.is(Blocks.WARPED_NYLIUM) ||
-                groundState.is(MountainsPoemModBlocks.SANGUINE_SOIL.get());
+                groundState.is(MPBlocks.SANGUINE_SOIL.get());
     }
 
     @Override
@@ -64,7 +64,7 @@ public class BloodthirstyThornsBlock extends DoublePlantBlock {
     }
 
     private static void hurt(Level world, Entity entity) {
-        if (entity instanceof LivingEntity living && EnchantmentHelper.getTagEnchantmentLevel(MountainsPoemModEnchantments.TIGHT.get(), living.getItemBySlot(EquipmentSlot.CHEST)) == 0 && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "under_thorns_crossable"))))
-            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "sanguine_thorn_stung")))), 1);
+        if (entity instanceof LivingEntity living && EnchantmentHelper.getTagEnchantmentLevel(MPEnchantments.TIGHT.get(), living.getItemBySlot(EquipmentSlot.CHEST)) == 0 && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "under_thorns_crossable"))))
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "sanguine_thorn_stung")))), 1);
     }
 }

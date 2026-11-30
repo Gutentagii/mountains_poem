@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.item.block.entity;
 
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlockEntities;
+import com.xiris.mountainspoem.registry.MPBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -24,7 +24,7 @@ public class WhiteJianGrassMatCoveredSacrificialTableBlockEntity extends Randomi
     private NonNullList<ItemStack> stacks = NonNullList.withSize(9, ItemStack.EMPTY);
 
     public WhiteJianGrassMatCoveredSacrificialTableBlockEntity(BlockPos position, BlockState state) {
-        super(MountainsPoemModBlockEntities.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get(), position, state);
+        super(MPBlockEntities.WHITE_JIAN_GRASS_MAT_COVERED_SACRIFICIAL_TABLE.get(), position, state);
     }
 
     @Override

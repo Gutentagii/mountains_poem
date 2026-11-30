@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -71,7 +71,7 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
     }
 
     public SoulShardEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.SOUL_SHARD.get(), world);
+        this(MPEntities.SOUL_SHARD.get(), world);
     }
 
     @Override
@@ -226,10 +226,10 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
             living.getMainHandItem().shrink(1);
             if ((LevelAccessor) world instanceof ServerLevel _level) {
                 if (!_level.isClientSide()) {
-                    ItemEntity item = new ItemEntity(_level, x, y, z, new ItemStack(MountainsPoemModItems.BOTTLE_OF_SOUL_SHARDS.get()));
+                    ItemEntity item = new ItemEntity(_level, x, y, z, new ItemStack(MPItems.BOTTLE_OF_SOUL_SHARDS.get()));
                     _level.addFreshEntity(item);
                 }
-                _level.sendParticles(MountainsPoemModParticleTypes.SOUL_MAGIC.get(), x, y, z, 5, 1, 1, 1, 1);
+                _level.sendParticles(MPParticleTypes.SOUL_MAGIC.get(), x, y, z, 5, 1, 1, 1, 1);
             }
         }
         return retval;
@@ -246,7 +246,7 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
             if (!entity.level().isClientSide())
                 entity.discard();
             if (world instanceof ServerLevel _level)
-                _level.sendParticles(MountainsPoemModParticleTypes.SOULS_PIECE.get(), x, y, z, 5, 1, 1, 1, 1);
+                _level.sendParticles(MPParticleTypes.SOULS_PIECE.get(), x, y, z, 5, 1, 1, 1, 1);
             if (world instanceof ServerLevel _level) {
                 LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
                 entityToSpawn.moveTo(Vec3.atBottomCenterOf(BlockPos.containing(x, y, z)));
@@ -286,7 +286,7 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.SOUL_SHARD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.SOUL_SHARD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 

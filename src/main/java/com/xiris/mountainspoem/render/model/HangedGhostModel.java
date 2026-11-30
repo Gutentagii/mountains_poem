@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.render.model;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.HangedGhostEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -13,17 +13,17 @@ import software.bernie.geckolib.model.data.EntityModelData;
 public class HangedGhostModel extends GeoModel<HangedGhostEntity> {
     @Override
     public ResourceLocation getAnimationResource(HangedGhostEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "animations/hanged_ghost.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "animations/hanged_ghost.animation.json");
     }
 
     @Override
     public ResourceLocation getModelResource(HangedGhostEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "geo/hanged_ghost.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "geo/hanged_ghost.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(HangedGhostEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
     }
 
     @Override

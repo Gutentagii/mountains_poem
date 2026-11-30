@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -50,7 +50,7 @@ public class BloodCopperRingHeadKnifeItem extends SwordItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+                return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
         }, 3, -2f, new Item.Properties().fireResistant());
     }
@@ -96,7 +96,7 @@ public class BloodCopperRingHeadKnifeItem extends SwordItem {
         boolean retval = super.onEntitySwing(itemstack, entity);
         LevelAccessor world = entity.level();
         if (world instanceof Level _level)
-            _level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), MountainsPoemModSounds.RING_HEAD_SWORD_WAVE.get(), SoundSource.NEUTRAL, 1, 1);
+            _level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), MPSounds.RING_HEAD_SWORD_WAVE.get(), SoundSource.NEUTRAL, 1, 1);
         return retval;
     }
 
@@ -104,6 +104,6 @@ public class BloodCopperRingHeadKnifeItem extends SwordItem {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ring_head_knife_6")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "ring_head_knife_6")});
     }
 }

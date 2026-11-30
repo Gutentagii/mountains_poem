@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.render.model.armor.ModelAo_yin_fur_coat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -52,7 +52,7 @@ public abstract class AoYinFurCoatArmorItem extends ArmorItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+                return Ingredient.of(new ItemStack(MPItems.BLOODCOPPERPLATE.get()));
             }
 
             @Override

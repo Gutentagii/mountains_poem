@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.world.feature;
 
 import com.mojang.serialization.Codec;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Rotation;
@@ -64,10 +64,10 @@ public class YanForestsLeaveDecorator extends LeaveVineDecorator {
     }
 
     private static void addVine(BlockPos pos, Direction direction, TreeDecorator.Context context) {
-        context.setBlock(pos, MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState());
+        context.setBlock(pos, MPBlocks.UNDER_DIRT.get().defaultBlockState());
         int i = 4;
         for (BlockPos blockpos = pos.below(); context.isAir(blockpos) && i > 0; --i) {
-            context.setBlock(blockpos, oriented(MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState(), direction));
+            context.setBlock(blockpos, oriented(MPBlocks.UNDER_DIRT.get().defaultBlockState(), direction));
             blockpos = blockpos.below();
         }
     }

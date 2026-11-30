@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.item.block.entity.CopperDouWithSauceBlockEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -89,7 +89,7 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
         entity.swing(hand, true);
 
         if (layer == 2)
-            world.setBlock(pos1, MountainsPoemModBlocks.COPPER_DOU.get().defaultBlockState().setValue(FACING, blockstate.getValue(FACING)), 3);
+            world.setBlock(pos1, MPBlocks.COPPER_DOU.get().defaultBlockState().setValue(FACING, blockstate.getValue(FACING)), 3);
         else
             world.setBlock(pos1, blockstate.setValue(LAYER, layer + 1), 3);
 
@@ -97,12 +97,12 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
 
 
         if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "cooked_rice")))) {
-            this.playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
+            this.playSound(world, pos, MPSounds.MEAT_SAUCE.get(), 1, 1);
             held.shrink(1);
             if (!world.isClientSide)
                 this.spawnItem((ServerLevel) world, pos, this.rice.get());
-        } else if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "mantou")))) {
-            this.playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
+        } else if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "mantou")))) {
+            this.playSound(world, pos, MPSounds.MEAT_SAUCE.get(), 1, 1);
             held.shrink(1);
             if (!world.isClientSide)
                 this.spawnItem((ServerLevel) world, pos, this.manTou.get());

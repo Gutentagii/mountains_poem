@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -67,7 +67,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     public CrimsonXuanTortoiseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get(), world);
+        this(MPEntities.CRIMSON_XUAN_TORTOISE.get(), world);
     }
 
     @Override
@@ -119,7 +119,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "xuan_tort"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "xuan_tort"));
     }
 
     @Override
@@ -171,7 +171,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         if (item == Items.SHEARS && !this.level().isClientSide()) {
             if (this.random.nextBoolean()) {
                 int count = 3 + this.random.nextInt(4);
-                this.spawnAtLocation(MountainsPoemModItems.XUAN_SHELLS.get(), count);
+                this.spawnAtLocation(MPItems.XUAN_SHELLS.get(), count);
                 this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
                 itemstack.hurtAndBreak(1, sourceentity, (p) -> p.broadcastBreakEvent(hand));
             }
@@ -229,7 +229,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        CrimsonXuanTortoiseEntity retval = MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get().create(serverWorld);
+        CrimsonXuanTortoiseEntity retval = MPEntities.CRIMSON_XUAN_TORTOISE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -246,7 +246,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.CRIMSON_XUAN_TORTOISE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

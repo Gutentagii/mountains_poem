@@ -1,7 +1,7 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,13 +29,13 @@ public class Zhuyu3BrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isIngredient(ItemStack ingredient) {
-        return Ingredient.of(new ItemStack(MountainsPoemModBlocks.ZHUYU_GRASS.get())).test(ingredient);
+        return Ingredient.of(new ItemStack(MPBlocks.ZHUYU_GRASS.get())).test(ingredient);
     }
 
     @Override
     public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
         if (this.isInput(input) && this.isIngredient(ingredient)) {
-            return new ItemStack(MountainsPoemModItems.ZHUYU_GRASS_JUICE.get());
+            return new ItemStack(MPItems.ZHUYU_GRASS_JUICE.get());
         }
         return ItemStack.EMPTY;
     }

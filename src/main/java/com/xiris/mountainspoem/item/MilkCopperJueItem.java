@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -28,12 +28,12 @@ public class MilkCopperJueItem extends Item {
 
     @Override
     public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
-        return new ItemStack(MountainsPoemModItems.COPPER_JUE.get());
+        return new ItemStack(MPItems.COPPER_JUE.get());
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-        ItemStack retval = new ItemStack(MountainsPoemModItems.COPPER_JUE.get());
+        ItemStack retval = new ItemStack(MPItems.COPPER_JUE.get());
         super.finishUsingItem(itemstack, world, entity);
         double x = entity.getX();
         double y = entity.getY();

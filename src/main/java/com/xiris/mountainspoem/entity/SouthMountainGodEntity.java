@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -81,7 +81,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
     }
 
     public SouthMountainGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.SOUTH_MOUNTAIN_GOD.get(), world);
+        this(MPEntities.SOUTH_MOUNTAIN_GOD.get(), world);
     }
 
     @Override
@@ -148,22 +148,22 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god"));
     }
 
     @Override
     public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_step"))), 0.15f, 1);
+        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_step"))), 0.15f, 1);
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "south_god_dead"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "south_god_dead"));
     }
 
     @Override
@@ -178,8 +178,8 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
         double y = this.getY();
         double z = this.getZ();
         if (world instanceof ServerLevel _level) {
-            _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_C.get(), x, y, z, 5, 3, 3, 3, 1);
-            _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_D.get(), x, y, z, 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.SACRIFICE_C.get(), x, y, z, 5, 3, 3, 3, 1);
+            _level.sendParticles(MPParticleTypes.SACRIFICE_D.get(), x, y, z, 5, 3, 3, 3, 1);
         }
         final Vec3 _center = new Vec3(x, y, z);
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40d / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -189,10 +189,10 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
             entityiterator.setInvisible(false);
             if (Math.random() < 0.7)
                 if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.RESENTMENT_OF_THE_SOUTHERN_MOUNTAINS_GOD.get(), 2000, 0));
+                    _entity.addEffect(new MobEffectInstance(MPMobEffects.RESENTMENT_OF_THE_SOUTHERN_MOUNTAINS_GOD.get(), 2000, 0));
         }
         if (!this.level().isClientSide())
-            this.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.RESENTMENT_OF_THE_SOUTHERN_MOUNTAINS_GOD.get(), 60, 0, false, false));
+            this.addEffect(new MobEffectInstance(MPMobEffects.RESENTMENT_OF_THE_SOUTHERN_MOUNTAINS_GOD.get(), 60, 0, false, false));
         if (source.is(DamageTypes.IN_FIRE))
             return false;
         if (source.getDirectEntity() instanceof ThrownPotion)
@@ -236,7 +236,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                 default -> "";
             };
 
-            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/first_sm" + suffix);
+            ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/first_sm" + suffix);
             LootParams params = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
                     .withParameter(LootContextParams.THIS_ENTITY, this)
@@ -247,7 +247,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                     .forEach(stack -> serverLevel.addFreshEntity(new ItemEntity(serverLevel, x, y, z, stack)));
 
             serverLevel.sendParticles(
-                    MountainsPoemModParticleTypes.SACRIFICE_A.get(),
+                    MPParticleTypes.SACRIFICE_A.get(),
                     x, y, z,
                     Mth.nextInt(this.random, 10, 18),
                     5, 5, 5, 1
@@ -285,22 +285,22 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
         double z = this.getZ();
         Level world = this.level();
 
-        if (sourceentity.getMainHandItem().is(MountainsPoemModItems.TEETH_GRAVER.get()) &&
-                sourceentity.getOffhandItem().is(MountainsPoemModItems.XUAN_SHELLS.get())) {
+        if (sourceentity.getMainHandItem().is(MPItems.TEETH_GRAVER.get()) &&
+                sourceentity.getOffhandItem().is(MPItems.XUAN_SHELLS.get())) {
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
 
             if (world instanceof ServerLevel serverLevel) {
                 ItemStack reward = switch (this.getTexture()) {
-                    case "south_god_1b" -> MountainsPoemModItems.GANLIN_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                    case "south_god_1b" -> MPItems.GANLIN_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
                     case "south_god_1d" ->
-                            MountainsPoemModItems.DAZZLING_STAR_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
-                    case "south_god_1e" -> MountainsPoemModItems.RUST_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                            MPItems.DAZZLING_STAR_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                    case "south_god_1e" -> MPItems.RUST_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
                     case "south_god_1" ->
-                            MountainsPoemModItems.SCINTILLATION_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                            MPItems.SCINTILLATION_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
                     case "south_god_1f" ->
-                            MountainsPoemModItems.SCARLET_TWILIGHT_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                            MPItems.SCARLET_TWILIGHT_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
                     case "south_god_1c" ->
-                            MountainsPoemModItems.DUSTY_SOIL_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
+                            MPItems.DUSTY_SOIL_ENGRAVED_XUAN_SHELLS.get().getDefaultInstance();
                     default -> ItemStack.EMPTY;
                 };
 
@@ -310,7 +310,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                 }
             }
 
-            world.playSound(null, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), sourceentity.getSoundSource(), 1, 1);
+            world.playSound(null, x, y, z, MPSounds.CARVED_SHELLS.get(), sourceentity.getSoundSource(), 1, 1);
 
             if (!sourceentity.getAbilities().instabuild) {
                 ItemStack stack = sourceentity.getMainHandItem();
@@ -321,7 +321,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
             }
         }
 
-        if (sourceentity.getMainHandItem().is(ForgeRegistries.ITEMS.tags().createTagKey(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "jade"))) &&
+        if (sourceentity.getMainHandItem().is(ForgeRegistries.ITEMS.tags().createTagKey(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "jade"))) &&
                 sourceentity.getMainHandItem().getCount() >= 32) {
 
             if (world instanceof ServerLevel serverLevel) {
@@ -330,14 +330,14 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                     if (this.random.nextDouble() < 0.3) {
                         world.getLevelData().setRaining(!world.getLevelData().isRaining());
                     } else {
-                        serverLevel.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
+                        serverLevel.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
                     }
                 }
 
                 if (this.getTexture().equals("south_god_1d")) {
                     sourceentity.getOffhandItem().shrink(Mth.nextInt(this.random, 16, 32));
                     if (this.random.nextDouble() < 0.3) {
-                        ResourceLocation loot = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "gameplay/seeds");
+                        ResourceLocation loot = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "gameplay/seeds");
                         LootParams params = new LootParams.Builder(serverLevel)
                                 .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
                                 .create(LootContextParamSets.CHEST);
@@ -345,7 +345,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                                 .getRandomItems(params)
                                 .forEach(stack -> serverLevel.addFreshEntity(new ItemEntity(serverLevel, x, y, z, stack)));
                     } else {
-                        serverLevel.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
+                        serverLevel.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
                     }
                 }
 
@@ -355,7 +355,7 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                         this.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 3000, 1));
                         this.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1200, 1));
                     } else {
-                        serverLevel.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
+                        serverLevel.sendParticles(MPParticleTypes.SACRIFICE_R.get(), x, y, z, 8, 3, 3, 3, 1);
                     }
                 }
 
@@ -365,14 +365,14 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
                 }
 
                 if (this.getTexture().equals("south_god_1c") && !world.isClientSide()) {
-                    this.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LUSH.get(), 3000, 1));
+                    this.addEffect(new MobEffectInstance(MPMobEffects.LUSH.get(), 3000, 1));
                 }
             }
 
-            world.playSound(null, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), sourceentity.getSoundSource(), 1, 1);
+            world.playSound(null, x, y, z, MPSounds.CARVED_SHELLS.get(), sourceentity.getSoundSource(), 1, 1);
 
             if (world instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(MountainsPoemModParticleTypes.XIANGYUN.get(), x, y, z, 8, 2, 2, 2, 1);
+                serverLevel.sendParticles(MPParticleTypes.XIANGYUN.get(), x, y, z, 8, 2, 2, 2, 1);
 
                 if (this.random.nextDouble() < 0.1) {
                     this.discard();

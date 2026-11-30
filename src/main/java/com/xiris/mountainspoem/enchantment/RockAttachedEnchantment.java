@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.enchantment;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -22,6 +22,6 @@ public class RockAttachedEnchantment extends Enchantment {
 
     @Override
     public boolean canApplyAtEnchantingTable(ItemStack itemstack) {
-        return !Ingredient.of(new ItemStack(MountainsPoemModItems.JUFU_HUMERUS_GLAIVE.get())).test(itemstack);
+        return !Ingredient.of(new ItemStack(MPItems.JUFU_HUMERUS_GLAIVE.get())).test(itemstack);
     }
 }

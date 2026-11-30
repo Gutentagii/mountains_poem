@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.screen.menu;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModMenus;
+import com.xiris.mountainspoem.registry.MPMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +36,7 @@ public class GuiBasketsMenu extends AbstractContainerMenu implements Supplier<Ma
     private BlockEntity boundBlockEntity = null;
 
     public GuiBasketsMenu(int id, Inventory inv, FriendlyByteBuf extraData) {
-        super(MountainsPoemModMenus.GUI_BASKETS.get(), id);
+        super(MPMenus.GUI_BASKETS.get(), id);
         this.entity = inv.player;
         this.world = inv.player.level();
         this.internal = new ItemStackHandler(1);

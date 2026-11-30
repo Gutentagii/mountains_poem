@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.recipe;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionUtils;
@@ -21,7 +21,7 @@ public class TingZhuJuiceBottleItemBrewingRecipe implements IBrewingRecipe {
 
     @Override
     public boolean isInput(ItemStack input) {
-        return Ingredient.of(new ItemStack(MountainsPoemModItems.TING_ZHU_JUICE_BOTTLE.get())).test(input);
+        return Ingredient.of(new ItemStack(MPItems.TING_ZHU_JUICE_BOTTLE.get())).test(input);
     }
 
     @Override

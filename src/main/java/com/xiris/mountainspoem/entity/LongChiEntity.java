@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -64,7 +64,7 @@ public class LongChiEntity extends Animal implements GeoEntity {
     }
 
     public LongChiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LONG_CHI.get(), world);
+        this(MPEntities.LONG_CHI.get(), world);
     }
 
     @Override
@@ -118,17 +118,17 @@ public class LongChiEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "long_chi_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "long_chi_ambient"));
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "long_chi_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "long_chi_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "long_chi_death"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "long_chi_death"));
     }
 
     @Override
@@ -140,8 +140,8 @@ public class LongChiEntity extends Animal implements GeoEntity {
         double z = this.getZ();
         if (!this.isBaby() && world instanceof ServerLevel serverWorld) {
             ResourceLocation lootTable = this.isOnFire()
-                    ? ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/long_chi_2")
-                    : ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/long_chi_1");
+                    ? ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/long_chi_2")
+                    : ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/long_chi_1");
 
             LootParams params = new LootParams.Builder(serverWorld)
                     .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -183,14 +183,14 @@ public class LongChiEntity extends Animal implements GeoEntity {
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        LongChiEntity retval = MountainsPoemModEntities.LONG_CHI.get().create(serverWorld);
+        LongChiEntity retval = MPEntities.LONG_CHI.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
 
     @Override
     public boolean isFood(ItemStack stack) {
-        return List.of(Items.POTATO, MountainsPoemModItems.RONG_GRASS_TUBER.get(), MountainsPoemModItems.PUREED_RONG_GRASS_TUBER.get()).contains(stack.getItem());
+        return List.of(Items.POTATO, MPItems.RONG_GRASS_TUBER.get(), MPItems.PUREED_RONG_GRASS_TUBER.get()).contains(stack.getItem());
     }
 
     @Override
@@ -200,7 +200,7 @@ public class LongChiEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.LONG_CHI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.LONG_CHI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 

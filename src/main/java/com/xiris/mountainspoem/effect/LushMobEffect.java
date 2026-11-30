@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.effect;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MPBlocks;
 import com.xiris.mountainspoem.util.BlockStateUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -31,8 +31,8 @@ public class LushMobEffect extends MobEffect {
             else
                 BlockStateUtil.replaceBlock(world, pos, Blocks.GRASS_BLOCK, true);
         }
-        if ((world.getBlockState(pos)).getBlock() == MountainsPoemModBlocks.LUSH_DIRT.get())
-            BlockStateUtil.replaceBlock(world, pos, MountainsPoemModBlocks.LUSH_GRASS_BLOCK.get(), true);
+        if ((world.getBlockState(pos)).getBlock() == MPBlocks.LUSH_DIRT.get())
+            BlockStateUtil.replaceBlock(world, pos, MPBlocks.LUSH_GRASS_BLOCK.get(), true);
         if (entity.onGround() && entity.isShiftKeyDown()) {
             if ((world.getBlockState(pos.above())).getBlock() instanceof BonemealableBlock) {
                 if (world instanceof Level _level) {

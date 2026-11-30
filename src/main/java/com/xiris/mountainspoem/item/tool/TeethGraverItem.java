@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +37,7 @@ public class TeethGraverItem extends AxeItem {
 
             @Override
             public Ingredient getRepairIngredient() {
-                return Ingredient.of(new ItemStack(MountainsPoemModItems.LEI_TEETH.get()));
+                return Ingredient.of(new ItemStack(MPItems.LEI_TEETH.get()));
             }
         }, 1, -2.5f, new Item.Properties());
     }

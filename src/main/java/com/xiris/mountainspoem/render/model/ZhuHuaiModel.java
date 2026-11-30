@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.render.model;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.ZhuHuaiEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -13,17 +13,17 @@ import software.bernie.geckolib.model.data.EntityModelData;
 public class ZhuHuaiModel extends GeoModel<ZhuHuaiEntity> {
     @Override
     public ResourceLocation getAnimationResource(ZhuHuaiEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "animations/zhu_huai.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "animations/zhu_huai.animation.json");
     }
 
     @Override
     public ResourceLocation getModelResource(ZhuHuaiEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "geo/zhu_huai.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "geo/zhu_huai.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(ZhuHuaiEntity entity) {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
     }
 
     @Override

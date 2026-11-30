@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.procedures;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.entity.HuHorseEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -41,17 +41,17 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
         String oldTexture = entity.getTexture();
         String newTexture;
 
-        if (armorItem.is(MountainsPoemModItems.IRON_WATER_HORSE_ARMOR.get())) {
+        if (armorItem.is(MPItems.IRON_WATER_HORSE_ARMOR.get())) {
             newTexture = "water_horse_iron";
-        } else if (armorItem.is(MountainsPoemModItems.GOLDEN_WATER_HORSE_ARMOR.get())) {
+        } else if (armorItem.is(MPItems.GOLDEN_WATER_HORSE_ARMOR.get())) {
             newTexture = "water_horse_gold";
         } else if (armorItem.is(Items.SADDLE)) {
             newTexture = "water_horse_saddle";
-        } else if (armorItem.is(MountainsPoemModItems.DIAMOND_WATER_HORSE_ARMOR.get())) {
+        } else if (armorItem.is(MPItems.DIAMOND_WATER_HORSE_ARMOR.get())) {
             newTexture = "water_horse_diamond";
-        } else if (armorItem.is(MountainsPoemModItems.NETHERITE_WATER_HORSE_ARMOR.get())) {
+        } else if (armorItem.is(MPItems.NETHERITE_WATER_HORSE_ARMOR.get())) {
             newTexture = "water_horse_netherite";
-        } else if (armorItem.is(MountainsPoemModItems.BLOOD_COPPER_WATER_HORSE_ARMOR.get())) {
+        } else if (armorItem.is(MPItems.BLOOD_COPPER_WATER_HORSE_ARMOR.get())) {
             newTexture = "water_horse_blood_copper";
         } else {
             newTexture = "water_horse";
@@ -95,7 +95,7 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
             for (Entity entityiterator : _entfound) {
                 if (!(entityiterator instanceof HuHorseEntity) && entityiterator != entity.getControllingPassenger()) {
                     DamageSource damageSource = new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bump"))), entity);
+                            .getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bump"))), entity);
                     if (entityiterator.getBbHeight() >= 3 && entityiterator.getBbWidth() >= 3) {
                         entityiterator.hurt(damageSource, 2);
                         entityiterator.setDeltaMovement(new Vec3(0, 0.2, 0));

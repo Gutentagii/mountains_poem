@@ -2,7 +2,7 @@ package com.xiris.mountainspoem.recipe;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
@@ -68,12 +68,12 @@ public class DryingBoardCraftingRecipe implements Recipe<SimpleContainer> {
     }
 
     public static final RecipeType<DryingBoardCraftingRecipe> TYPE = RecipeType.register(
-            MountainsPoemMod.MOD_ID + ":drying_board_crafting"
+            MountainsPoem.MOD_ID + ":drying_board_crafting"
     );
 
     public static class Serializer implements RecipeSerializer<DryingBoardCraftingRecipe> {
         public static final Serializer INSTANCE = new Serializer();
-        public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "drying_board_crafting");
+        public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "drying_board_crafting");
 
         @Override
         public DryingBoardCraftingRecipe fromJson(ResourceLocation pRecipeId, JsonObject pSerializedRecipe) {

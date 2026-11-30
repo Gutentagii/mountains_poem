@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.particles.ParticleTypes;
@@ -72,7 +72,7 @@ public class LushuLeatherItem extends Item {
 
                 if (player instanceof ServerPlayer serverPlayer) {
                     Advancement adv = serverPlayer.server.getAdvancements()
-                            .getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "pigman"));
+                            .getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "pigman"));
                     if (adv != null) {
                         AdvancementProgress ap = serverPlayer.getAdvancements().getOrStartProgress(adv);
                         if (!ap.isDone()) {

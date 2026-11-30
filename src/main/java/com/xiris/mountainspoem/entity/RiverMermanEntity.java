@@ -1,6 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -117,7 +117,7 @@ public class RiverMermanEntity extends Monster implements GeoEntity {
     }
 
     public RiverMermanEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.RIVER_MERMAN.get(), world);
+        this(MPEntities.RIVER_MERMAN.get(), world);
     }
 
     @Override
@@ -275,7 +275,7 @@ public class RiverMermanEntity extends Monster implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.RIVER_MERMAN.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.RIVER_MERMAN.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER)));
     }
 

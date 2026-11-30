@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
-import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPMobEffects;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.registries.Registries;
@@ -32,14 +32,14 @@ import java.util.Objects;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
-    public static final ItemStack PROJECTILE_ITEM = new ItemStack(MountainsPoemModItems.RESENTFUL_LEAD.get());
+    public static final ItemStack PROJECTILE_ITEM = new ItemStack(MPItems.RESENTFUL_LEAD.get());
 
     public GhostCordageEntity(EntityType<? extends GhostCordageEntity> type, Level world) {
         super(type, world);
     }
 
     public GhostCordageEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.GHOST_CORDAGE.get(), world);
+        this(MPEntities.GHOST_CORDAGE.get(), world);
     }
 
     public GhostCordageEntity(EntityType<? extends GhostCordageEntity> type, double x, double y, double z, Level world) {
@@ -74,9 +74,9 @@ public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
         Entity entity = entityHitResult.getEntity();
         entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 3);
         if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.SUFFOCATE.get(), 420, 2));
+            _entity.addEffect(new MobEffectInstance(MPMobEffects.SUFFOCATE.get(), 420, 2));
         if (entity instanceof ServerPlayer _player) {
-            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "hanged"));
+            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "hanged"));
             AdvancementProgress ap = null;
             if (advancement != null) {
                 ap = _player.getAdvancements().getOrStartProgress(advancement);
@@ -102,7 +102,7 @@ public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public static GhostCordageEntity shoot(Level world, LivingEntity entity, RandomSource random, float power, double damage, int knockback) {
-        GhostCordageEntity entityarrow = new GhostCordageEntity(MountainsPoemModEntities.GHOST_CORDAGE.get(), entity, world);
+        GhostCordageEntity entityarrow = new GhostCordageEntity(MPEntities.GHOST_CORDAGE.get(), entity, world);
         entityarrow.shoot(entity.getViewVector(1).x, entity.getViewVector(1).y, entity.getViewVector(1).z, power * 2, 0);
         entityarrow.setSilent(true);
         entityarrow.setCritArrow(true);
@@ -114,7 +114,7 @@ public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
     }
 
     public static GhostCordageEntity shoot(LivingEntity entity, LivingEntity target) {
-        GhostCordageEntity entityarrow = new GhostCordageEntity(MountainsPoemModEntities.GHOST_CORDAGE.get(), entity, entity.level());
+        GhostCordageEntity entityarrow = new GhostCordageEntity(MPEntities.GHOST_CORDAGE.get(), entity, entity.level());
         double dx = target.getX() - entity.getX();
         double dy = target.getY() + target.getEyeHeight() - 1.1;
         double dz = target.getZ() - entity.getZ();

@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
+import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidationProcedure;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityRemovalWaxProcedure;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
+import com.xiris.mountainspoem.registry.MPBlocks;
+import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -78,7 +78,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     public BronzeDevourerEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.BRONZE_DEVOURER.get(), world);
+        this(MPEntities.BRONZE_DEVOURER.get(), world);
     }
 
     @Override
@@ -118,7 +118,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
             @Override
             protected boolean isValidTarget(LevelReader level, BlockPos pos) {
                 Block block = level.getBlockState(pos).getBlock();
-                return block == MountainsPoemModBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get();
+                return block == MPBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get();
             }
         });
     }
@@ -135,22 +135,22 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_ambient"));
     }
 
     @Override
     public void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_step"))), 0.15f, 1);
+        this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_step"))), 0.15f, 1);
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_hurt")));
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_hurt")));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_dead")));
+        return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bronze_devourer_dead")));
     }
 
     @Override
@@ -220,9 +220,9 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
 
         for (BlockPos pos : nearby) {
             Block block = this.level().getBlockState(pos).getBlock();
-            if (block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()
-                    || block == MountainsPoemModBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
+            if (block == MPBlocks.BRONZE_DEVOURER_STATUE.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_EXPOSED.get()
+                    || block == MPBlocks.BRONZE_DEVOURER_STATUE_WEATHERED.get()) {
 
                 this.level().destroyBlock(pos, false);
                 break;
