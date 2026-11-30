@@ -4,8 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.xiris.mountainspoem.MountainsPoem;
-import com.xiris.mountainspoem.entity.PlagueBallEntity;
-import com.xiris.mountainspoem.render.model.Modelplague_ball;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -13,19 +12,27 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.entity.Entity;
 
-public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "textures/entities/plague_ball.png");
-    private final Modelplague_ball model;
+/**
+ * Shared first-person style renderer for the mod's simple projectiles and props.
+ *
+ * <p>The former {@code GhostCordageRenderer}, {@code PlagueBallRenderer} and
+ * {@code StoneRenderer} only differed by their texture, so the texture path is the
+ * single parameter here.</p>
+ */
+public class SimpleModelRenderer<T extends Entity> extends EntityRenderer<T> {
+    private final EntityModel<?> model;
+    private final ResourceLocation texture;
 
-    public PlagueBallRenderer(EntityRendererProvider.Context context) {
+    public SimpleModelRenderer(EntityRendererProvider.Context context, EntityModel<?> model, String texturePath) {
         super(context);
-        this.model = new Modelplague_ball(context.bakeLayer(Modelplague_ball.LAYER_LOCATION));
+        this.model = model;
+        this.texture = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, texturePath);
     }
 
     @Override
-    public void render(@NotNull PlagueBallEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
+    public void render(T entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {
         VertexConsumer vb = bufferIn.getBuffer(RenderType.entityCutout(this.getTextureLocation(entityIn)));
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entityIn.yRotO, entityIn.getYRot()) - 90));
@@ -36,7 +43,7 @@ public class PlagueBallRenderer extends EntityRenderer<PlagueBallEntity> {
     }
 
     @Override
-    public @NotNull ResourceLocation getTextureLocation(@NotNull PlagueBallEntity entity) {
-        return texture;
+    public ResourceLocation getTextureLocation(T entity) {
+        return this.texture;
     }
 }
