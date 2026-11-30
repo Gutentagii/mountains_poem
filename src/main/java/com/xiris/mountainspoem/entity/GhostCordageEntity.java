@@ -39,10 +39,6 @@ public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
         super(type, world);
     }
 
-    public GhostCordageEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.GHOST_CORDAGE.get(), world);
-    }
-
     public GhostCordageEntity(EntityType<? extends GhostCordageEntity> type, double x, double y, double z, Level world) {
         super(type, x, y, z, world);
     }

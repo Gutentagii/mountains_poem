@@ -42,7 +42,6 @@ public class SouthSecondMountainsGodEntity extends PathfinderMob implements GeoE
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SouthSecondMountainsGodEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public SouthSecondMountainsGodEntity(EntityType<SouthSecondMountainsGodEntity> type, Level world) {
@@ -51,10 +50,6 @@ public class SouthSecondMountainsGodEntity extends PathfinderMob implements GeoE
         this.setNoAi(false);
         this.setPersistenceRequired();
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public SouthSecondMountainsGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.SOUTH_SECOND_MOUNTAINS_GOD.get(), world);
     }
 
     @Override

@@ -61,7 +61,6 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(QingGenBirdEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public QingGenBirdEntity(EntityType<QingGenBirdEntity> type, Level world) {
@@ -69,10 +68,6 @@ public class QingGenBirdEntity extends Animal implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public QingGenBirdEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.QING_GENG_BIRD.get(), world);
     }
 
     @Override

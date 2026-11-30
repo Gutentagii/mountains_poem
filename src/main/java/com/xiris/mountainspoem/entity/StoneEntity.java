@@ -28,9 +28,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
+
 import java.util.Objects;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
@@ -39,10 +39,6 @@ public class StoneEntity extends AbstractArrow implements ItemSupplier {
 
     public StoneEntity(EntityType<? extends StoneEntity> type, Level world) {
         super(type, world);
-    }
-
-    public StoneEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.STONE.get(), world);
     }
 
     public StoneEntity(EntityType<? extends StoneEntity> type, double x, double y, double z, Level world) {

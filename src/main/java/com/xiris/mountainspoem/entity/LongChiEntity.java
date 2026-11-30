@@ -53,17 +53,12 @@ public class LongChiEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LongChiEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public LongChiEntity(EntityType<LongChiEntity> type, Level world) {
         super(type, world);
         this.xpReward = 8;
         this.setNoAi(false);
-    }
-
-    public LongChiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.LONG_CHI.get(), world);
     }
 
     @Override

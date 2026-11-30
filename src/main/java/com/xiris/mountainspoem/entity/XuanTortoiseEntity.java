@@ -58,7 +58,6 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(XuanTortoiseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public XuanTortoiseEntity(EntityType<XuanTortoiseEntity> type, Level world) {
@@ -66,10 +65,6 @@ public class XuanTortoiseEntity extends Animal implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0);
-    }
-
-    public XuanTortoiseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.XUAN_TORTOISE.get(), world);
     }
 
     @Override

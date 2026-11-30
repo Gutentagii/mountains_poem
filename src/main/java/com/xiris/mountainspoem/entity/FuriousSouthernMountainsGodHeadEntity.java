@@ -53,7 +53,6 @@ public class FuriousSouthernMountainsGodHeadEntity extends Monster implements Ge
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(FuriousSouthernMountainsGodHeadEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public FuriousSouthernMountainsGodHeadEntity(EntityType<FuriousSouthernMountainsGodHeadEntity> type, Level world) {
@@ -62,10 +61,6 @@ public class FuriousSouthernMountainsGodHeadEntity extends Monster implements Ge
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public FuriousSouthernMountainsGodHeadEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.FURIOUS_SOUTHERN_MOUNTAINS_GOD_HEAD.get(), world);
     }
 
     @Override

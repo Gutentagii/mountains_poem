@@ -63,17 +63,12 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(NineTailedFoxEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public NineTailedFoxEntity(EntityType<NineTailedFoxEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public NineTailedFoxEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.NINE_TAILED_FOX.get(), world);
     }
 
     @Override

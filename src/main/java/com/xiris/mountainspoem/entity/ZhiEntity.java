@@ -41,7 +41,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -59,17 +58,12 @@ public class ZhiEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ZhiEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ZhiEntity(EntityType<ZhiEntity> type, Level world) {
         super(type, world);
         this.xpReward = 9;
         this.setNoAi(false);
-    }
-
-    public ZhiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.ZHI.get(), world);
     }
 
     @Override

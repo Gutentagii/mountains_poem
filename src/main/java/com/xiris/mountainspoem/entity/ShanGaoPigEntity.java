@@ -49,17 +49,12 @@ public class ShanGaoPigEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ShanGaoPigEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ShanGaoPigEntity(EntityType<ShanGaoPigEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public ShanGaoPigEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.SHAN_GAO_PIG.get(), world);
     }
 
     @Override

@@ -60,7 +60,6 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(FenghuangPhoenixEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public FenghuangPhoenixEntity(EntityType<FenghuangPhoenixEntity> type, Level world) {
@@ -68,10 +67,6 @@ public class FenghuangPhoenixEntity extends TamableAnimal implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public FenghuangPhoenixEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.FENGHUANG_PHOENIX.get(), world);
     }
 
     @Override

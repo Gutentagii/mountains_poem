@@ -41,17 +41,12 @@ public class UnderGhostEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(UnderGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public UnderGhostEntity(EntityType<UnderGhostEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public UnderGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.UNDER_GHOST.get(), world);
     }
 
     @Override

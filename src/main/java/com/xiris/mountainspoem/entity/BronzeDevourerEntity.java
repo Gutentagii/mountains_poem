@@ -4,7 +4,6 @@ import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidationProcedure;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityRemovalWaxProcedure;
 import com.xiris.mountainspoem.registry.MPBlocks;
-import com.xiris.mountainspoem.registry.MPEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -39,7 +38,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -62,7 +60,6 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BronzeDevourerEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     private Player tamedPlayer = null;
@@ -74,10 +71,6 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.setPersistenceRequired();
-    }
-
-    public BronzeDevourerEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.BRONZE_DEVOURER.get(), world);
     }
 
     @Override

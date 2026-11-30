@@ -42,7 +42,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -62,17 +61,12 @@ public class ZuoCowEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ZuoCowEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ZuoCowEntity(EntityType<ZuoCowEntity> type, Level world) {
         super(type, world);
         this.xpReward = 5;
         this.setNoAi(false);
-    }
-
-    public ZuoCowEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.ZUO_COW.get(), world);
     }
 
     @Override

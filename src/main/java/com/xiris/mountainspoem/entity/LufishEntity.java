@@ -35,7 +35,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -54,7 +53,6 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LufishEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public LufishEntity(EntityType<LufishEntity> type, Level world) {
@@ -95,10 +93,6 @@ public class LufishEntity extends PathfinderMob implements GeoEntity {
                 }
             }
         };
-    }
-
-    public LufishEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.LUFISH.get(), world);
     }
 
     @Override

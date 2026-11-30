@@ -115,10 +115,6 @@ public class RiverMermanEntity extends Monster implements GeoEntity {
         };
     }
 
-    public RiverMermanEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.RIVER_MERMAN.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();

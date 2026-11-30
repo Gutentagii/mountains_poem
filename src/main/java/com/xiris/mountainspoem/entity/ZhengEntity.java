@@ -43,7 +43,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -54,6 +53,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -63,17 +63,12 @@ public class ZhengEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ZhengEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ZhengEntity(EntityType<ZhengEntity> type, Level world) {
         super(type, world);
         this.xpReward = 10;
         this.setNoAi(false);
-    }
-
-    public ZhengEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.ZHENG.get(), world);
     }
 
     @Override

@@ -41,17 +41,12 @@ public class MinQuBirdEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(MinQuBirdEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public MinQuBirdEntity(EntityType<MinQuBirdEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public MinQuBirdEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.MIN_QU_BIRD.get(), world);
     }
 
     @Override

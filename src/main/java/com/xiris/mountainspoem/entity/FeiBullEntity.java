@@ -1,7 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoem;
-import com.xiris.mountainspoem.registry.MPEntities;
 import com.xiris.mountainspoem.registry.MPMobEffects;
 import com.xiris.mountainspoem.registry.MPSounds;
 import com.xiris.mountainspoem.registry.tag.MPEntityTypeTags;
@@ -39,7 +38,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -51,6 +49,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
@@ -61,7 +60,6 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(FeiBullEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
     private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.RED, ServerBossEvent.BossBarOverlay.PROGRESS);
 
@@ -71,10 +69,6 @@ public class FeiBullEntity extends Monster implements RangedAttackMob, GeoEntity
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.setPersistenceRequired();
-    }
-
-    public FeiBullEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.FEI_BULL.get(), world);
     }
 
     @Override

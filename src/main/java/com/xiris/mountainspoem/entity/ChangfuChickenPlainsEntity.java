@@ -70,7 +70,6 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ChangfuChickenPlainsEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
     private Chicken boundChicken;
     private final Map<Chicken, Integer> QboundChicken = new HashMap<>();
@@ -80,10 +79,6 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         super(type, world);
         this.xpReward = 10;
         this.setNoAi(false);
-    }
-
-    public ChangfuChickenPlainsEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.CHANGFU_CHICKEN.get(), world);
     }
 
     @Override

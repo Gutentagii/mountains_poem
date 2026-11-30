@@ -61,7 +61,6 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WanderingGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private boolean begging;
     private long lastSwing;
 
@@ -70,10 +69,6 @@ public class WanderingGhostEntity extends TamableAnimal implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(MPItems.UNBAKED_MOONCAKE_GINGER.get()));
-    }
-
-    public WanderingGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.WANDERING_GHOST.get(), world);
     }
 
     @Override

@@ -67,7 +67,6 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SouthMountainGodEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
     private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.NOTCHED_10);
 
@@ -77,10 +76,6 @@ public class SouthMountainGodEntity extends PathfinderMob implements GeoEntity {
         this.setNoAi(false);
         this.setPersistenceRequired();
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public SouthMountainGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.SOUTH_MOUNTAIN_GOD.get(), world);
     }
 
     @Override

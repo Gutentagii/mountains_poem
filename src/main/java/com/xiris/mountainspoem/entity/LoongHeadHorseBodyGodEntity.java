@@ -65,10 +65,6 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
         this.setPersistenceRequired();
     }
 
-    public LoongHeadHorseBodyGodEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.LOONG_HEAD_HORSE_BODY_GOD.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();

@@ -59,17 +59,12 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public WhiteMonkeyEntity(EntityType<WhiteMonkeyEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public WhiteMonkeyEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.WHITE_APE.get(), world);
     }
 
     @Override

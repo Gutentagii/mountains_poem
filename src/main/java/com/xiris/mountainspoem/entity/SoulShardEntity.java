@@ -59,7 +59,6 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SoulShardEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public SoulShardEntity(EntityType<SoulShardEntity> type, Level world) {
@@ -67,10 +66,6 @@ public class SoulShardEntity extends PathfinderMob implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public SoulShardEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.SOUL_SHARD.get(), world);
     }
 
     @Override

@@ -91,7 +91,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HuHorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public HuHorseEntity(EntityType<HuHorseEntity> type, Level world) {
@@ -131,10 +130,6 @@ public class HuHorseEntity extends TamableAnimal implements GeoEntity {
                 }
             }
         };
-    }
-
-    public HuHorseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.WATER_HORSE.get(), world);
     }
 
     @Override

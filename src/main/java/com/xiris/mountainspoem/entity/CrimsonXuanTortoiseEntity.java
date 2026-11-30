@@ -54,7 +54,6 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public CrimsonXuanTortoiseEntity(EntityType<CrimsonXuanTortoiseEntity> type, Level world) {
@@ -63,10 +62,6 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.setPersistenceRequired();
-    }
-
-    public CrimsonXuanTortoiseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.CRIMSON_XUAN_TORTOISE.get(), world);
     }
 
     @Override

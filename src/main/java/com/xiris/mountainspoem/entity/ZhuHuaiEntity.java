@@ -47,17 +47,12 @@ public class ZhuHuaiEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ZhuHuaiEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ZhuHuaiEntity(EntityType<ZhuHuaiEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public ZhuHuaiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.ZHU_HUAI.get(), world);
     }
 
     @Override

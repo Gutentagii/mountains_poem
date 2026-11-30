@@ -105,10 +105,6 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
         };
     }
 
-    public RedRuWarmoceanEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.RED_RU.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();

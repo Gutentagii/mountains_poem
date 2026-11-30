@@ -45,7 +45,6 @@ public class HuaSnakeEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HuaSnakeEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public HuaSnakeEntity(EntityType<HuaSnakeEntity> type, Level world) {
@@ -54,10 +53,6 @@ public class HuaSnakeEntity extends Monster implements GeoEntity {
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public HuaSnakeEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.HUA_SNAKE.get(), world);
     }
 
     @Override

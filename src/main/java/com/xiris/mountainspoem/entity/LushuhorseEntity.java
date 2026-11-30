@@ -47,17 +47,12 @@ public class LushuhorseEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LushuhorseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public LushuhorseEntity(EntityType<LushuhorseEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public LushuhorseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.LUSHUHORSE.get(), world);
     }
 
     @Override

@@ -55,17 +55,12 @@ public class HangedGhostEntity extends Monster implements RangedAttackMob, GeoEn
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HangedGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public HangedGhostEntity(EntityType<HangedGhostEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public HangedGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.HANGED_GHOST.get(), world);
     }
 
     @Override

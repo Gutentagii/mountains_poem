@@ -34,10 +34,6 @@ public class PlagueBallEntity extends AbstractArrow implements ItemSupplier {
         super(type, world);
     }
 
-    public PlagueBallEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.PLAGUE_BALL.get(), world);
-    }
-
     public PlagueBallEntity(EntityType<? extends PlagueBallEntity> type, double x, double y, double z, Level world) {
         super(type, x, y, z, world);
     }

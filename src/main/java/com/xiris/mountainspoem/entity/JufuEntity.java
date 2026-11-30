@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -49,17 +48,12 @@ public class JufuEntity extends Animal implements RangedAttackMob, GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(JufuEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public JufuEntity(EntityType<JufuEntity> type, Level world) {
         super(type, world);
         this.xpReward = 3;
         this.setNoAi(false);
-    }
-
-    public JufuEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.JUFU.get(), world);
     }
 
     @Override

@@ -58,7 +58,6 @@ public class GuEagleEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GuEagleEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public GuEagleEntity(EntityType<GuEagleEntity> type, Level world) {
@@ -66,10 +65,6 @@ public class GuEagleEntity extends Animal implements GeoEntity {
         this.xpReward = 0;
         this.setNoAi(false);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public GuEagleEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.GU_EAGLE.get(), world);
     }
 
     @Override

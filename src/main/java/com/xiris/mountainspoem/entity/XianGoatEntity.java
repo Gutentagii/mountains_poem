@@ -56,17 +56,12 @@ public class XianGoatEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(XianGoatEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public XianGoatEntity(EntityType<XianGoatEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public XianGoatEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.XIAN_GOAT.get(), world);
     }
 
     @Override

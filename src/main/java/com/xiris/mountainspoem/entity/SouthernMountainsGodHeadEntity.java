@@ -49,7 +49,6 @@ public class SouthernMountainsGodHeadEntity extends Monster implements GeoEntity
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SouthernMountainsGodHeadEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public SouthernMountainsGodHeadEntity(EntityType<SouthernMountainsGodHeadEntity> type, Level world) {
@@ -58,10 +57,6 @@ public class SouthernMountainsGodHeadEntity extends Monster implements GeoEntity
         this.setNoAi(false);
         this.setMaxUpStep(0.6f);
         this.moveControl = new FlyingMoveControl(this, 10, true);
-    }
-
-    public SouthernMountainsGodHeadEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.SOUTHERN_MOUNTAINS_GOD_HEAD.get(), world);
     }
 
     @Override

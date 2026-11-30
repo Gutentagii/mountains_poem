@@ -61,7 +61,6 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BoshiGoatEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
     private int atime = 0;
 
@@ -69,10 +68,6 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public BoshiGoatEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.BOYI_GOAT.get(), world);
     }
 
     @Override

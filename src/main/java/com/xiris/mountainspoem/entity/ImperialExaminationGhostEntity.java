@@ -42,17 +42,12 @@ public class ImperialExaminationGhostEntity extends Monster implements GeoEntity
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ImperialExaminationGhostEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
 
     public ImperialExaminationGhostEntity(EntityType<ImperialExaminationGhostEntity> type, Level world) {
         super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-    }
-
-    public ImperialExaminationGhostEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MPEntities.IMPERIAL_EXAMINATION_GHOST.get(), world);
     }
 
     @Override
