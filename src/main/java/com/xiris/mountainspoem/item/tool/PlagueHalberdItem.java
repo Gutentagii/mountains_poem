@@ -2,6 +2,7 @@ package com.xiris.mountainspoem.item.tool;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
@@ -9,6 +10,7 @@ import com.xiris.mountainspoem.registry.MPParticleTypes;
 import com.xiris.mountainspoem.registry.MPSounds;
 import com.xiris.mountainspoem.render.item.PlagueHalberdItemRenderer;
 import com.xiris.mountainspoem.util.EntityUtils;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -19,6 +21,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -51,7 +55,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
     }
 
     @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+    public void initializeClient(@NotNull Consumer<IClientItemExtensions> consumer) {
         super.initializeClient(consumer);
         consumer.accept(new IClientItemExtensions() {
             private final BlockEntityWithoutLevelRenderer renderer = new PlagueHalberdItemRenderer();
@@ -59,6 +63,17 @@ public class PlagueHalberdItem extends Item implements GeoItem {
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 return this.renderer;
+            }
+
+            /**
+             * 固定第一人称姿势：跳过原版的手持物位移（装备抬起插值与挥击摆动），
+             * 只保留与原版 equipProcess = 0 时相同的基础位移，动作全部交给 GeckoLib 动画。
+             */
+            @Override
+            public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm, ItemStack itemInHand,
+                                                   float partialTick, float equipProcess, float swingProcess) {
+                poseStack.translate((arm == HumanoidArm.RIGHT ? 1.0F : -1.0F) * 0.56F, -0.52F, -0.72F);
+                return true;
             }
         });
     }
@@ -112,8 +127,8 @@ public class PlagueHalberdItem extends Item implements GeoItem {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack itemstack) {
-        return UseAnim.SPEAR;
+    public @NotNull UseAnim getUseAnimation(@NotNull ItemStack itemstack) {
+        return UseAnim.NONE;
     }
 
     @Override
@@ -132,7 +147,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
     }
 
     @Override
-    public boolean isRepairable(ItemStack itemstack) {
+    public boolean isRepairable(@NotNull ItemStack itemstack) {
         return false;
     }
 
@@ -142,7 +157,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
+    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(@NotNull EquipmentSlot equipmentSlot) {
         if (equipmentSlot == EquipmentSlot.MAINHAND) {
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
             builder.putAll(super.getDefaultAttributeModifiers(equipmentSlot));
@@ -154,7 +169,7 @@ public class PlagueHalberdItem extends Item implements GeoItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level world, @NotNull Player entity, @NotNull InteractionHand hand) {
         InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
         ItemStack itemstack = ar.getObject();
         double x = entity.getX();
