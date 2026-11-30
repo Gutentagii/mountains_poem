@@ -44,8 +44,7 @@ public class BronzeDevourerEntityRemovalWaxProcedure {
             if (entity.getPersistentData().getBoolean("Weathered")) {
                 entity.getPersistentData().putBoolean("Weathered", false);
                 entity.getPersistentData().putBoolean("Exposed", true);
-            }
-            else if (entity.getPersistentData().getBoolean("Exposed")) {
+            } else if (entity.getPersistentData().getBoolean("Exposed")) {
                 entity.getPersistentData().putBoolean("Exposed", false);
             }
             player.getMainHandItem().hurtAndBreak(1, player, (p) -> {

@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -18,27 +17,27 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class KnowledgeBambooSlipsItem extends Item {
-	public KnowledgeBambooSlipsItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
-	}
+    public KnowledgeBambooSlipsItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, world, list, flag);
-		list.add(Component.translatable("item.mountains_poem.item.decsr.knowledge"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, world, list, flag);
+        list.add(Component.translatable("item.mountains_poem.item.decsr.knowledge"));
+    }
 
-	@Override
-	public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
-		boolean retval = super.onEntitySwing(itemstack, entity);
+    @Override
+    public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
+        boolean retval = super.onEntitySwing(itemstack, entity);
         if ((Entity) entity instanceof ServerPlayer _player) {
-            Advancement _adv = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ancient_knowledges"));
+            Advancement _adv = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ancient_knowledges"));
             AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
             if (!_ap.isDone())
                 for (String criteria : _ap.getRemainingCriteria())
-                _player.getAdvancements().award(_adv, criteria);
+                    _player.getAdvancements().award(_adv, criteria);
         }
         itemstack.shrink(1);
         return retval;
-	}
+    }
 }

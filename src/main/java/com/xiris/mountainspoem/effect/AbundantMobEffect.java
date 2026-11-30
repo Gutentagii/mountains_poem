@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import net.minecraft.world.effect.MobEffect;

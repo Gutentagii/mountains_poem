@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import net.minecraft.world.effect.MobEffectInstance;
@@ -11,43 +10,43 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
 public class ZhuyuGrassJuiceItem extends Item {
-	public ZhuyuGrassJuiceItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(8f).alwaysEat().build()));
-	}
+    public ZhuyuGrassJuiceItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(4).saturationMod(8f).alwaysEat().build()));
+    }
 
-	@Override
-	public UseAnim getUseAnimation(ItemStack itemstack) {
-		return UseAnim.DRINK;
-	}
+    @Override
+    public UseAnim getUseAnimation(ItemStack itemstack) {
+        return UseAnim.DRINK;
+    }
 
-	@Override
-	public boolean hasCraftingRemainingItem() {
-		return true;
-	}
+    @Override
+    public boolean hasCraftingRemainingItem() {
+        return true;
+    }
 
-	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
-		return new ItemStack(Items.GLASS_BOTTLE);
-	}
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
+        return new ItemStack(Items.GLASS_BOTTLE);
+    }
 
-	@Override
-	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-		ItemStack retval = new ItemStack(Items.GLASS_BOTTLE);
-		super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+        ItemStack retval = new ItemStack(Items.GLASS_BOTTLE);
+        super.finishUsingItem(itemstack, world, entity);
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             _entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 1200, 3));
         if (itemstack.isEmpty()) {
-			return retval;
-		} else {
+            return retval;
+        } else {
             Player player = (Player) entity;
             if (!player.getAbilities().instabuild) {
-				if (!player.getInventory().add(retval))
-					player.drop(retval, false);
-			}
-			return itemstack;
-		}
-	}
+                if (!player.getInventory().add(retval))
+                    player.drop(retval, false);
+            }
+            return itemstack;
+        }
+    }
 }

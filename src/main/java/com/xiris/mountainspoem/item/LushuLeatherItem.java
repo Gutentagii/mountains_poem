@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -27,15 +26,15 @@ import net.minecraft.world.level.LevelAccessor;
 import java.util.List;
 
 public class LushuLeatherItem extends Item {
-	public LushuLeatherItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
-	}
+    public LushuLeatherItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, world, list, flag);
-		list.add(Component.translatable("item.mountains_poem.item.decsr.lushu_leather"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, world, list, flag);
+        list.add(Component.translatable("item.mountains_poem.item.decsr.lushu_leather"));
+    }
 
     @Override
     public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
@@ -83,8 +82,7 @@ public class LushuLeatherItem extends Item {
                         }
                     }
                 }
-            }
-            else {
+            } else {
                 world.addParticle(ParticleTypes.HEART, x, y, z, 0, 2, 0);
             }
         }
@@ -92,10 +90,10 @@ public class LushuLeatherItem extends Item {
         return retval;
     }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
             if (itemstack.getMaxDamage() < itemstack.getDamageValue())
                 itemstack.shrink(1);
         }

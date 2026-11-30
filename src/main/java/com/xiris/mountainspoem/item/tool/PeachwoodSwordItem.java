@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -22,54 +21,60 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class PeachwoodSwordItem extends SwordItem {
-	public PeachwoodSwordItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 63;
-			}
+    public PeachwoodSwordItem() {
+        super(new Tier() {
+            @Override
+            public int getUses() {
+                return 63;
+            }
 
-			public float getSpeed() {
-				return 4f;
-			}
+            @Override
+            public float getSpeed() {
+                return 4f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 4f;
-			}
+            @Override
+            public float getAttackDamageBonus() {
+                return 4f;
+            }
 
-			public int getLevel() {
-				return 1;
-			}
+            @Override
+            public int getLevel() {
+                return 1;
+            }
 
-			public int getEnchantmentValue() {
-				return 2;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 2;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModBlocks.PEACH_BLOSSOM_PLANKS.get()));
-			}
-		}, 3, -2.2f, new Item.Properties());
-	}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModBlocks.PEACH_BLOSSOM_PLANKS.get()));
+            }
+        }, 3, -2.2f, new Item.Properties());
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		LevelAccessor world = entity.level();
-		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ghost"))))
-			if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-				_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
-				_entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 2));
-			}
-		if (entity instanceof BronzeDevourerEntity) {
-			if (!entity.level().isClientSide()) entity.discard();
-			world.setBlock(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), MountainsPoemModBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get().defaultBlockState(), 3);
-		}
-		return retval;
-	}
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+        LevelAccessor world = entity.level();
+        if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ghost"))))
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
+                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 1));
+                _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300, 2));
+            }
+        if (entity instanceof BronzeDevourerEntity) {
+            if (!entity.level().isClientSide()) entity.discard();
+            world.setBlock(BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), MountainsPoemModBlocks.SPOOKY_BRONZE_DEVOURER_STATUE.get().defaultBlockState(), 3);
+        }
+        return retval;
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"peachwood_sword")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "peachwood_sword")});
     }
 }

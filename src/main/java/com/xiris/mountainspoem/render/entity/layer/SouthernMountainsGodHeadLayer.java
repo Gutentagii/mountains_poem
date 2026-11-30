@@ -13,15 +13,15 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class SouthernMountainsGodHeadLayer extends GeoRenderLayer<SouthernMountainsGodHeadEntity> {
-	private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/south_god_head_layer.png");
+    private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/south_god_head_layer.png");
 
-	public SouthernMountainsGodHeadLayer(GeoRenderer<SouthernMountainsGodHeadEntity> entityRenderer) {
-		super(entityRenderer);
-	}
+    public SouthernMountainsGodHeadLayer(GeoRenderer<SouthernMountainsGodHeadEntity> entityRenderer) {
+        super(entityRenderer);
+    }
 
-	@Override
-	public void render(PoseStack poseStack, SouthernMountainsGodHeadEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-		RenderType glowRenderType = RenderType.eyes(LAYER);
+    @Override
+    public void render(PoseStack poseStack, SouthernMountainsGodHeadEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
+        RenderType glowRenderType = RenderType.eyes(LAYER);
         this.getRenderer().reRender(this.getDefaultBakedModel(animatable), poseStack, bufferSource, animatable, glowRenderType, bufferSource.getBuffer(glowRenderType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
-	}
+    }
 }

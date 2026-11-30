@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.entity.XuanTortoiseEntity;
@@ -11,22 +10,22 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 
 public class NocturnalJourneymanMobEffect extends MobEffect {
-	public NocturnalJourneymanMobEffect() {
-		super(MobEffectCategory.BENEFICIAL, -1257);
-	}
+    public NocturnalJourneymanMobEffect() {
+        super(MobEffectCategory.BENEFICIAL, -1257);
+    }
 
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-			_entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 2, false, false));
-			_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 2, false, false));
-			_entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 2, false, false));
-		}
-	}
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
+        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
+            _entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60, 2, false, false));
+            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 2, false, false));
+            _entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 2, false, false));
+        }
+    }
 
-	@Override
-	public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		super.removeAttributeModifiers(entity, attributeMap, amplifier);
+    @Override
+    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+        super.removeAttributeModifiers(entity, attributeMap, amplifier);
         entity.level();
         if (entity instanceof XuanTortoiseEntity) {
             if (!entity.level().isClientSide())
@@ -34,8 +33,8 @@ public class NocturnalJourneymanMobEffect extends MobEffect {
         }
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

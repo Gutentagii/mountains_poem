@@ -13,15 +13,15 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class SoulShardLayer extends GeoRenderLayer<SoulShardEntity> {
-	private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/soul_shard_layer.png");
+    private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/soul_shard_layer.png");
 
-	public SoulShardLayer(GeoRenderer<SoulShardEntity> entityRenderer) {
-		super(entityRenderer);
-	}
+    public SoulShardLayer(GeoRenderer<SoulShardEntity> entityRenderer) {
+        super(entityRenderer);
+    }
 
-	@Override
-	public void render(PoseStack poseStack, SoulShardEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-		RenderType glowRenderType = RenderType.eyes(LAYER);
+    @Override
+    public void render(PoseStack poseStack, SoulShardEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
+        RenderType glowRenderType = RenderType.eyes(LAYER);
         this.getRenderer().reRender(this.getDefaultBakedModel(animatable), poseStack, bufferSource, animatable, glowRenderType, bufferSource.getBuffer(glowRenderType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
-	}
+    }
 }

@@ -1,10 +1,8 @@
-
 package com.xiris.mountainspoem.item.armor;
 
 import com.google.common.collect.Iterables;
-import com.xiris.mountainspoem.render.model.armor.ModelAo_yin_fur_coat;
-import com.xiris.mountainspoem.render.model.armor.ModelWhite_fox_coat;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.render.model.armor.ModelWhite_fox_coat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -15,7 +13,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -32,49 +29,49 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public abstract class WhiteArmorItem extends ArmorItem {
-	public WhiteArmorItem(ArmorItem.Type type, Item.Properties properties) {
-		super(new ArmorMaterial() {
-			@Override
-			public int getDurabilityForType(ArmorItem.Type type) {
-				return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 15;
-			}
+    public WhiteArmorItem(ArmorItem.Type type, Item.Properties properties) {
+        super(new ArmorMaterial() {
+            @Override
+            public int getDurabilityForType(ArmorItem.Type type) {
+                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 15;
+            }
 
-			@Override
-			public int getDefenseForType(ArmorItem.Type type) {
-				return new int[]{2, 6, 5, 2}[type.getSlot().getIndex()];
-			}
+            @Override
+            public int getDefenseForType(ArmorItem.Type type) {
+                return new int[]{2, 6, 5, 2}[type.getSlot().getIndex()];
+            }
 
-			@Override
-			public int getEnchantmentValue() {
-				return 9;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 9;
+            }
 
-			@Override
-			public SoundEvent getEquipSound() {
-				return SoundEvents.EMPTY;
-			}
+            @Override
+            public SoundEvent getEquipSound() {
+                return SoundEvents.EMPTY;
+            }
 
-			@Override
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.WHITE_FOX_FUR.get()));
-			}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.WHITE_FOX_FUR.get()));
+            }
 
-			@Override
-			public String getName() {
-				return "white_fox_coat";
-			}
+            @Override
+            public String getName() {
+                return "white_fox_coat";
+            }
 
-			@Override
-			public float getToughness() {
-				return 0f;
-			}
+            @Override
+            public float getToughness() {
+                return 0f;
+            }
 
-			@Override
-			public float getKnockbackResistance() {
-				return 0f;
-			}
-		}, type, properties);
-	}
+            @Override
+            public float getKnockbackResistance() {
+                return 0f;
+            }
+        }, type, properties);
+    }
 
     public static class Chestplate extends UnderIrontItem {
         public Chestplate() {

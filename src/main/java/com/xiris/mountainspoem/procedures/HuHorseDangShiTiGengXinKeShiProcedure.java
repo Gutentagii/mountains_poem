@@ -21,6 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
 
 import java.util.*;
 
@@ -31,7 +33,7 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
         if (world.isClientSide()) return;
 
         ItemStack armorItem = ItemStack.EMPTY;
-        var cap = entity.getCapability(ForgeCapabilities.ITEM_HANDLER);
+        LazyOptional<IItemHandler> cap = entity.getCapability(ForgeCapabilities.ITEM_HANDLER);
         if (cap.isPresent()) {
             armorItem = cap.resolve().get().getStackInSlot(0);
         }
@@ -81,8 +83,7 @@ public class HuHorseDangShiTiGengXinKeShiProcedure {
                 entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 4, false, false));
                 entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, false, false));
             }
-            case "water_horse", "water_horse_saddle" ->
-                    entity.removeEffect(MobEffects.DAMAGE_RESISTANCE);
+            case "water_horse", "water_horse_saddle" -> entity.removeEffect(MobEffects.DAMAGE_RESISTANCE);
         }
 
         boolean hasSaddleOrArmor = !entity.getTexture().equals("water_horse");

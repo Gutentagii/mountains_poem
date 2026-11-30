@@ -1,17 +1,16 @@
-
 package com.xiris.mountainspoem.compat.jei;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.recipe.*;
-import com.xiris.mountainspoem.compat.jei.*;
+import com.xiris.mountainspoem.recipe.DippingSauceRecipe;
+import com.xiris.mountainspoem.recipe.DryingBoardCraftingRecipe;
+import com.xiris.mountainspoem.recipe.PapermakingBoardCraftingRecipe;
+import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import com.xiris.mountainspoem.recipe.*;
-import com.xiris.mountainspoem.compat.jei.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -19,17 +18,16 @@ import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.List;
 import java.util.Objects;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
 
 @JeiPlugin
 public class MountainsPoemModJeiPlugin implements IModPlugin {
-    public static final RecipeType<DippingSauceRecipe> DippingSauce_Type = new mezz.jei.api.recipe.RecipeType<>(DippingSauceRecipeCategory.UID, DippingSauceRecipe.class);
-    public static final RecipeType<PapermakingBoardCraftingRecipe> PapermakingBoardCrafting_Type = new mezz.jei.api.recipe.RecipeType<>(PapermakingBoardCraftingRecipeCategory.UID, PapermakingBoardCraftingRecipe.class);
-    public static final RecipeType<DryingBoardCraftingRecipe> DryingBoardCrafting_Type = new mezz.jei.api.recipe.RecipeType<>(DryingBoardCraftingRecipeCategory.UID, DryingBoardCraftingRecipe.class);
+    public static final RecipeType<DippingSauceRecipe> DippingSauce_Type = new RecipeType<>(DippingSauceRecipeCategory.UID, DippingSauceRecipe.class);
+    public static final RecipeType<PapermakingBoardCraftingRecipe> PapermakingBoardCrafting_Type = new RecipeType<>(PapermakingBoardCraftingRecipeCategory.UID, PapermakingBoardCraftingRecipe.class);
+    public static final RecipeType<DryingBoardCraftingRecipe> DryingBoardCrafting_Type = new RecipeType<>(DryingBoardCraftingRecipeCategory.UID, DryingBoardCraftingRecipe.class);
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"jei_plugin");
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "jei_plugin");
     }
 
     @Override

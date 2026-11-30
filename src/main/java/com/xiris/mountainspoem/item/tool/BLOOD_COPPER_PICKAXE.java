@@ -22,26 +22,32 @@ import java.util.List;
 public class BLOOD_COPPER_PICKAXE extends PickaxeItem {
     public BLOOD_COPPER_PICKAXE() {
         super(new Tier() {
+            @Override
             public int getUses() {
                 return 3044;
             }
 
+            @Override
             public float getSpeed() {
                 return 10f;
             }
 
+            @Override
             public float getAttackDamageBonus() {
                 return 5f;
             }
 
+            @Override
             public int getLevel() {
                 return 5;
             }
 
+            @Override
             public int getEnchantmentValue() {
                 return 20;
             }
 
+            @Override
             public Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }

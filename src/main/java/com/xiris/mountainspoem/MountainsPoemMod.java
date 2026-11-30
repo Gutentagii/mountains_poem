@@ -2,8 +2,8 @@ package com.xiris.mountainspoem;
 
 import com.xiris.mountainspoem.event.handler.ServerEvents;
 import com.xiris.mountainspoem.registry.*;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -16,7 +16,7 @@ public class MountainsPoemMod {
     public static final String MOD_ID = "mountains_poem";
 
     public MountainsPoemMod(FMLJavaModLoadingContext context) {
-        var bus = context.getModEventBus();
+        IEventBus bus = context.getModEventBus();
         MountainsPoemModEntities.REGISTRY.register(bus);
         MountainsPoemModItems.REGISTRY.register(bus);
         MountainsPoemModSounds.REGISTRY.register(bus);

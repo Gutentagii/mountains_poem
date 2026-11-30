@@ -55,7 +55,7 @@ public class BottleOfSoulShardsItem extends Item {
     public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer player) {
-            player.awardRecipesByKey(new ResourceLocation[] {
+            player.awardRecipesByKey(new ResourceLocation[]{
                     ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "dead_pendant")
             });
         }

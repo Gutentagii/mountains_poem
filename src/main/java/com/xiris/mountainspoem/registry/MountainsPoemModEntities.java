@@ -1,6 +1,5 @@
 package com.xiris.mountainspoem.registry;
 
-import com.xiris.mountainspoem.entity.*;
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.*;
 import net.minecraft.core.registries.Registries;

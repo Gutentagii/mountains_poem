@@ -3,11 +3,10 @@ package com.xiris.mountainspoem.event.handler;
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.item.block.TheUnderPortalBlock;
 import com.xiris.mountainspoem.registry.*;
-import com.xiris.mountainspoem.util.BlockStateUtil;
 import com.xiris.mountainspoem.screen.menu.ZunBottlesMenu;
+import com.xiris.mountainspoem.util.BlockStateUtil;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -62,17 +61,24 @@ public class ServerEvents {
 
     private static Block HaveBlock(Block original) {
         if (original == MountainsPoemModBlocks.JIANG_LOG.get()) return MountainsPoemModBlocks.STRIPPED_JIANG_LOG.get();
-        if (original == MountainsPoemModBlocks.JIANG_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_JIANG_WOOD.get();
+        if (original == MountainsPoemModBlocks.JIANG_WOOD.get())
+            return MountainsPoemModBlocks.STRIPPED_JIANG_WOOD.get();
         if (original == MountainsPoemModBlocks.YAN_LOG.get()) return MountainsPoemModBlocks.STRIPPED_YAN_LOG.get();
         if (original == MountainsPoemModBlocks.YAN_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_YAN_WOOD.get();
-        if (original == MountainsPoemModBlocks.HUANG_GUAN_LOG.get()) return MountainsPoemModBlocks.STRIPPED_HUANG_GUAN_LOG.get();
-        if (original == MountainsPoemModBlocks.HUANG_GUAN_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_HUANG_GUAN_WOOD.get();
-        if (original == MountainsPoemModBlocks.SHATANG_LOG.get()) return MountainsPoemModBlocks.STRIPPED_SHATANG_LOG.get();
-        if (original == MountainsPoemModBlocks.SHATANG_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_SHA_TANG_WOOD.get();
+        if (original == MountainsPoemModBlocks.HUANG_GUAN_LOG.get())
+            return MountainsPoemModBlocks.STRIPPED_HUANG_GUAN_LOG.get();
+        if (original == MountainsPoemModBlocks.HUANG_GUAN_WOOD.get())
+            return MountainsPoemModBlocks.STRIPPED_HUANG_GUAN_WOOD.get();
+        if (original == MountainsPoemModBlocks.SHATANG_LOG.get())
+            return MountainsPoemModBlocks.STRIPPED_SHATANG_LOG.get();
+        if (original == MountainsPoemModBlocks.SHATANG_WOOD.get())
+            return MountainsPoemModBlocks.STRIPPED_SHA_TANG_WOOD.get();
         if (original == MountainsPoemModBlocks.PAN_LOG.get()) return MountainsPoemModBlocks.STRIPPED_PAN_LOG.get();
         if (original == MountainsPoemModBlocks.PAN_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_PAN_WOOD.get();
-        if (original == MountainsPoemModBlocks.PEACH_BLOSSOM_LOG.get()) return MountainsPoemModBlocks.STRIPPED_PEACH_BLOSSOM_LOG.get();
-        if (original == MountainsPoemModBlocks.PEACH_BLOSSOM_WOOD.get()) return MountainsPoemModBlocks.STRIPPED_PEACH_BLOSSOM_WOOD.get();
+        if (original == MountainsPoemModBlocks.PEACH_BLOSSOM_LOG.get())
+            return MountainsPoemModBlocks.STRIPPED_PEACH_BLOSSOM_LOG.get();
+        if (original == MountainsPoemModBlocks.PEACH_BLOSSOM_WOOD.get())
+            return MountainsPoemModBlocks.STRIPPED_PEACH_BLOSSOM_WOOD.get();
         return null;
     }
 
@@ -219,6 +225,7 @@ public class ServerEvents {
                 public Component getDisplayName() {
                     return Component.literal("ZunBottles");
                 }
+
                 @Override
                 public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
                     return new ZunBottlesMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(pos));

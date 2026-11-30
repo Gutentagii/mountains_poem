@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import net.minecraft.advancements.Advancement;
@@ -16,27 +15,27 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class UnderFlowerMooncakeItem extends Item {
-	public UnderFlowerMooncakeItem() {
-		super(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(8).saturationMod(1.5f).alwaysEat().build()));
-	}
+    public UnderFlowerMooncakeItem() {
+        super(new Item.Properties().stacksTo(16).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(8).saturationMod(1.5f).alwaysEat().build()));
+    }
 
-	@Override
-	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+        ItemStack retval = super.finishUsingItem(itemstack, world, entity);
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
             _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 360, 2));
             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 480, 2));
             _entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 480, 0));
         }
         return retval;
-	}
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer player) {
             player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath("mountains_poem", "baked_under_flower_mooncake_recipe_2")});
             player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath("mountains_poem", "item_mooncake_crust")});

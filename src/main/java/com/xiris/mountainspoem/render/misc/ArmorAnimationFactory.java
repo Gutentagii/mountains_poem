@@ -1,7 +1,6 @@
 package com.xiris.mountainspoem.render.misc;
 
 import com.xiris.mountainspoem.item.armor.*;
-import com.xiris.mountainspoem.item.armor.*;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

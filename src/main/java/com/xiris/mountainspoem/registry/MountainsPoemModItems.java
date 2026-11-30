@@ -4,32 +4,22 @@
  */
 package com.xiris.mountainspoem.registry;
 
-import com.xiris.mountainspoem.entity.BronzeDevourerEntity;
+import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.item.*;
 import com.xiris.mountainspoem.item.armor.*;
 import com.xiris.mountainspoem.item.tool.*;
-//import dev.architectury.core.item.ArchitecturySpawnEggItem;
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
-import com.xiris.mountainspoem.MountainsPoemMod;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -599,7 +589,7 @@ public class MountainsPoemModItems {
     public static final RegistryObject<Item> PEACHWOOD_SWORD = REGISTRY.register("peachwood_sword", PeachwoodSwordItem::new);
     public static final RegistryObject<Item> MOONCAKE_HONEY = REGISTRY.register("mooncake_honey", MooncakeHoneyItem::new);
     public static final RegistryObject<Item> UNBAKED_MOONCAKE_HONEY = REGISTRY.register("unbaked_mooncake_honey", UnbakedMooncakeHoneyItem::new);
-    
+
     public static final RegistryObject<Item> COLD_CRIMSON_FUNGUS_SALAD = REGISTRY.register("cold_crimson_fungus_salad", ColdCrimsonFungusSaladItem::new);
     public static final RegistryObject<Item> ANCIENT_FIVE_NUTS_MOONCAKE = REGISTRY.register("ancient_five_nuts_mooncake", AncientFiveNutsMooncakeItem::new);
     public static final RegistryObject<Item> UNBAKED_ANCIENT_FIVE_NUTS_MOONCAKE = REGISTRY.register("unbaked_ancient_five_nuts_mooncake", BakedAncientFiveNutsMooncakeItem::new);
@@ -617,7 +607,7 @@ public class MountainsPoemModItems {
     public static final RegistryObject<Item> BLOODTHIRSTY_CHRYSANTHEMUM = block(MountainsPoemModBlocks.BLOODTHIRSTY_CHRYSANTHEMUM);
     public static final RegistryObject<Item> BRONZE_JUG = block(MountainsPoemModBlocks.BRONZE_JUG);
     public static final RegistryObject<Item> BRONZE_XUAN = block(MountainsPoemModBlocks.BRONZE_XUAN);
-    
+
     public static final RegistryObject<Item> THE_NINTH_CENTRAL_MOUNTAIN_JADE_PENDANT = REGISTRY.register("the_ninth_central_mountain_jade_pendant", TheNinthCentralMountainJadePendantItem::new);
     public static final RegistryObject<Item> LEI_TOTEM_SCROLLS = REGISTRY.register("lei_totem_scrolls", LeiTotemScrollsItem::new);
     public static final RegistryObject<Item> COPPER_ZUN_BOTTLE_LEI = block(MountainsPoemModBlocks.COPPER_ZUN_BOTTLE_LEI);
@@ -646,8 +636,8 @@ public class MountainsPoemModItems {
     public static final RegistryObject<Item> GOLDEN_XUN_LEAVES_BERRIES = REGISTRY.register("golden_xun_leaves_berries", GoldenXunLeavesBerriesItem::new);
     public static final RegistryObject<Item> GOLDEN_YAN_FRUIT = REGISTRY.register("golden_yan_fruit", GoldenYanFruitItem::new);
     public static final RegistryObject<Item> BAKED_RONG_GRASS_TUBER = REGISTRY.register("baked_rong_grass_tuber", () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(7).saturationMod(0.8f).build())));
-    
-    
+
+
     public static final RegistryObject<Item> FRUITFUL_SHATANG_LEAVES = block(MountainsPoemModBlocks.FRUITFUL_SHATANG_LEAVES);
     public static final RegistryObject<Item> THROWER_ARMOR_TRIM_SMITHING_TEMPLATE = REGISTRY.register("thrower_armor_trim_smithing_template", ThrowerArmorTrimSmithingTemplateItem::new);
     public static final RegistryObject<Item> GOLDEN_SHATANG_FRUIT = REGISTRY.register("golden_shatang_fruit", GoldenShatangFruitItem::new);

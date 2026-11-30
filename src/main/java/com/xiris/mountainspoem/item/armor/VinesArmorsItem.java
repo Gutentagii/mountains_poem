@@ -1,8 +1,7 @@
-
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.render.item.armor.VinesArmorsArmorRenderer;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.render.item.armor.VinesArmorsArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -36,139 +35,139 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class VinesArmorsItem extends ArmorItem implements GeoItem {
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	public String animationprocedure = "empty";
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    public String animationprocedure = "empty";
 
-	public VinesArmorsItem(ArmorItem.Type type, Item.Properties properties) {
-		super(new ArmorMaterial() {
-			@Override
-			public int getDurabilityForType(ArmorItem.Type type) {
-				return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 27;
-			}
+    public VinesArmorsItem(ArmorItem.Type type, Item.Properties properties) {
+        super(new ArmorMaterial() {
+            @Override
+            public int getDurabilityForType(ArmorItem.Type type) {
+                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 27;
+            }
 
-			@Override
-			public int getDefenseForType(ArmorItem.Type type) {
-				return new int[]{3, 6, 7, 3}[type.getSlot().getIndex()];
-			}
+            @Override
+            public int getDefenseForType(ArmorItem.Type type) {
+                return new int[]{3, 6, 7, 3}[type.getSlot().getIndex()];
+            }
 
-			@Override
-			public int getEnchantmentValue() {
-				return 9;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 9;
+            }
 
-			@Override
-			public SoundEvent getEquipSound() {
-				return SoundEvents.EMPTY;
-			}
+            @Override
+            public SoundEvent getEquipSound() {
+                return SoundEvents.EMPTY;
+            }
 
-			@Override
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.DIP_OIL_VINES_PLATE.get()));
-			}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.DIP_OIL_VINES_PLATE.get()));
+            }
 
-			@Override
-			public String getName() {
-				return "vines_armors";
-			}
+            @Override
+            public String getName() {
+                return "vines_armors";
+            }
 
-			@Override
-			public float getToughness() {
-				return 0.2f;
-			}
+            @Override
+            public float getToughness() {
+                return 0.2f;
+            }
 
-			@Override
-			public float getKnockbackResistance() {
-				return 0.1f;
-			}
-		}, type, properties);
-	}
+            @Override
+            public float getKnockbackResistance() {
+                return 0.1f;
+            }
+        }, type, properties);
+    }
 
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		consumer.accept(new IClientItemExtensions() {
-			private GeoArmorRenderer<?> renderer;
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            private GeoArmorRenderer<?> renderer;
 
-			@Override
-			public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-				if (this.renderer == null)
-					this.renderer = new VinesArmorsArmorRenderer();
-				this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
-				return this.renderer;
-			}
-		});
-	}
+            @Override
+            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                if (this.renderer == null)
+                    this.renderer = new VinesArmorsArmorRenderer();
+                this.renderer.prepForRender(livingEntity, itemStack, equipmentSlot, original);
+                return this.renderer;
+            }
+        });
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, world, list, flag);
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level world, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, world, list, flag);
+    }
 
-	@Override
-	public void onArmorTick(ItemStack itemstack, Level world, Player entity) {
-		if (itemstack.getItem() instanceof VinesArmorsItem armor && armor.getType() == ArmorItem.Type.HELMET) {
-            ((Entity) entity).setMaxUpStep((float) 0.7);
+    @Override
+    public void onArmorTick(ItemStack itemstack, Level world, Player entity) {
+        if (itemstack.getItem() instanceof VinesArmorsItem armor && armor.getType() == ArmorItem.Type.HELMET) {
+            entity.setMaxUpStep((float) 0.7);
             if ((Entity) entity instanceof LivingEntity living)
-                if (((Entity) entity).isOnFire() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_PROTECTION, living.getItemBySlot(EquipmentSlot.CHEST)) == 0) {
+                if (entity.isOnFire() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_PROTECTION, living.getItemBySlot(EquipmentSlot.CHEST)) == 0) {
                     ItemStack stack = living.getItemBySlot(EquipmentSlot.CHEST);
                     if (stack.hurt(4, RandomSource.create(), null)) {
                         stack.shrink(1);
                         stack.setDamageValue(0);
                     }
-                    ((Entity) entity).makeStuckInBlock(Blocks.AIR.defaultBlockState(), new Vec3(0.25, 0.05, 0.25));
-                    ((Entity) entity).setSecondsOnFire(0);
+                    entity.makeStuckInBlock(Blocks.AIR.defaultBlockState(), new Vec3(0.25, 0.05, 0.25));
+                    entity.setSecondsOnFire(0);
                 }
         }
-		if (itemstack.getItem() instanceof VinesArmorsItem armor && armor.getType() == ArmorItem.Type.CHESTPLATE) {
-            ((Entity) entity).setMaxUpStep((float) 0.7);
+        if (itemstack.getItem() instanceof VinesArmorsItem armor && armor.getType() == ArmorItem.Type.CHESTPLATE) {
+            entity.setMaxUpStep((float) 0.7);
             if ((Entity) entity instanceof LivingEntity living)
-                if (((Entity) entity).isOnFire() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_PROTECTION, living.getItemBySlot(EquipmentSlot.CHEST)) == 0) {
+                if (entity.isOnFire() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_PROTECTION, living.getItemBySlot(EquipmentSlot.CHEST)) == 0) {
                     ItemStack stack = living.getItemBySlot(EquipmentSlot.CHEST);
                     if (stack.hurt(4, RandomSource.create(), null)) {
                         stack.shrink(1);
                         stack.setDamageValue(0);
                     }
-                    ((Entity) entity).makeStuckInBlock(Blocks.AIR.defaultBlockState(), new Vec3(0.25, 0.05, 0.25));
-                    ((Entity) entity).setSecondsOnFire(0);
+                    entity.makeStuckInBlock(Blocks.AIR.defaultBlockState(), new Vec3(0.25, 0.05, 0.25));
+                    entity.setSecondsOnFire(0);
                 }
         }
-	}
+    }
 
-	private PlayState predicate(AnimationState event) {
-		if (this.animationprocedure.equals("empty")) {
-			event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));
-			Entity entity = (Entity) event.getData(DataTickets.ENTITY);
-			if (entity instanceof ArmorStand) {
-				return PlayState.CONTINUE;
-			}
-			return PlayState.CONTINUE;
-		}
-		return PlayState.STOP;
-	}
+    private PlayState predicate(AnimationState event) {
+        if (this.animationprocedure.equals("empty")) {
+            event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));
+            Entity entity = (Entity) event.getData(DataTickets.ENTITY);
+            if (entity instanceof ArmorStand) {
+                return PlayState.CONTINUE;
+            }
+            return PlayState.CONTINUE;
+        }
+        return PlayState.STOP;
+    }
 
-	private PlayState procedurePredicate(AnimationState event) {
-		if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-			event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-			if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-				this.animationprocedure = "empty";
-				event.getController().forceAnimationReset();
-			}
-			Entity entity = (Entity) event.getData(DataTickets.ENTITY);
-			if (entity instanceof ArmorStand) {
-				return PlayState.CONTINUE;
-			}
-			return PlayState.CONTINUE;
-		}
-		return PlayState.CONTINUE;
-	}
+    private PlayState procedurePredicate(AnimationState event) {
+        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
+            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
+            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
+                this.animationprocedure = "empty";
+                event.getController().forceAnimationReset();
+            }
+            Entity entity = (Entity) event.getData(DataTickets.ENTITY);
+            if (entity instanceof ArmorStand) {
+                return PlayState.CONTINUE;
+            }
+            return PlayState.CONTINUE;
+        }
+        return PlayState.CONTINUE;
+    }
 
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-		data.add(new AnimationController(this, "controller", 5, this::predicate));
-		data.add(new AnimationController(this, "procedureController", 5, this::procedurePredicate));
-	}
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
+        data.add(new AnimationController(this, "controller", 5, this::predicate));
+        data.add(new AnimationController(this, "procedureController", 5, this::procedurePredicate));
+    }
 
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
-	}
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
 }

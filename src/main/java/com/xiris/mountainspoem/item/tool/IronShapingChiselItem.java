@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -15,26 +14,32 @@ import net.minecraft.world.level.Level;
 public class IronShapingChiselItem extends ChiselItem {
     public IronShapingChiselItem() {
         super(new Tier() {
+            @Override
             public int getUses() {
                 return 360;
             }
 
+            @Override
             public float getSpeed() {
                 return 4f;
             }
 
+            @Override
             public float getAttackDamageBonus() {
                 return 0.5f;
             }
 
+            @Override
             public int getLevel() {
                 return 2;
             }
 
+            @Override
             public int getEnchantmentValue() {
                 return 14;
             }
 
+            @Override
             public Ingredient getRepairIngredient() {
                 return Ingredient.of(new ItemStack(Items.IRON_INGOT));
             }

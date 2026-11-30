@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -23,37 +22,43 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.LevelAccessor;
 
 public class CopperDaggerAxeItem extends SwordItem {
-	public CopperDaggerAxeItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 460;
-			}
+    public CopperDaggerAxeItem() {
+        super(new Tier() {
+            @Override
+            public int getUses() {
+                return 460;
+            }
 
-			public float getSpeed() {
-				return 4f;
-			}
+            @Override
+            public float getSpeed() {
+                return 4f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 4f;
-			}
+            @Override
+            public float getAttackDamageBonus() {
+                return 4f;
+            }
 
-			public int getLevel() {
-				return 1;
-			}
+            @Override
+            public int getLevel() {
+                return 1;
+            }
 
-			public int getEnchantmentValue() {
-				return 16;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 16;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "ingots/copper")));
-			}
-		}, 3, -3.2f, new Item.Properties());
-	}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "ingots/copper")));
+            }
+        }, 3, -3.2f, new Item.Properties());
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             if (Math.random() < 0.4) {
@@ -63,10 +68,10 @@ public class CopperDaggerAxeItem extends SwordItem {
                     _entity.addEffect(new MobEffectInstance(MobEffects.HARM, Mth.nextInt(RandomSource.create(), 1, 8), 0));
             }
         if (Math.random() < 0.3) {
-            ((Entity) entity).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), Mth.nextInt(RandomSource.create(), 2, 5));
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), Mth.nextInt(RandomSource.create(), 2, 5));
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.CRIT, entity.getX(), entity.getY(), entity.getZ(), 8, 1, 1, 1, 1);
         }
         return retval;
-	}
+    }
 }

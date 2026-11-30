@@ -63,7 +63,7 @@ public class ChiselItem extends AxeItem {
                     break;
                 }
             if (world instanceof Level _level)
-                ((Level) world).playSound(null, x, y, z, MountainsPoemModSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
+                _level.playSound(null, x, y, z, MountainsPoemModSounds.BRONZE_SHAPING.get(), SoundSource.NEUTRAL, 1, 1);
         }
         return InteractionResult.SUCCESS;
     }

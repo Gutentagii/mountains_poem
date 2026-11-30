@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.enchantment;
 
 import net.minecraft.world.damagesource.DamageSource;
@@ -7,12 +6,12 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 
 public class TightEnchantment extends Enchantment {
-	public TightEnchantment(EquipmentSlot... slots) {
-		super(Rarity.UNCOMMON, EnchantmentCategory.ARMOR_CHEST, slots);
-	}
+    public TightEnchantment(EquipmentSlot... slots) {
+        super(Rarity.UNCOMMON, EnchantmentCategory.ARMOR_CHEST, slots);
+    }
 
-	@Override
-	public int getDamageProtection(int level, DamageSource source) {
-		return level;
-	}
+    @Override
+    public int getDamageProtection(int level, DamageSource source) {
+        return level;
+    }
 }

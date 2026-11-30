@@ -1,11 +1,11 @@
 package com.xiris.mountainspoem.render.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.xiris.mountainspoem.render.model.Modelghost_cordage;
+import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.GhostCordageEntity;
+import com.xiris.mountainspoem.render.model.Modelghost_cordage;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class GhostCordageRenderer extends EntityRenderer<GhostCordageEntity> {
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"textures/entities/ghost_cordage.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/ghost_cordage.png");
     private final Modelghost_cordage model;
 
     public GhostCordageRenderer(EntityRendererProvider.Context context) {

@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -18,37 +17,43 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class GoldenRingHeadKnifeItem extends SwordItem {
-	public GoldenRingHeadKnifeItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 100;
-			}
+    public GoldenRingHeadKnifeItem() {
+        super(new Tier() {
+            @Override
+            public int getUses() {
+                return 100;
+            }
 
-			public float getSpeed() {
-				return 4f;
-			}
+            @Override
+            public float getSpeed() {
+                return 4f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 4.5f;
-			}
+            @Override
+            public float getAttackDamageBonus() {
+                return 4.5f;
+            }
 
-			public int getLevel() {
-				return 1;
-			}
+            @Override
+            public int getLevel() {
+                return 1;
+            }
 
-			public int getEnchantmentValue() {
-				return 22;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 22;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(Items.GOLD_INGOT));
-			}
-		}, 3, -2f, new Item.Properties());
-	}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(Items.GOLD_INGOT));
+            }
+        }, 3, -2f, new Item.Properties());
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
         if (Math.random() < 0.7) {
             if ((Entity) entity instanceof LivingEntity living && living.getArmorValue() > 1) {
@@ -65,36 +70,36 @@ public class GoldenRingHeadKnifeItem extends SwordItem {
                 _level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, entity.getX(), entity.getY(), entity.getZ(), 5, 2, 2, 2, 1);
         }
         return retval;
-	}
+    }
 
-	@Override
-	public boolean hasCraftingRemainingItem(ItemStack stack) {
-		return true;
-	}
+    @Override
+    public boolean hasCraftingRemainingItem(ItemStack stack) {
+        return true;
+    }
 
-	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
-		return new ItemStack(this);
-	}
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
+        return new ItemStack(this);
+    }
 
-	@Override
-	public boolean isRepairable(ItemStack itemstack) {
-		return false;
-	}
+    @Override
+    public boolean isRepairable(ItemStack itemstack) {
+        return false;
+    }
 
-	@Override
-	public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
-		boolean retval = super.onEntitySwing(itemstack, entity);
-		LevelAccessor world = entity.level();
-		if (world instanceof Level _level)
+    @Override
+    public boolean onEntitySwing(ItemStack itemstack, LivingEntity entity) {
+        boolean retval = super.onEntitySwing(itemstack, entity);
+        LevelAccessor world = entity.level();
+        if (world instanceof Level _level)
             _level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), MountainsPoemModSounds.RING_HEAD_SWORD_WAVE.get(), SoundSource.NEUTRAL, 1, 1);
-		return retval;
-	}
+        return retval;
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ring_head_knife_2")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ring_head_knife_2")});
     }
 }

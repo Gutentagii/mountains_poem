@@ -2,7 +2,6 @@ package com.xiris.mountainspoem.registry;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.item.block.*;
-import com.xiris.mountainspoem.item.block.*;
 import com.xiris.mountainspoem.item.block.LanternBlock;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.effect.MobEffects;

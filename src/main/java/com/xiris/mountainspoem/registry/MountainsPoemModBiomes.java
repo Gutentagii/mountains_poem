@@ -12,12 +12,13 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.SurfaceRules;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -133,10 +134,10 @@ public class MountainsPoemModBiomes {
                         Climate.ParameterList<Holder<Biome>> params = either.left().orElseThrow();
                         List<Pair<Climate.ParameterPoint, Holder<Biome>>> list = new ArrayList<>(params.values());
 
-                        addBiome(list, biomes, "ancient_battlefields", 0.4999f,1f,0.1f,0.3f,0.3f,0.6f,-0.5f,0.5f,0,-0.1f,0.6f);
-                        addBiome(list, biomes, "ancient_battlefields", 0.4999f,1f,0.1f,0.3f,0.3f,0.6f,-0.5f,0.5f,1,-0.1f,0.6f);
-                        addBiome(list, biomes, "under_rock_hill", -0.5f,0.5f,0.8f,1f,0.7f,1.1f,0.1f,0.5002f,0,-1f,1f);
-                        addBiome(list, biomes, "under_rock_hill", -0.5f,0.5f,0.8f,1f,0.7f,1.1f,0.1f,0.5002f,1,-1f,1f);
+                        addBiome(list, biomes, "ancient_battlefields", 0.4999f, 1f, 0.1f, 0.3f, 0.3f, 0.6f, -0.5f, 0.5f, 0, -0.1f, 0.6f);
+                        addBiome(list, biomes, "ancient_battlefields", 0.4999f, 1f, 0.1f, 0.3f, 0.3f, 0.6f, -0.5f, 0.5f, 1, -0.1f, 0.6f);
+                        addBiome(list, biomes, "under_rock_hill", -0.5f, 0.5f, 0.8f, 1f, 0.7f, 1.1f, 0.1f, 0.5002f, 0, -1f, 1f);
+                        addBiome(list, biomes, "under_rock_hill", -0.5f, 0.5f, 0.8f, 1f, 0.7f, 1.1f, 0.1f, 0.5002f, 1, -1f, 1f);
 
                         List<SurfaceRules.RuleSource> rules = new ArrayList<>();
                         rules.add(anySurface(key("ancient_battlefields"), MountainsPoemModBlocks.UNDER_GRASS_BLOCK.get().defaultBlockState(), MountainsPoemModBlocks.UNDER_DIRT.get().defaultBlockState()));

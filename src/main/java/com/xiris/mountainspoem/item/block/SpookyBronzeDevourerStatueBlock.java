@@ -6,8 +6,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -62,10 +60,12 @@ public class SpookyBronzeDevourerStatueBlock extends FallingBlock {
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    @Override
     public BlockState rotate(BlockState state, Rotation rot) {
         return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
     }
 
+    @Override
     public BlockState mirror(BlockState state, Mirror mirrorIn) {
         return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
     }
@@ -76,7 +76,7 @@ public class SpookyBronzeDevourerStatueBlock extends FallingBlock {
         super.playerDestroy(level, player, blockPos, blockState, blockEntity, itemStack);
 
         if (level instanceof ServerLevel serverLevel) {
-            summonEntity(serverLevel, blockPos, MountainsPoemModEntities.BRONZE_DEVOURER.get());
+            this.summonEntity(serverLevel, blockPos, MountainsPoemModEntities.BRONZE_DEVOURER.get());
         }
     }
 

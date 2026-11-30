@@ -1,8 +1,7 @@
-
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.render.model.armor.ModelBlood_copper;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.render.model.armor.ModelBlood_copper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,7 +10,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -24,49 +26,49 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 public abstract class TheBloodCopperArmorsArmorItem extends ArmorItem {
-	public TheBloodCopperArmorsArmorItem(ArmorItem.Type type, Item.Properties properties) {
-		super(new ArmorMaterial() {
-			@Override
-			public int getDurabilityForType(ArmorItem.Type type) {
-				return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 40;
-			}
+    public TheBloodCopperArmorsArmorItem(ArmorItem.Type type, Item.Properties properties) {
+        super(new ArmorMaterial() {
+            @Override
+            public int getDurabilityForType(ArmorItem.Type type) {
+                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 40;
+            }
 
-			@Override
-			public int getDefenseForType(ArmorItem.Type type) {
-				return new int[]{4, 9, 8, 3}[type.getSlot().getIndex()];
-			}
+            @Override
+            public int getDefenseForType(ArmorItem.Type type) {
+                return new int[]{4, 9, 8, 3}[type.getSlot().getIndex()];
+            }
 
-			@Override
-			public int getEnchantmentValue() {
-				return 22;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 22;
+            }
 
-			@Override
-			public SoundEvent getEquipSound() {
-				return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit")));
-			}
+            @Override
+            public SoundEvent getEquipSound() {
+                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "block.copper.hit")));
+            }
 
-			@Override
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
-			}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+            }
 
-			@Override
-			public String getName() {
-				return "blood_copper_armor";
-			}
+            @Override
+            public String getName() {
+                return "blood_copper_armor";
+            }
 
-			@Override
-			public float getToughness() {
-				return 2f;
-			}
+            @Override
+            public float getToughness() {
+                return 2f;
+            }
 
-			@Override
-			public float getKnockbackResistance() {
-				return 1f;
-			}
-		}, type, properties);
-	}
+            @Override
+            public float getKnockbackResistance() {
+                return 1f;
+            }
+        }, type, properties);
+    }
 
     public static class Helmet extends UnderIrontItem {
         public Helmet() {

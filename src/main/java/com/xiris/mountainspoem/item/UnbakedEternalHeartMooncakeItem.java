@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -18,35 +17,35 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class UnbakedEternalHeartMooncakeItem extends Item {
-	public UnbakedEternalHeartMooncakeItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.5f).alwaysEat().build()));
-	}
+    public UnbakedEternalHeartMooncakeItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(5).saturationMod(0.5f).alwaysEat().build()));
+    }
 
-	@Override
-	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-		if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-			_entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2));
-			_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2));
-			_entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));
-			_entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0));
-			_entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.GU_RESISTANCE.get(), 600, 0));
-		}
-		return retval;
-	}
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+        ItemStack retval = super.finishUsingItem(itemstack, world, entity);
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
+            _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2));
+            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2));
+            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));
+            _entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0));
+            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.GU_RESISTANCE.get(), 600, 0));
+        }
+        return retval;
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer player) {
-            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"item_eternal_heart_mooncake")});
-                player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"item_mooncake_crust")});
-                player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"baked_eternal_heart_mooncake_recipe_2")});
-                player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"baked_eternal_heart_mooncake_recipe")});
-            Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"make_mooncake"));
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "item_eternal_heart_mooncake")});
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "item_mooncake_crust")});
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "baked_eternal_heart_mooncake_recipe_2")});
+            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "baked_eternal_heart_mooncake_recipe")});
+            Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "make_mooncake"));
             AdvancementProgress ap = player.getAdvancements().getOrStartProgress(advancement);
             if (!ap.isDone())
                 for (String criteria : ap.getRemainingCriteria())

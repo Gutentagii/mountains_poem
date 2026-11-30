@@ -21,7 +21,7 @@ public class Achievement {
 
         if (stack.is(MountainsPoemModItems.WHITE_APE_CLIMBING_HOOK.get()) && player instanceof ServerPlayer sp) {
             Advancement advancement = sp.server.getAdvancements().getAdvancement(
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "white_ape_climbing_hook")
+                    ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "white_ape_climbing_hook")
             );
             if (advancement != null) {
                 AdvancementProgress progress = sp.getAdvancements().getOrStartProgress(advancement);

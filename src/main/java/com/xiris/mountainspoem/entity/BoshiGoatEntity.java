@@ -4,6 +4,8 @@ import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -14,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -113,6 +116,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
         return MobType.UNDEFINED;
     }
 
+    @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
         this.spawnAtLocation(new ItemStack(Blocks.AIR));
@@ -219,7 +223,7 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
                 ItemEntity item = new ItemEntity(world, x, y, z, give);
                 world.addFreshEntity(item);
 
-                playSound(world, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), 1, 1);
+                this.playSound(world, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), 1, 1);
             }
 
             if (!sourceentity.getAbilities().instabuild) {
@@ -231,8 +235,8 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
             }
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             if (sourceentity instanceof ServerPlayer _player) {
-                net.minecraft.advancements.Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "engrave_xuan_shells"));
-                net.minecraft.advancements.AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "engrave_xuan_shells"));
+                AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
                         _player.getAdvancements().award(advancement, criteria);
@@ -266,8 +270,8 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
     public void baseTick() {
         super.baseTick();
 
-        if (atime > 0) {
-            atime--;
+        if (this.atime > 0) {
+            this.atime--;
         }
 
         if (this.isSprinting()) {
@@ -275,19 +279,18 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
             return;
         }
 
-        if (atime > 0) {
+        if (this.atime > 0) {
             return;
         }
 
-        float rand = random.nextFloat();
+        float rand = this.random.nextFloat();
 
         if (rand < 0.015f) {
             this.setAnimation("hide");
-            atime = 60;
-        }
-        else if (rand > 0.97f) {
+            this.atime = 60;
+        } else if (rand > 0.97f) {
             this.setAnimation("play");
-            atime = 100;
+            this.atime = 100;
         }
 
         this.refreshDimensions();
@@ -318,11 +321,11 @@ public class BoshiGoatEntity extends Animal implements GeoEntity {
 
     public static void init() {
         SpawnPlacements.register(MountainsPoemModEntities.BOYI_GOAT.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.MAX_HEALTH, 20)
                 .add(Attributes.ARMOR, 0)

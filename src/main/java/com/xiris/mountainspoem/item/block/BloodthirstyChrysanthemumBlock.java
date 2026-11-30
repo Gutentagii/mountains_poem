@@ -32,7 +32,7 @@ public class BloodthirstyChrysanthemumBlock extends FlowerBlock {
         return groundState.is(MountainsPoemModBlocks.SANGUINE_SAND.get()) ||
                 groundState.is(MountainsPoemModBlocks.UNDER_GRASS_BLOCK.get()) ||
                 groundState.is(MountainsPoemModBlocks.UNDER_DIRT.get()) ||
-                groundState.is(Blocks.NETHERRACK) || 
+                groundState.is(Blocks.NETHERRACK) ||
                 groundState.is(Blocks.CRIMSON_NYLIUM) ||
                 groundState.is(Blocks.WARPED_NYLIUM) ||
                 groundState.is(MountainsPoemModBlocks.SANGUINE_SOIL.get());

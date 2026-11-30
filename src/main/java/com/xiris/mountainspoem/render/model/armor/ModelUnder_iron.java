@@ -17,8 +17,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
 public class ModelUnder_iron<T extends Entity> extends EntityModel<T> {
-	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "under_iron"), "main");
+    // This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "under_iron"), "main");
     public final ModelPart bipedHead;
     public final ModelPart bipedBody;
     public final ModelPart bipedRightArm;
@@ -28,16 +28,16 @@ public class ModelUnder_iron<T extends Entity> extends EntityModel<T> {
     public final ModelPart RightBoots;
     public final ModelPart bipedRightLeg;
 
-	public ModelUnder_iron(ModelPart root) {
-		this.bipedHead = root.getChild("bipedHead");
-		this.bipedBody = root.getChild("bipedBody");
-		this.bipedRightArm = root.getChild("bipedRightArm");
-		this.bipedLeftArm = root.getChild("bipedLeftArm");
-		this.LeftBoots = root.getChild("LeftBoots");
-		this.bipedLeftLeg = root.getChild("bipedLeftLeg");
-		this.RightBoots = root.getChild("RightBoots");
-		this.bipedRightLeg = root.getChild("bipedRightLeg");
-	}
+    public ModelUnder_iron(ModelPart root) {
+        this.bipedHead = root.getChild("bipedHead");
+        this.bipedBody = root.getChild("bipedBody");
+        this.bipedRightArm = root.getChild("bipedRightArm");
+        this.bipedLeftArm = root.getChild("bipedLeftArm");
+        this.LeftBoots = root.getChild("LeftBoots");
+        this.bipedLeftLeg = root.getChild("bipedLeftLeg");
+        this.RightBoots = root.getChild("RightBoots");
+        this.bipedRightLeg = root.getChild("bipedRightLeg");
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
@@ -85,13 +85,13 @@ public class ModelUnder_iron<T extends Entity> extends EntityModel<T> {
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-        bipedHead.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        bipedBody.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        bipedRightArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        bipedLeftArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        bipedRightLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        bipedLeftLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        RightBoots.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
-        LeftBoots.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedHead.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedBody.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedRightArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedLeftArm.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedRightLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.bipedLeftLeg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.RightBoots.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+        this.LeftBoots.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
     }
 }

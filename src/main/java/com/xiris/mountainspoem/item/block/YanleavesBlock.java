@@ -19,6 +19,7 @@ public class YanleavesBlock extends LeavesBlock implements BonemealableBlock {
         super(BlockBehaviour.Properties.of().ignitedByLava().sound(SoundType.GRASS).strength(0.2f).lightLevel(s -> 1).noOcclusion());
     }
 
+    @Override
     public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
         return 1;
     }

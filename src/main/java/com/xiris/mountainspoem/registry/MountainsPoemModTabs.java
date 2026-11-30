@@ -1,15 +1,13 @@
-
 package com.xiris.mountainspoem.registry;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.item.tool.BLOOD_COPPER_SHOVEL;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.Output;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
-
 
 import java.util.function.Supplier;
 
@@ -294,7 +292,7 @@ public class MountainsPoemModTabs {
                         tabData.accept(MountainsPoemModItems.WHITE_APE_CLIMBING_HOOK.get());
                         tabData.accept(MountainsPoemModItems.BLOOD_COPPER_SHOVEL.get());
                         tabData.accept(MountainsPoemModItems.BLOOD_COPPER_AXE.get());
-                        tabData.accept(MountainsPoemModItems.BLOOD_COPPER_PICKAXE .get());
+                        tabData.accept(MountainsPoemModItems.BLOOD_COPPER_PICKAXE.get());
                         tabData.accept(MountainsPoemModItems.BLOOD_COPPER_HOE.get());
                         tabData.accept(MountainsPoemModBlocks.YAN_WOOD.get().asItem());
                         tabData.accept(MountainsPoemModBlocks.YAN_LOG.get().asItem());
@@ -551,7 +549,7 @@ public class MountainsPoemModTabs {
         Object obj = supplier.get();
         if (obj instanceof ItemStack stack) {
             output.accept(stack);
-        } else if (obj instanceof net.minecraft.world.item.Item item) {
+        } else if (obj instanceof Item item) {
             output.accept(item.getDefaultInstance());
         }
     }

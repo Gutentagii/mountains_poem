@@ -26,8 +26,7 @@ public class BronzeDevourerEntityMainOxidationProcedure {
 
         if (!entity.getDisplayName().equals(Component.translatable("entity.mountains_poem.bronze_devourer"))
                 || entity.getPersistentData().getBoolean("Weathered")
-                || entity.getPersistentData().getBoolean("Exposed"))
-        {
+                || entity.getPersistentData().getBoolean("Exposed")) {
             Refresh(entity);
         }
     }
@@ -38,12 +37,10 @@ public class BronzeDevourerEntityMainOxidationProcedure {
         if (entity.getPersistentData().getBoolean("Weathered")) {
             entity.setCustomName(Component.translatable("entity.mountains_poem.bronze_devourer.weathered"));
             entity.setTexture("bronze_devourer_statue_3");
-        }
-        else if (entity.getPersistentData().getBoolean("Exposed")) {
+        } else if (entity.getPersistentData().getBoolean("Exposed")) {
             entity.setCustomName(Component.translatable("entity.mountains_poem.bronze_devourer.exposed"));
             entity.setTexture("bronze_devourer_statue_2");
-        }
-        else {
+        } else {
             entity.setCustomName(Component.nullToEmpty(""));
             entity.setTexture("bronze_devourer_statue");
         }
@@ -52,8 +49,7 @@ public class BronzeDevourerEntityMainOxidationProcedure {
     private static void upgradeOxidation(BronzeDevourerEntity entity) {
         if (entity.getPersistentData().getBoolean("Exposed")) {
             entity.getPersistentData().putBoolean("Weathered", true);
-        }
-        else {
+        } else {
             entity.getPersistentData().putBoolean("Exposed", true);
         }
     }

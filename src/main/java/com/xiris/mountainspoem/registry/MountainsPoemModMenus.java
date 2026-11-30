@@ -7,8 +7,8 @@ package com.xiris.mountainspoem.registry;
 //import dev.architectury.registry.menu.MenuRegistry;
 //import dev.architectury.registry.registries.DeferredRegister;
 //import dev.architectury.registry.registries.RegistrySupplier;
+
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.screen.menu.*;
 import com.xiris.mountainspoem.screen.menu.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;

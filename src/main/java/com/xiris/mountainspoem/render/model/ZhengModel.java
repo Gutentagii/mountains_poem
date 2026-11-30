@@ -6,19 +6,19 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
 public class ZhengModel extends GeoModel<ZhengEntity> {
-	@Override
-	public ResourceLocation getAnimationResource(ZhengEntity entity) {
-		return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "animations/zheng.animation.json");
-	}
+    @Override
+    public ResourceLocation getAnimationResource(ZhengEntity entity) {
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "animations/zheng.animation.json");
+    }
 
-	@Override
-	public ResourceLocation getModelResource(ZhengEntity entity) {
-		return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "geo/zheng.geo.json");
-	}
+    @Override
+    public ResourceLocation getModelResource(ZhengEntity entity) {
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "geo/zheng.geo.json");
+    }
 
-	@Override
-	public ResourceLocation getTextureResource(ZhengEntity entity) {
-		return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
-	}
+    @Override
+    public ResourceLocation getTextureResource(ZhengEntity entity) {
+        return ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/" + entity.getTexture() + ".png");
+    }
 
 }

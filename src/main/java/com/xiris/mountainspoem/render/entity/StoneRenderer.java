@@ -1,11 +1,11 @@
 package com.xiris.mountainspoem.render.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.xiris.mountainspoem.render.model.Modelstone;
+import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.StoneEntity;
+import com.xiris.mountainspoem.render.model.Modelstone;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class StoneRenderer extends EntityRenderer<StoneEntity> {
-    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"textures/entities/stone.png");
+    private static final ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "textures/entities/stone.png");
     private final Modelstone model;
 
     public StoneRenderer(EntityRendererProvider.Context context) {

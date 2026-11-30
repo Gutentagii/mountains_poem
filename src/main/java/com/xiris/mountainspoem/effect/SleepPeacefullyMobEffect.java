@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -23,12 +22,12 @@ import java.util.Comparator;
 import java.util.List;
 
 public class SleepPeacefullyMobEffect extends MobEffect {
-	public SleepPeacefullyMobEffect() {
-		super(MobEffectCategory.NEUTRAL, -16777114);
-	}
+    public SleepPeacefullyMobEffect() {
+        super(MobEffectCategory.NEUTRAL, -16777114);
+    }
 
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
         LevelAccessor world = entity.level();
         double x = entity.getX();
         double y = entity.getY();
@@ -36,7 +35,7 @@ public class SleepPeacefullyMobEffect extends MobEffect {
         final Vec3 _center = new Vec3(x, y, z);
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"nightmare")))) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "nightmare")))) {
                 if (!(world instanceof Level _lvl1 && _lvl1.isDay())) {
                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), 2);
                     if (world instanceof ServerLevel _level)
@@ -54,8 +53,8 @@ public class SleepPeacefullyMobEffect extends MobEffect {
         }
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

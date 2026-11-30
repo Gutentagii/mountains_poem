@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
@@ -18,12 +17,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 
 public class LushMobEffect extends MobEffect {
-	public LushMobEffect() {
-		super(MobEffectCategory.BENEFICIAL, -16724992);
-	}
+    public LushMobEffect() {
+        super(MobEffectCategory.BENEFICIAL, -16724992);
+    }
 
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
         LevelAccessor world = entity.level();
         BlockPos pos = BlockPos.containing(entity.getX(), entity.getY(), entity.getZ());
         if ((world.getBlockState(pos)).getBlock() == Blocks.DIRT) {
@@ -51,8 +50,8 @@ public class LushMobEffect extends MobEffect {
         }
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

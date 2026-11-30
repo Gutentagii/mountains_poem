@@ -1,9 +1,8 @@
-
 package com.xiris.mountainspoem.item.armor;
 
-import com.xiris.mountainspoem.render.item.armor.BambooGreenNineTailedFoxHanfuArmorRenderer;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
+import com.xiris.mountainspoem.render.item.armor.BambooGreenNineTailedFoxHanfuArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -11,7 +10,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;

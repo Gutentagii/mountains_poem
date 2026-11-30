@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
@@ -18,32 +17,32 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class XunyearberryItem extends Item {
-	public XunyearberryItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.3f).build()));
-	}
+    public XunyearberryItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.3f).build()));
+    }
 
-	@Override
-	public InteractionResult useOn(UseOnContext context) {
-		super.useOn(context);
-		LevelAccessor world = context.getLevel();
-		double x = context.getClickedPos().getX();
-		double y = context.getClickedPos().getY();
-		double z = context.getClickedPos().getZ();
-		Entity entity = context.getPlayer();
-		ItemStack itemstack = context.getItemInHand();
-		if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "dirt")))) {
-			if (world.isEmptyBlock(BlockPos.containing(x, y + 1, z))) {
-				world.setBlock(BlockPos.containing(x, y + 1, z), MountainsPoemModBlocks.XUN_LEAVES.get().defaultBlockState(), 3);
-				itemstack.shrink(1);
-				if (entity instanceof LivingEntity _entity)
-					_entity.swing(InteractionHand.MAIN_HAND, true);
-			}
-		}
-		return InteractionResult.SUCCESS;
-	}
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        super.useOn(context);
+        LevelAccessor world = context.getLevel();
+        double x = context.getClickedPos().getX();
+        double y = context.getClickedPos().getY();
+        double z = context.getClickedPos().getZ();
+        Entity entity = context.getPlayer();
+        ItemStack itemstack = context.getItemInHand();
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("minecraft", "dirt")))) {
+            if (world.isEmptyBlock(BlockPos.containing(x, y + 1, z))) {
+                world.setBlock(BlockPos.containing(x, y + 1, z), MountainsPoemModBlocks.XUN_LEAVES.get().defaultBlockState(), 3);
+                itemstack.shrink(1);
+                if (entity instanceof LivingEntity _entity)
+                    _entity.swing(InteractionHand.MAIN_HAND, true);
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
     }
 }

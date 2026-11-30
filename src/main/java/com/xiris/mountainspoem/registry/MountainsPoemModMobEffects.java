@@ -4,9 +4,6 @@
  */
 package com.xiris.mountainspoem.registry;
 
-import com.xiris.mountainspoem.effect.*;
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.effect.*;
 import net.minecraft.core.registries.Registries;

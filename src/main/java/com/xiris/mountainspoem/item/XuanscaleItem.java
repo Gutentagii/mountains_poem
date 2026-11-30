@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
@@ -11,16 +10,16 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class XuanscaleItem extends Item {
-	public XuanscaleItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
-	}
+    public XuanscaleItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 60, 2));
-		}
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.HYDRATED_SKIN.get(), 60, 2));
+        }
     }
 }

@@ -42,7 +42,8 @@ public final class ItemAnimationFactory {
             oMainHand.setFloat(renderer, 1.0F);
             offHand.setFloat(renderer, 1.0F);
             oOffHand.setFloat(renderer, 1.0F);
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
     }
 
     public static void animatedItems(Player player) {

@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
@@ -21,33 +20,39 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class BloodcopperswordItem extends SwordItem {
-	public BloodcopperswordItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 1200;
-			}
+    public BloodcopperswordItem() {
+        super(new Tier() {
+            @Override
+            public int getUses() {
+                return 1200;
+            }
 
-			public float getSpeed() {
-				return 4f;
-			}
+            @Override
+            public float getSpeed() {
+                return 4f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 8f;
-			}
+            @Override
+            public float getAttackDamageBonus() {
+                return 8f;
+            }
 
-			public int getLevel() {
-				return 1;
-			}
+            @Override
+            public int getLevel() {
+                return 1;
+            }
 
-			public int getEnchantmentValue() {
-				return 16;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 16;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
-			}
-		}, 3, -3f, new Item.Properties().fireResistant());
-	}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+            }
+        }, 3, -3f, new Item.Properties().fireResistant());
+    }
 
     private int ShakeTime = 0;
 
@@ -59,9 +64,9 @@ public class BloodcopperswordItem extends SwordItem {
             Level world = target.level();
             RandomSource random = world.random;
 
-            shakeT = target;
+            this.shakeT = target;
             if (world.isClientSide) {
-                ShakeTime = Mth.nextInt(random, 30, 40);
+                this.ShakeTime = Mth.nextInt(random, 30, 40);
             }
 
             for (int i = 0; i < 4; i++) {
@@ -88,10 +93,10 @@ public class BloodcopperswordItem extends SwordItem {
     public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
 
-        if (ShakeTime > 0 && world.isClientSide() && entity instanceof Player player && shakeT != null) {
+        if (this.ShakeTime > 0 && world.isClientSide() && entity instanceof Player player && this.shakeT != null) {
             RandomSource random = RandomSource.create();
 
-            for (Player p : world.getEntitiesOfClass(Player.class, shakeT.getBoundingBox().inflate(10.0D))) {
+            for (Player p : world.getEntitiesOfClass(Player.class, this.shakeT.getBoundingBox().inflate(10.0D))) {
                 Vec3 eye = p.getEyePosition(1.0F);
                 Vec3 look = p.getLookAngle();
 
@@ -102,7 +107,7 @@ public class BloodcopperswordItem extends SwordItem {
                 Vec3 targetPos = eye.add(look.scale(5.0D)).add(ox, oy, oz);
                 p.lookAt(EntityAnchorArgument.Anchor.EYES, targetPos);
             }
-            ShakeTime--;
+            this.ShakeTime--;
         }
     }
 }

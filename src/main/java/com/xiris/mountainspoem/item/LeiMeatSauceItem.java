@@ -39,7 +39,7 @@ public class LeiMeatSauceItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = (Level) context.getLevel();
+        Level world = context.getLevel();
         BlockPos clickPos = context.getClickedPos();
         Player player = context.getPlayer();
         ItemStack stack = context.getItemInHand();

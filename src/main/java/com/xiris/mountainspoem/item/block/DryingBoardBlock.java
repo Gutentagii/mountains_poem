@@ -4,10 +4,12 @@ import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -72,9 +74,9 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
         int currentState = blockstate.getValue(BLOCKSTATE);
 
         if (currentState == 3 && !world.isClientSide) {
-            spawnItem((ServerLevel) world, pos, Items.PAPER);
-            spawnItem((ServerLevel) world, pos, Items.PAPER);
-            spawnItem((ServerLevel) world, pos, Items.PAPER);
+            this.spawnItem((ServerLevel) world, pos, Items.PAPER);
+            this.spawnItem((ServerLevel) world, pos, Items.PAPER);
+            this.spawnItem((ServerLevel) world, pos, Items.PAPER);
             world.setBlock(pos, blockstate.setValue(BLOCKSTATE, 0), 3);
             return InteractionResult.SUCCESS;
         }
@@ -87,7 +89,7 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
                 if (!entity.getInventory().add(new ItemStack(MountainsPoemModItems.WOODEN_MESH.get())))
                     entity.drop(new ItemStack(MountainsPoemModItems.WOODEN_MESH.get()), false);
 
-                startDrying(world, pos);
+                this.startDrying(world, pos);
                 return InteractionResult.SUCCESS;
             }
 
@@ -96,7 +98,7 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
                 if (!entity.getInventory().add(new ItemStack(MountainsPoemModItems.BAMBOO_MESH.get())))
                     entity.drop(new ItemStack(MountainsPoemModItems.BAMBOO_MESH.get()), false);
 
-                startDrying(world, pos);
+                this.startDrying(world, pos);
                 return InteractionResult.SUCCESS;
             }
         }
@@ -115,7 +117,7 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel world, BlockPos pos, net.minecraft.util.RandomSource rand) {
+    public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource rand) {
         int current = state.getValue(BLOCKSTATE);
         if (current == 1) {
             world.setBlock(pos, state.setValue(BLOCKSTATE, 2), 3);
@@ -126,7 +128,7 @@ public class DryingBoardBlock extends HorizontalDirectionalBlock {
         }
     }
 
-    private void spawnItem(ServerLevel level, BlockPos pos, net.minecraft.world.item.Item item) {
+    private void spawnItem(ServerLevel level, BlockPos pos, Item item) {
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.5;
         double z = pos.getZ() + 0.5;

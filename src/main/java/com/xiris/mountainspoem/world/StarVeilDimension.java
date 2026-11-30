@@ -1,6 +1,5 @@
 package com.xiris.mountainspoem.world;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
 import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
@@ -28,7 +27,7 @@ public class StarVeilDimension {
                     return false;
                 }
             };
-            event.register(ResourceLocation.fromNamespaceAndPath("mountains_poem","star_veil"), customEffect);
+            event.register(ResourceLocation.fromNamespaceAndPath("mountains_poem", "star_veil"), customEffect);
         }
     }
 }

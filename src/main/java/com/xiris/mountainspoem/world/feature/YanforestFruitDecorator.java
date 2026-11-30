@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.world.feature;
 
 import com.mojang.serialization.Codec;
@@ -14,29 +13,29 @@ import net.minecraftforge.registries.RegisterEvent;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class YanforestFruitDecorator extends CocoaDecorator {
-	public static final Codec<YanforestFruitDecorator> CODEC = Codec.unit(YanforestFruitDecorator::new);
-	public static final TreeDecoratorType<?> DECORATOR_TYPE = new TreeDecoratorType<>(CODEC);
+    public static final Codec<YanforestFruitDecorator> CODEC = Codec.unit(YanforestFruitDecorator::new);
+    public static final TreeDecoratorType<?> DECORATOR_TYPE = new TreeDecoratorType<>(CODEC);
 
-	@SubscribeEvent
-	public static void registerTreeDecorator(RegisterEvent event) {
-		event.register(ForgeRegistries.Keys.TREE_DECORATOR_TYPES, registerHelper -> registerHelper.register("yanforest_tree_fruit_decorator", DECORATOR_TYPE));
-	}
+    @SubscribeEvent
+    public static void registerTreeDecorator(RegisterEvent event) {
+        event.register(ForgeRegistries.Keys.TREE_DECORATOR_TYPES, registerHelper -> registerHelper.register("yanforest_tree_fruit_decorator", DECORATOR_TYPE));
+    }
 
-	public YanforestFruitDecorator() {
-		super(0.2f);
-	}
+    public YanforestFruitDecorator() {
+        super(0.2f);
+    }
 
-	@Override
-	protected TreeDecoratorType<?> type() {
-		return DECORATOR_TYPE;
-	}
+    @Override
+    protected TreeDecoratorType<?> type() {
+        return DECORATOR_TYPE;
+    }
 
-	private static BlockState oriented(BlockState blockstate, Direction direction) {
-		return switch (direction) {
-			case SOUTH -> blockstate.getBlock().rotate(blockstate, Rotation.CLOCKWISE_180);
-			case EAST -> blockstate.getBlock().rotate(blockstate, Rotation.CLOCKWISE_90);
-			case WEST -> blockstate.getBlock().rotate(blockstate, Rotation.COUNTERCLOCKWISE_90);
-			default -> blockstate;
-		};
-	}
+    private static BlockState oriented(BlockState blockstate, Direction direction) {
+        return switch (direction) {
+            case SOUTH -> blockstate.getBlock().rotate(blockstate, Rotation.CLOCKWISE_180);
+            case EAST -> blockstate.getBlock().rotate(blockstate, Rotation.CLOCKWISE_90);
+            case WEST -> blockstate.getBlock().rotate(blockstate, Rotation.COUNTERCLOCKWISE_90);
+            default -> blockstate;
+        };
+    }
 }

@@ -21,7 +21,10 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.Wolf;
@@ -41,6 +44,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -131,6 +135,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
         return MobType.UNDEFINED;
     }
 
+    @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
         super.dropCustomDeathLoot(source, looting, recentlyHitIn);
         this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_FOX_MEAT.get()));
@@ -138,7 +143,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"hujiuwei"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "hujiuwei"));
     }
 
     @Override
@@ -161,13 +166,13 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        LevelAccessor world = level();
-        double x = getX();
-        double y = getY();
-        double z = getZ();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
 
-        if (!isBaby() && !world.isClientSide() && world instanceof ServerLevel serverLevel) {
-            String path = isOnFire() ? "entities/hujiuwei_2" : "entities/hujiuwei_1";
+        if (!this.isBaby() && !world.isClientSide() && world instanceof ServerLevel serverLevel) {
+            String path = this.isOnFire() ? "entities/hujiuwei_2" : "entities/hujiuwei_1";
             ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
 
             LootParams params = new LootParams.Builder(serverLevel)
@@ -187,9 +192,9 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (isBaby() && this.random.nextFloat() < 0.4)
+        if (this.isBaby() && this.random.nextFloat() < 0.4)
             this.setTexture("hujiuwei2");
-        if (world.getLevelData().isRaining() && !isBaby() && this.random.nextFloat() < 0.4)
+        if (world.getLevelData().isRaining() && !this.isBaby() && this.random.nextFloat() < 0.4)
             this.setTexture("hujiuwei3");
         return retval;
     }
@@ -230,10 +235,9 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
                 }
                 return super.mobInteract(player, hand);
             }
-        }
-        else if (this.isFood(itemstack)) {
+        } else if (this.isFood(itemstack)) {
             this.usePlayerItem(player, hand, itemstack);
-            if (this.random.nextInt(12) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
+            if (this.random.nextInt(12) == 0 && !ForgeEventFactory.onAnimalTame(this, player)) {
                 this.tame(player);
                 this.navigation.stop();
                 this.setTarget(null);
@@ -251,7 +255,7 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
     @Override
     public void baseTick() {
         super.baseTick();
-        if (isBaby() && !this.level().isClientSide()) {
+        if (this.isBaby() && !this.level().isClientSide()) {
             this.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 2, false, false));
             this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 2, false, false));
         }
@@ -283,11 +287,11 @@ public class NineTailedFoxEntity extends TamableAnimal implements GeoEntity {
 
     public static void init() {
         SpawnPlacements.register(MountainsPoemModEntities.NINE_TAILED_FOX.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
+                (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.MAX_HEALTH, 25)
                 .add(Attributes.ARMOR, 0)

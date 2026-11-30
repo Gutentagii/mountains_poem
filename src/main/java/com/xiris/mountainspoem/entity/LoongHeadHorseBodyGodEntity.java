@@ -92,7 +92,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     public void addTemper(int val) {
-        this.entityData.set(TEMPER, Math.min(100, getTemper() + val));
+        this.entityData.set(TEMPER, Math.min(100, this.getTemper() + val));
     }
 
     @Override
@@ -202,7 +202,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (isFood(stack)) {
+        if (this.isFood(stack)) {
             if (this.getHealth() < this.getMaxHealth()) {
                 this.heal(10.0F);
                 if (!player.getAbilities().instabuild)
@@ -286,7 +286,7 @@ public class LoongHeadHorseBodyGodEntity extends TamableAnimal implements GeoEnt
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
         builder = builder.add(Attributes.MAX_HEALTH, 200);
         builder = builder.add(Attributes.ARMOR, 0.1);

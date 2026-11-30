@@ -2,9 +2,6 @@ package com.xiris.mountainspoem.registry;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.item.block.entity.*;
-//import dev.architectury.registry.registries.DeferredRegister;
-//import dev.architectury.registry.registries.RegistrySupplier;
-//import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;

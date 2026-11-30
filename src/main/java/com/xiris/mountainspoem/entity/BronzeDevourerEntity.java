@@ -1,10 +1,10 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityMainOxidationProcedure;
 import com.xiris.mountainspoem.procedures.BronzeDevourerEntityRemovalWaxProcedure;
+import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
+import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -32,8 +32,8 @@ import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownPotion;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -135,7 +135,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"bronze_devourer_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "bronze_devourer_ambient"));
     }
 
     @Override
@@ -186,8 +186,8 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
-        if (tamedPlayer != null) compound.putUUID("TamedOwner", tamedPlayer.getUUID());
-        compound.putBoolean("CanBeTamed", canBeTamed);
+        if (this.tamedPlayer != null) compound.putUUID("TamedOwner", this.tamedPlayer.getUUID());
+        compound.putBoolean("CanBeTamed", this.canBeTamed);
     }
 
     @Override
@@ -195,9 +195,9 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture")) this.setTexture(compound.getString("Texture"));
         if (compound.contains("TamedOwner") && this.level() instanceof ServerLevelAccessor) {
-            this.tamedPlayer = ((ServerLevelAccessor)this.level()).getLevel().getPlayerByUUID(compound.getUUID("TamedOwner"));
+            this.tamedPlayer = ((ServerLevelAccessor) this.level()).getLevel().getPlayerByUUID(compound.getUUID("TamedOwner"));
         }
-        canBeTamed = compound.getBoolean("CanBeTamed");
+        this.canBeTamed = compound.getBoolean("CanBeTamed");
     }
 
     @Override
@@ -207,7 +207,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
         BronzeDevourerEntityMainOxidationProcedure.execute(this);
 
         if (this.getTarget() == null && !this.level().isClientSide() && this.tickCount % 20 == 0) {
-            findAndBreakStatues();
+            this.findAndBreakStatues();
         }
     }
 
@@ -254,7 +254,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.4);
         builder = builder.add(Attributes.MAX_HEALTH, 30);
         builder = builder.add(Attributes.ARMOR, 0.8);
@@ -358,7 +358,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
             CompoundTag data = this.getPersistentData();
             boolean isWeatheredOrOxidized = data.getBoolean("Weathered") || data.getBoolean("Oxidized");
 
-            if (tamedPlayer != null) return InteractionResult.SUCCESS;
+            if (this.tamedPlayer != null) return InteractionResult.SUCCESS;
 
             if (player.getItemInHand(hand).getItem() instanceof AxeItem && isWeatheredOrOxidized) {
                 if (new Random().nextDouble() < 0.7D) {
@@ -378,7 +378,7 @@ public class BronzeDevourerEntity extends Monster implements GeoEntity {
                 return InteractionResult.SUCCESS;
             }
 
-            if (player.getItemInHand(hand).is(Items.COPPER_INGOT) && canBeTamed) {
+            if (player.getItemInHand(hand).is(Items.COPPER_INGOT) && this.canBeTamed) {
                 double chance = data.getBoolean("Weathered") || data.getBoolean("Oxidized") ? 0.6D : 0.2D;
                 if (new Random().nextDouble() < chance) {
                     this.tamedPlayer = player;

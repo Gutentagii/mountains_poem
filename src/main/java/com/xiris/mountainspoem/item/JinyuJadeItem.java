@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import net.minecraft.world.effect.MobEffectInstance;
@@ -12,16 +11,16 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class JinyuJadeItem extends Item {
-	public JinyuJadeItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.RARE).food((new FoodProperties.Builder()).nutrition(4).saturationMod(4f).alwaysEat().build()));
-	}
+    public JinyuJadeItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.RARE).food((new FoodProperties.Builder()).nutrition(4).saturationMod(4f).alwaysEat().build()));
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
             if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.LUCK, 1, 1, false, false));
         }
-	}
+    }
 }

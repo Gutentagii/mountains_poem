@@ -1,8 +1,6 @@
 package com.xiris.mountainspoem.entity;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
@@ -25,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -76,7 +76,7 @@ public class GhostCordageEntity extends AbstractArrow implements ItemSupplier {
         if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.SUFFOCATE.get(), 420, 2));
         if (entity instanceof ServerPlayer _player) {
-            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"hanged"));
+            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "hanged"));
             AdvancementProgress ap = null;
             if (advancement != null) {
                 ap = _player.getAdvancements().getOrStartProgress(advancement);

@@ -10,6 +10,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +51,7 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
         }
 
         if (Math.random() < 0.05 && world instanceof ServerLevel serverLevel) {
-            summonEntity(serverLevel, blockPos, MountainsPoemModEntities.WOOD_WORMS.get());
+            this.summonEntity(serverLevel, blockPos, MountainsPoemModEntities.WOOD_WORMS.get());
         }
     }
 
@@ -89,7 +90,7 @@ public class RongGrassBlock extends FlowerBlock implements BonemealableBlock {
         }
     }
 
-    private void summonEntity(ServerLevel level, BlockPos pos, net.minecraft.world.entity.EntityType<? extends Entity> type) {
+    private void summonEntity(ServerLevel level, BlockPos pos, EntityType<? extends Entity> type) {
         double x = pos.getX() + 0.5;
         double y = pos.getY();
         double z = pos.getZ() + 0.5;

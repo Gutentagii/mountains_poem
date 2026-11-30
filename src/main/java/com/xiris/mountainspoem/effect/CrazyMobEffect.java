@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
@@ -11,33 +10,33 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 
 public class CrazyMobEffect extends MobEffect {
-	public CrazyMobEffect() {
-		super(MobEffectCategory.HARMFUL, -15859455);
-	}
+    public CrazyMobEffect() {
+        super(MobEffectCategory.HARMFUL, -15859455);
+    }
 
-	@Override
-	public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		entity.setSecondsOnFire(5);
-		entity.setShiftKeyDown(true);
-	}
+    @Override
+    public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+        entity.setSecondsOnFire(5);
+        entity.setShiftKeyDown(true);
+    }
 
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-			_entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LOST_SOULS.get(), 3, 2, false, false));
-			_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3, 2, false, false));
-			_entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 3, 2, false, false));
-		}
-	}
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
+        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
+            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LOST_SOULS.get(), 3, 2, false, false));
+            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3, 2, false, false));
+            _entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 3, 2, false, false));
+        }
+    }
 
-	@Override
-	public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		super.removeAttributeModifiers(entity, attributeMap, amplifier);
+    @Override
+    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+        super.removeAttributeModifiers(entity, attributeMap, amplifier);
         entity.setShiftKeyDown(false);
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

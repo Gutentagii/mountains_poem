@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -53,7 +54,7 @@ public class MountainsPoemModVillagerProfessions {
                 Block block = entry.getValue().block.get();
                 String name = entry.getKey();
 
-                Optional<Holder<PoiType>> existingCheck = net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(block.defaultBlockState());
+                Optional<Holder<PoiType>> existingCheck = PoiTypes.forState(block.defaultBlockState());
                 if (existingCheck.isPresent()) {
                     MountainsPoemMod.LOGGER.error("Skipping villager profession {}: POI block {} is already used", name, block);
                     continue;

@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModMobEffects;
@@ -16,37 +15,37 @@ import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.level.LevelAccessor;
 
 public class PestilenceMobEffect extends MobEffect {
-	public PestilenceMobEffect() {
-		super(MobEffectCategory.HARMFUL, -13088714);
-	}
-
-	@Override
-	public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		entity.setMaxUpStep((float) (((Entity) entity).maxUpStep() - 0.5));
-		entity.setAirSupply(0);
-		if ((Entity) entity instanceof LivingEntity _entity)
-			_entity.swing(InteractionHand.MAIN_HAND, true);
-	}
-
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		LevelAccessor world = entity.level();
-		entity.setAirSupply((int) (entity.getAirSupply() - 0.5));
-		((Entity) entity).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 1);
-		if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
-			_entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.DEHYDRATION.get(), 1, 1));
-			_entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1, 1));
-		}
-	}
-
-	@Override
-	public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		super.removeAttributeModifiers(entity, attributeMap, amplifier);
-        entity.setMaxUpStep((float) (((Entity) entity).maxUpStep() + 0.5));
+    public PestilenceMobEffect() {
+        super(MobEffectCategory.HARMFUL, -13088714);
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+        entity.setMaxUpStep((float) (entity.maxUpStep() - 0.5));
+        entity.setAirSupply(0);
+        if ((Entity) entity instanceof LivingEntity _entity)
+            _entity.swing(InteractionHand.MAIN_HAND, true);
+    }
+
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
+        LevelAccessor world = entity.level();
+        entity.setAirSupply((int) (entity.getAirSupply() - 0.5));
+        entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC)), 1);
+        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide()) {
+            _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.DEHYDRATION.get(), 1, 1));
+            _entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1, 1));
+        }
+    }
+
+    @Override
+    public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
+        super.removeAttributeModifiers(entity, attributeMap, amplifier);
+        entity.setMaxUpStep((float) (entity.maxUpStep() + 0.5));
+    }
+
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

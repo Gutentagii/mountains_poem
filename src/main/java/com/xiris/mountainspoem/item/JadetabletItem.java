@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -52,10 +51,10 @@ public class JadetabletItem extends Item {
                     }
 
                     if (Math.random() < 0.2 && !entity.level().isClientSide()) {
-                        ((LivingEntity) entity).addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LUSHU_HEART.get(), 200, 0));
+                        _livEnt.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.LUSHU_HEART.get(), 200, 0));
                     }
 
-                    hurtItem(itemstack, _livEnt);
+                    this.hurtItem(itemstack, _livEnt);
                 }
 
                 if (_livEnt.getOffhandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "combat_xuan_shells")))) {
@@ -68,12 +67,12 @@ public class JadetabletItem extends Item {
                     }
 
                     if (!entity.level().isClientSide()) {
-                        ((LivingEntity) entity).addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
-                        ((LivingEntity) entity).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0));
-                        ((LivingEntity) entity).addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 2));
+                        _livEnt.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 6000, 0));
+                        _livEnt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 6000, 0));
+                        _livEnt.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 6000, 2));
                     }
 
-                    hurtItem(itemstack, _livEnt);
+                    this.hurtItem(itemstack, _livEnt);
                 }
             }
         }
@@ -97,7 +96,7 @@ public class JadetabletItem extends Item {
         if (selected) {
             if (itemstack.getMaxDamage() <= itemstack.getDamageValue())
                 itemstack.shrink(1);
-            grantAdvancement(entity);
+            this.grantAdvancement(entity);
         }
     }
 

@@ -1,8 +1,6 @@
 package com.xiris.mountainspoem.item.block;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
 import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
-import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
 import com.xiris.mountainspoem.world.TheUnderPortalShape;
 import com.xiris.mountainspoem.world.TheUnderTeleporter;
 import net.minecraft.core.BlockPos;

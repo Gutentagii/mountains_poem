@@ -54,40 +54,40 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.List;
 
 public class WhiteMonkeyEntity extends Animal implements GeoEntity {
-	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.BOOLEAN);
-	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	private boolean swinging;
-	private boolean lastloop;
-	private long lastSwing;
-	public String animationprocedure = "empty";
+    public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
+    public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WhiteMonkeyEntity.class, EntityDataSerializers.STRING);
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private boolean swinging;
+    private boolean lastloop;
+    private long lastSwing;
+    public String animationprocedure = "empty";
 
-	public WhiteMonkeyEntity(EntityType<WhiteMonkeyEntity> type, Level world) {
-		super(type, world);
+    public WhiteMonkeyEntity(EntityType<WhiteMonkeyEntity> type, Level world) {
+        super(type, world);
         this.xpReward = 0;
         this.setNoAi(false);
-	}
+    }
 
     public WhiteMonkeyEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(MountainsPoemModEntities.WHITE_APE.get(), world);
     }
 
-	@Override
-	protected void defineSynchedData() {
-		super.defineSynchedData();
-		this.entityData.define(SHOOT, false);
-		this.entityData.define(ANIMATION, "undefined");
-		this.entityData.define(TEXTURE, "white_ape");
-	}
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SHOOT, false);
+        this.entityData.define(ANIMATION, "undefined");
+        this.entityData.define(TEXTURE, "white_ape");
+    }
 
-	public void setTexture(String texture) {
-		this.entityData.set(TEXTURE, texture);
-	}
+    public void setTexture(String texture) {
+        this.entityData.set(TEXTURE, texture);
+    }
 
-	public String getTexture() {
-		return this.entityData.get(TEXTURE);
-	}
+    public String getTexture() {
+        return this.entityData.get(TEXTURE);
+    }
 
     @Override
     protected void registerGoals() {
@@ -97,6 +97,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             protected double getAttackReachSqr(LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth() * entity.getBbWidth();
             }
+
             @Override
             public boolean canUse() {
                 if (this.mob.getTarget() instanceof Player player && player.isCreative()) {
@@ -114,38 +115,39 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         this.goalSelector.addGoal(8, new FollowParentGoal(this, 0.8));
     }
 
-	@Override
-	public MobType getMobType() {
-		return MobType.UNDEFINED;
-	}
+    @Override
+    public MobType getMobType() {
+        return MobType.UNDEFINED;
+    }
 
-	protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
-		super.dropCustomDeathLoot(source, looting, recentlyHitIn);
-		this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_APE_MEAT.get()));
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHitIn) {
+        super.dropCustomDeathLoot(source, looting, recentlyHitIn);
+        this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_APE_MEAT.get()));
 
         if (!this.level().isClientSide() && Math.random() < 0.3) {
             this.spawnAtLocation(new ItemStack(MountainsPoemModItems.WHITE_APE_CURVED_NAILS.get()));
         }
-	}
+    }
 
-	@Override
-	public SoundEvent getAmbientSound() {
-		return MountainsPoemModSounds.WHITE_MONKEYS.get();
-	}
+    @Override
+    public SoundEvent getAmbientSound() {
+        return MountainsPoemModSounds.WHITE_MONKEYS.get();
+    }
 
-	@Override
-	public SoundEvent getHurtSound(DamageSource ds) {
-		return MountainsPoemModSounds.MONKEY_HURT.get();
-	}
+    @Override
+    public SoundEvent getHurtSound(DamageSource ds) {
+        return MountainsPoemModSounds.MONKEY_HURT.get();
+    }
 
-	@Override
-	public SoundEvent getDeathSound() {
-		return MountainsPoemModSounds.MONKEY_HURT.get();
-	}
+    @Override
+    public SoundEvent getDeathSound() {
+        return MountainsPoemModSounds.MONKEY_HURT.get();
+    }
 
-	@Override
-	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
-		super.thunderHit(serverWorld, lightningBolt);
+    @Override
+    public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
+        super.thunderHit(serverWorld, lightningBolt);
         if ((Entity) this instanceof WhiteMonkeyEntity monkey)
             monkey.setAnimation("hurt");
     }
@@ -153,7 +155,7 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
-        if (hurt && !level().isClientSide() && level() instanceof ServerLevel serverLevel) {
+        if (hurt && !this.level().isClientSide() && this.level() instanceof ServerLevel serverLevel) {
             Entity attacker = source.getEntity();
             if (attacker instanceof LivingEntity livingAttacker && !(attacker instanceof WhiteMonkeyEntity)) {
 
@@ -161,9 +163,9 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                     return hurt;
                 }
 
-                setTarget(livingAttacker);
+                this.setTarget(livingAttacker);
 
-                List<WhiteMonkeyEntity> allies = serverLevel.getEntitiesOfClass(WhiteMonkeyEntity.class, getBoundingBox().inflate(20));
+                List<WhiteMonkeyEntity> allies = serverLevel.getEntitiesOfClass(WhiteMonkeyEntity.class, this.getBoundingBox().inflate(20));
                 for (WhiteMonkeyEntity monkey : allies) {
                     if (monkey != this) {
                         monkey.setTarget(livingAttacker);
@@ -171,10 +173,10 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                     }
                 }
 
-                if (allies.size() <= 1 && getHealth() <= 10.0F) {
+                if (allies.size() <= 1 && this.getHealth() <= 10.0F) {
                     this.animationprocedure = "play";
 
-                    List<WhiteMonkeyEntity> farAllies = serverLevel.getEntitiesOfClass(WhiteMonkeyEntity.class, getBoundingBox().inflate(100));
+                    List<WhiteMonkeyEntity> farAllies = serverLevel.getEntitiesOfClass(WhiteMonkeyEntity.class, this.getBoundingBox().inflate(100));
                     for (WhiteMonkeyEntity monkey : farAllies) {
                         if (monkey != this) {
                             monkey.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50 * 20, 0));
@@ -188,73 +190,73 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         return hurt;
     }
 
-	@Override
-	public void die(DamageSource source) {
-		super.die(source);
-		LevelAccessor world = this.level();
-		double x = this.getX();
-		double y = this.getY();
-		double z = this.getZ();
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
         if (!this.isBaby()) {
-			if (this.isOnFire()) {
-				if (!world.isClientSide() && world.getServer() != null) {
-					BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-					for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"entities/bai_yuan_2"))
-							.getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
-									.withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
-						if (world instanceof ServerLevel _level) {
-							ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
-							entityToSpawn.setPickUpDelay(0);
-							entityToSpawn.setUnlimitedLifetime();
-							_level.addFreshEntity(entityToSpawn);
-						}
-					}
-				}
-			} else {
-				if (!world.isClientSide() && world.getServer() != null) {
-					BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-					for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"entities/bai_yuan_1"))
-							.getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
-									.withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
-						if (world instanceof ServerLevel _level) {
-							ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
-							entityToSpawn.setPickUpDelay(0);
-							entityToSpawn.setUnlimitedLifetime();
-							_level.addFreshEntity(entityToSpawn);
-						}
-					}
-				}
-			}
-		}
-	}
+            if (this.isOnFire()) {
+                if (!world.isClientSide() && world.getServer() != null) {
+                    BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/bai_yuan_2"))
+                            .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
+                                    .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
+                        if (world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
+                            entityToSpawn.setPickUpDelay(0);
+                            entityToSpawn.setUnlimitedLifetime();
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    }
+                }
+            } else {
+                if (!world.isClientSide() && world.getServer() != null) {
+                    BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "entities/bai_yuan_1"))
+                            .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
+                                    .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
+                        if (world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
+                            entityToSpawn.setPickUpDelay(0);
+                            entityToSpawn.setUnlimitedLifetime();
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    }
+                }
+            }
+        }
+    }
 
-	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
-		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		if ((Entity) this instanceof WhiteMonkeyEntity monkey && monkey.isBaby())
-			switch (monkey.animationprocedure) {
-				case "idle" -> monkey.setAnimation("idle2");
-				case "attack" -> monkey.setAnimation("attack2");
-				case "walk" -> monkey.setAnimation("walk2");
-				case "sprint" -> monkey.setAnimation("sprint2");
-				case "dead" -> monkey.setAnimation("dead2");
-				case "swim" -> monkey.setAnimation("swim2");
-			}
-		return retval;
-	}
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
+        SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
+        if ((Entity) this instanceof WhiteMonkeyEntity monkey && monkey.isBaby())
+            switch (monkey.animationprocedure) {
+                case "idle" -> monkey.setAnimation("idle2");
+                case "attack" -> monkey.setAnimation("attack2");
+                case "walk" -> monkey.setAnimation("walk2");
+                case "sprint" -> monkey.setAnimation("sprint2");
+                case "dead" -> monkey.setAnimation("dead2");
+                case "swim" -> monkey.setAnimation("swim2");
+            }
+        return retval;
+    }
 
-	@Override
-	public void addAdditionalSaveData(CompoundTag compound) {
-		super.addAdditionalSaveData(compound);
-		compound.putString("Texture", this.getTexture());
-	}
+    @Override
+    public void addAdditionalSaveData(CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        compound.putString("Texture", this.getTexture());
+    }
 
-	@Override
-	public void readAdditionalSaveData(CompoundTag compound) {
-		super.readAdditionalSaveData(compound);
-		if (compound.contains("Texture"))
-			this.setTexture(compound.getString("Texture"));
-	}
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        if (compound.contains("Texture"))
+            this.setTexture(compound.getString("Texture"));
+    }
 
     private int PICKCD = 0;
     private int CDTime = -1;
@@ -265,27 +267,27 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         Level world = this.level();
 
         if (!world.isClientSide()) {
-            if (PICKCD > 0) PICKCD--;
+            if (this.PICKCD > 0) this.PICKCD--;
 
-            if (CDTime > 0) {
-                CDTime--;
-            } else if (CDTime == 0) {
-                CDTime = -1;
-                int count = 3 + random.nextInt(2);
+            if (this.CDTime > 0) {
+                this.CDTime--;
+            } else if (this.CDTime == 0) {
+                this.CDTime = -1;
+                int count = 3 + this.random.nextInt(2);
                 for (int i = 0; i < count; i++) {
                     this.spawnAtLocation(new ItemStack(MountainsPoemModItems.YAN_FRUIT.get()));
                 }
             }
 
-            if (PICKCD == 0 && this.isAlive() && !this.isDeadOrDying()) {
+            if (this.PICKCD == 0 && this.isAlive() && !this.isDeadOrDying()) {
                 BlockPos pos = this.blockPosition();
-                boolean hasYanLeaves = SC(pos.above());
+                boolean hasYanLeaves = this.SC(pos.above());
                 boolean onGrass = world.getBlockState(pos.below()).is(Blocks.DIRT_PATH) || world.getBlockState(pos.below()).is(Blocks.GRASS_BLOCK);
 
                 if (hasYanLeaves && onGrass) {
-                    PICKCD = 200 + random.nextInt(101);
+                    this.PICKCD = 200 + this.random.nextInt(101);
                     if (Math.random() < 0.1) {
-                        Pick((ServerLevel) world);
+                        this.Pick((ServerLevel) world);
                     }
                 }
             }
@@ -324,9 +326,9 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, state);
 
             for (int i = 0; i < 4; i++) {
-                double x = this.getX() + (random.nextDouble() - 0.5) * 0.5;
+                double x = this.getX() + (this.random.nextDouble() - 0.5) * 0.5;
                 double y = this.getY();
-                double z = this.getZ() + (random.nextDouble() - 0.5) * 0.5;
+                double z = this.getZ() + (this.random.nextDouble() - 0.5) * 0.5;
 
                 _level.sendParticles(particle, x, y, z, 1, 0.1, 0.1, 0.1, 0);
             }
@@ -345,24 +347,24 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
                 stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
 
                 for (int i = 0; i < 4; i++) {
-                    double x = getX() + (random.nextDouble() - 0.5);
-                    double y = getY() + random.nextDouble() * 1.5;
-                    double z = getZ() + (random.nextDouble() - 0.5);
+                    double x = this.getX() + (this.random.nextDouble() - 0.5);
+                    double y = this.getY() + this.random.nextDouble() * 1.5;
+                    double z = this.getZ() + (this.random.nextDouble() - 0.5);
                     _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_M.get(),
                             x, y, z, 1, 0, 0, 0, 0.1);
                 }
 
-                if (random.nextFloat() < 0.2F) {
-                    int count = 1 + random.nextInt(2);
-                    spawnAtLocation(MountainsPoemModItems.YAN_FRUIT.get(), count);
+                if (this.random.nextFloat() < 0.2F) {
+                    int count = 1 + this.random.nextInt(2);
+                    this.spawnAtLocation(MountainsPoemModItems.YAN_FRUIT.get(), count);
                 }
                 return InteractionResult.SUCCESS;
             }
 
             if (stack.is(Items.SHEARS)) {
                 stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-                if (random.nextFloat() < 0.8F) {
-                    spawnAtLocation(MountainsPoemModItems.WHITE_APE_CURVED_NAILS.get());
+                if (this.random.nextFloat() < 0.8F) {
+                    this.spawnAtLocation(MountainsPoemModItems.WHITE_APE_CURVED_NAILS.get());
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -371,82 +373,82 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         return super.interactAt(player, vec, hand);
     }
 
-	@Override
-	public EntityDimensions getDimensions(Pose p_33597_) {
-		return super.getDimensions(p_33597_).scale((float) 1);
-	}
+    @Override
+    public EntityDimensions getDimensions(Pose p_33597_) {
+        return super.getDimensions(p_33597_).scale((float) 1);
+    }
 
-	@Override
-	public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-		WhiteMonkeyEntity retval = MountainsPoemModEntities.WHITE_APE.get().create(serverWorld);
-		retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
-		return retval;
-	}
+    @Override
+    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
+        WhiteMonkeyEntity retval = MountainsPoemModEntities.WHITE_APE.get().create(serverWorld);
+        retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
+        return retval;
+    }
 
-	@Override
-	public boolean isFood(ItemStack stack) {
-		return List.of(MountainsPoemModItems.YAN_FRUIT.get(), MountainsPoemModItems.GOLDEN_YAN_FRUIT.get()).contains(stack.getItem());
-	}
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return List.of(MountainsPoemModItems.YAN_FRUIT.get(), MountainsPoemModItems.GOLDEN_YAN_FRUIT.get()).contains(stack.getItem());
+    }
 
-	@Override
-	public void aiStep() {
-		super.aiStep();
-		this.updateSwingTime();
-	}
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        this.updateSwingTime();
+    }
 
-	public static void init() {
-		SpawnPlacements.register(MountainsPoemModEntities.WHITE_APE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				(entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
-	}
+    public static void init() {
+        SpawnPlacements.register(MountainsPoemModEntities.WHITE_APE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+    }
 
-	public static AttributeSupplier.Builder createAttributes() {
-		AttributeSupplier.Builder builder = Mob.createMobAttributes();
-		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
-		builder = builder.add(Attributes.MAX_HEALTH, 30);
-		builder = builder.add(Attributes.ARMOR, 0);
-		builder = builder.add(Attributes.ATTACK_DAMAGE, 18);
-		builder = builder.add(Attributes.FOLLOW_RANGE, 16);
-		return builder;
-	}
+    public static AttributeSupplier.Builder createAttributes() {
+        AttributeSupplier.Builder builder = createMobAttributes();
+        builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
+        builder = builder.add(Attributes.MAX_HEALTH, 30);
+        builder = builder.add(Attributes.ARMOR, 0);
+        builder = builder.add(Attributes.ATTACK_DAMAGE, 18);
+        builder = builder.add(Attributes.FOLLOW_RANGE, 16);
+        return builder;
+    }
 
-	private PlayState movementPredicate(AnimationState event) {
-		if (this.animationprocedure.equals("empty")) {
-			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+    private PlayState movementPredicate(AnimationState event) {
+        if (this.animationprocedure.equals("empty")) {
+            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-			) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-			}
-			if (this.isDeadOrDying()) {
-				return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-			}
-			if (this.isInWaterOrBubble()) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-			}
-			if (this.isSprinting()) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-			}
-			return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
-		}
-		return PlayState.STOP;
-	}
+            ) {
+                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+            }
+            if (this.isDeadOrDying()) {
+                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+            }
+            if (this.isInWaterOrBubble()) {
+                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+            }
+            if (this.isSprinting()) {
+                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+            }
+            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        }
+        return PlayState.STOP;
+    }
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
-		if (this.getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
-			this.swinging = true;
-			this.lastSwing = this.level().getGameTime();
-		}
-		if (this.swinging && this.lastSwing + 7L <= this.level().getGameTime()) {
-			this.swinging = false;
-		}
-		if (this.swinging && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-			event.getController().forceAnimationReset();
-			return event.setAndContinue(RawAnimation.begin().thenPlay("attack"));
-		}
-		return PlayState.CONTINUE;
-	}
+    private PlayState attackingPredicate(AnimationState event) {
+        double d1 = this.getX() - this.xOld;
+        double d0 = this.getZ() - this.zOld;
+        float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+        if (this.getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
+            this.swinging = true;
+            this.lastSwing = this.level().getGameTime();
+        }
+        if (this.swinging && this.lastSwing + 7L <= this.level().getGameTime()) {
+            this.swinging = false;
+        }
+        if (this.swinging && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
+            event.getController().forceAnimationReset();
+            return event.setAndContinue(RawAnimation.begin().thenPlay("attack"));
+        }
+        return PlayState.CONTINUE;
+    }
 
     private PlayState procedurePredicate(AnimationState event) {
         if (!this.animationprocedure.equals("empty")) {
@@ -457,36 +459,36 @@ public class WhiteMonkeyEntity extends Animal implements GeoEntity {
         return PlayState.STOP;
     }
 
-	@Override
-	protected void tickDeath() {
-		++this.deathTime;
-		if (this.deathTime == 20) {
-			this.remove(WhiteMonkeyEntity.RemovalReason.KILLED);
-			this.dropExperience();
-			LevelAccessor world = this.level();
-			if (Math.random() < 0.3)
-				if (world instanceof ServerLevel _level)
-					_level.addFreshEntity(new ExperienceOrb(_level, this.getX(), this.getY(), this.getZ(), 2));
-		}
-	}
+    @Override
+    protected void tickDeath() {
+        ++this.deathTime;
+        if (this.deathTime == 20) {
+            this.remove(WhiteMonkeyEntity.RemovalReason.KILLED);
+            this.dropExperience();
+            LevelAccessor world = this.level();
+            if (Math.random() < 0.3)
+                if (world instanceof ServerLevel _level)
+                    _level.addFreshEntity(new ExperienceOrb(_level, this.getX(), this.getY(), this.getZ(), 2));
+        }
+    }
 
-	public String getSyncedAnimation() {
-		return this.entityData.get(ANIMATION);
-	}
+    public String getSyncedAnimation() {
+        return this.entityData.get(ANIMATION);
+    }
 
-	public void setAnimation(String animation) {
-		this.entityData.set(ANIMATION, animation);
-	}
+    public void setAnimation(String animation) {
+        this.entityData.set(ANIMATION, animation);
+    }
 
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-		data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
-		data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-		data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
-	}
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
+        data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
+        data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+    }
 
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
-	}
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
 }

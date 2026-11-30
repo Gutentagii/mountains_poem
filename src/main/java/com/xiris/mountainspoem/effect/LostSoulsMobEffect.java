@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.effect;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -20,17 +19,17 @@ import java.util.Comparator;
 import java.util.List;
 
 public class LostSoulsMobEffect extends MobEffect {
-	public LostSoulsMobEffect() {
-		super(MobEffectCategory.HARMFUL, -15500954);
-	}
+    public LostSoulsMobEffect() {
+        super(MobEffectCategory.HARMFUL, -15500954);
+    }
 
-	@Override
-	public void applyEffectTick(LivingEntity entity, int amplifier) {
+    @Override
+    public void applyEffectTick(LivingEntity entity, int amplifier) {
         LevelAccessor world = entity.level();
         double x = entity.getX();
         double y = entity.getY();
         double z = entity.getZ();
-        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"souls_block")))) {
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).is(BlockTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "souls_block")))) {
             entity.setInvisible(true);
         } else {
             final Vec3 _center = new Vec3(x, y, z);
@@ -44,8 +43,8 @@ public class LostSoulsMobEffect extends MobEffect {
         }
     }
 
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return true;
-	}
+    @Override
+    public boolean isDurationEffectTick(int duration, int amplifier) {
+        return true;
+    }
 }

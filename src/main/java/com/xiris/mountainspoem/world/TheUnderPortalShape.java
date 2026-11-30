@@ -6,13 +6,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.portal.PortalInfo;
 import net.minecraft.world.level.portal.PortalShape;
 import net.minecraft.world.phys.Vec3;
@@ -38,7 +36,7 @@ public class TheUnderPortalShape {
 
     @Nullable
     private BlockPos bottomLeft;
-    private int height;
+    private final int height;
     private final int width;
 
     public static Optional<TheUnderPortalShape> findEmptyPortalShape(LevelAccessor level, BlockPos pos, Direction.Axis axis) {
@@ -46,8 +44,8 @@ public class TheUnderPortalShape {
     }
 
     public static Optional<TheUnderPortalShape> findPortalShape(LevelAccessor level, BlockPos pos,
-                                                                 Predicate<TheUnderPortalShape> predicate,
-                                                                 Direction.Axis axis) {
+                                                                Predicate<TheUnderPortalShape> predicate,
+                                                                Direction.Axis axis) {
         Optional<TheUnderPortalShape> shape = Optional.of(new TheUnderPortalShape(level, pos, axis)).filter(predicate);
         if (shape.isPresent()) {
             return shape;
@@ -164,7 +162,7 @@ public class TheUnderPortalShape {
     public void createPortalBlocks() {
         BlockState state = MountainsPoemModBlocks.THE_UNDER_PORTAL.get()
                 .defaultBlockState()
-                .setValue(net.minecraft.world.level.block.NetherPortalBlock.AXIS, this.axis);
+                .setValue(NetherPortalBlock.AXIS, this.axis);
         BlockPos.betweenClosed(this.bottomLeft,
                         this.bottomLeft.relative(Direction.UP, this.height - 1).relative(this.rightDir, this.width - 1))
                 .forEach(pos -> {

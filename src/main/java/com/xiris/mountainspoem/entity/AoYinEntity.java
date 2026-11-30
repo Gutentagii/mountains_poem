@@ -119,17 +119,17 @@ public class AoYinEntity extends Animal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ao_yin1"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ao_yin1"));
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ao_yin1"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ao_yin1"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"ao_yin2"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "ao_yin2"));
     }
 
     @Override
@@ -161,7 +161,7 @@ public class AoYinEntity extends Animal implements GeoEntity {
         final Vec3 _center = this.position();
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
-            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"human")))) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "human")))) {
                 if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
                     _entity.addEffect(new MobEffectInstance(MountainsPoemModMobEffects.CRAZY.get(), 60, 1, false, true));
             }
@@ -195,11 +195,11 @@ public class AoYinEntity extends Animal implements GeoEntity {
 
     public static void init() {
         SpawnPlacements.register(MountainsPoemModEntities.AO_YIN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
+                (entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && checkMobSpawnRules(entityType, world, reason, pos, random)));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
         builder = builder.add(Attributes.MAX_HEALTH, 80);
         builder = builder.add(Attributes.ARMOR, 0);
@@ -240,7 +240,7 @@ public class AoYinEntity extends Animal implements GeoEntity {
         if (this.getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
             this.swinging = true;
             this.lastSwing = this.level().getGameTime();
-            Shake();
+            this.Shake();
         }
 
         if (this.swinging && this.lastSwing + 7L <= this.level().getGameTime()) {
@@ -259,12 +259,13 @@ public class AoYinEntity extends Animal implements GeoEntity {
 
     private void Shake() {
         if (!this.level().isClientSide()) return;
-        shakeTime = Mth.nextInt(RandomSource.create(), 30, 40);
+        this.shakeTime = Mth.nextInt(RandomSource.create(), 30, 40);
     }
 
+    @Override
     public void tick() {
         super.tick();
-        if (shakeTime > 0) {
+        if (this.shakeTime > 0) {
             RandomSource random = RandomSource.create();
 
             for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(10.0D))) {
@@ -279,7 +280,7 @@ public class AoYinEntity extends Animal implements GeoEntity {
                 player.lookAt(EntityAnchorArgument.Anchor.EYES, targetPos);
             }
 
-            shakeTime--;
+            this.shakeTime--;
         }
     }
 

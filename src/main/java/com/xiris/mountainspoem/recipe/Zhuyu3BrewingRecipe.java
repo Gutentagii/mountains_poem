@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.recipe;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
@@ -17,27 +16,27 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class Zhuyu3BrewingRecipe implements IBrewingRecipe {
-	@SubscribeEvent
-	public static void init(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> BrewingRecipeRegistry.addRecipe(new Zhuyu3BrewingRecipe()));
-	}
+    @SubscribeEvent
+    public static void init(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> BrewingRecipeRegistry.addRecipe(new Zhuyu3BrewingRecipe()));
+    }
 
-	@Override
-	public boolean isInput(ItemStack input) {
-		Item inputItem = input.getItem();
-		return (inputItem == Items.POTION || inputItem == Items.SPLASH_POTION || inputItem == Items.LINGERING_POTION) && PotionUtils.getPotion(input) == Potions.WATER;
-	}
+    @Override
+    public boolean isInput(ItemStack input) {
+        Item inputItem = input.getItem();
+        return (inputItem == Items.POTION || inputItem == Items.SPLASH_POTION || inputItem == Items.LINGERING_POTION) && PotionUtils.getPotion(input) == Potions.WATER;
+    }
 
-	@Override
-	public boolean isIngredient(ItemStack ingredient) {
-		return Ingredient.of(new ItemStack(MountainsPoemModBlocks.ZHUYU_GRASS.get())).test(ingredient);
-	}
+    @Override
+    public boolean isIngredient(ItemStack ingredient) {
+        return Ingredient.of(new ItemStack(MountainsPoemModBlocks.ZHUYU_GRASS.get())).test(ingredient);
+    }
 
-	@Override
-	public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
-		if (this.isInput(input) && this.isIngredient(ingredient)) {
-			return new ItemStack(MountainsPoemModItems.ZHUYU_GRASS_JUICE.get());
-		}
-		return ItemStack.EMPTY;
-	}
+    @Override
+    public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
+        if (this.isInput(input) && this.isIngredient(ingredient)) {
+            return new ItemStack(MountainsPoemModItems.ZHUYU_GRASS_JUICE.get());
+        }
+        return ItemStack.EMPTY;
+    }
 }

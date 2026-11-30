@@ -1,53 +1,50 @@
 package com.xiris.mountainspoem.item.tool;
 
-import com.xiris.mountainspoem.registry.MountainsPoemModBlocks;
-import com.xiris.mountainspoem.registry.MountainsPoemModItems;
 import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
-import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-
-import java.util.List;
-
-import static net.minecraft.world.level.block.WeatheringCopper.WeatherState.*;
 
 public class BLOOD_COPPER_AXE extends AxeItem {
     public BLOOD_COPPER_AXE() {
         super(new Tier() {
+            @Override
             public int getUses() {
                 return 3044;
             }
 
+            @Override
             public float getSpeed() {
                 return 10f;
             }
 
+            @Override
             public float getAttackDamageBonus() {
                 return 9f;
             }
 
+            @Override
             public int getLevel() {
                 return 5;
             }
 
+            @Override
             public int getEnchantmentValue() {
                 return 20;
             }
 
+            @Override
             public Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
@@ -62,10 +59,10 @@ public class BLOOD_COPPER_AXE extends AxeItem {
     public void inventoryTick(ItemStack stack, Level world, Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, world, entity, slot, selected);
 
-        if (ShakeTime > 0 && world.isClientSide() && entity instanceof Player player) {
+        if (this.ShakeTime > 0 && world.isClientSide() && entity instanceof Player player) {
             RandomSource random = RandomSource.create();
 
-            for (Player ignored : world.getEntitiesOfClass(Player.class, shakeT.getBoundingBox().inflate(10))) {
+            for (Player ignored : world.getEntitiesOfClass(Player.class, this.shakeT.getBoundingBox().inflate(10))) {
                 Vec3 eyePos = player.getEyePosition(1.0F);
                 Vec3 lookVec = player.getLookAngle();
 
@@ -77,7 +74,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
                 player.lookAt(EntityAnchorArgument.Anchor.EYES, targetPos);
             }
 
-            ShakeTime--;
+            this.ShakeTime--;
         }
     }
 
@@ -90,7 +87,7 @@ public class BLOOD_COPPER_AXE extends AxeItem {
             RandomSource random = RandomSource.create();
 
             if (world.isClientSide) {
-                ShakeTime = Mth.nextInt(random, 30, 40);
+                this.ShakeTime = Mth.nextInt(random, 30, 40);
             }
 
             for (int i = 0; i < 4; i++) {

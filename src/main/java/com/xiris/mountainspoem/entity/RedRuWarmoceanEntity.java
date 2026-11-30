@@ -160,7 +160,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"red_ru"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "red_ru"));
     }
 
     @Override
@@ -212,7 +212,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
         double z = this.getZ();
         this.setAirSupply(400);
 
-        if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"deleted_mod_element")))
+        if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "deleted_mod_element")))
             this.setTexture("red_ru_hot");
         if (world.getBiome(BlockPos.containing(x, y, z)).is(ResourceLocation.fromNamespaceAndPath("minecraft", "swamp")))
             this.setTexture("red_ru_hot");
@@ -303,7 +303,7 @@ public class RedRuWarmoceanEntity extends PathfinderMob implements GeoEntity {
 
     // 属性（已修复）
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.3D)
                 .add(Attributes.MAX_HEALTH, 15.0D)
                 .add(Attributes.ARMOR, 0.0D)

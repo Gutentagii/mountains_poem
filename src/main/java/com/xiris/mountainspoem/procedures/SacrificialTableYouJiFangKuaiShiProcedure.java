@@ -4,7 +4,6 @@ import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.entity.SouthMountainGodEntity;
 import com.xiris.mountainspoem.registry.*;
 import com.xiris.mountainspoem.util.BlockStateUtil;
-import com.xiris.mountainspoem.registry.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -17,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,10 +40,10 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
             entity.getMainHandItem().shrink(1);
             if (world instanceof ServerLevel _level) {
                 if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                        (ServerLevel)_level,
-                        BlockPos.containing(x, y, z),
-                        MobSpawnType.TRIGGERED
+                    EntityType.LIGHTNING_BOLT.spawn(
+                            _level,
+                            BlockPos.containing(x, y, z),
+                            MobSpawnType.TRIGGERED
                     );
                 }
                 _level.sendParticles(MountainsPoemModParticleTypes.SACRIFICE_A.get(), x, y, z, 8, 3, 3, 3, 1);
@@ -54,10 +54,10 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
             entity.getMainHandItem().shrink(1);
             if (world instanceof ServerLevel _level) {
                 if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                        (ServerLevel)_level,
-                        BlockPos.containing(x, y, z),
-                        MobSpawnType.TRIGGERED
+                    EntityType.LIGHTNING_BOLT.spawn(
+                            _level,
+                            BlockPos.containing(x, y, z),
+                            MobSpawnType.TRIGGERED
                     );
                 }
                 if (Math.random() < 0.5)
@@ -79,8 +79,8 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
             }
             if (world instanceof ServerLevel _level) {
                 if (_level instanceof ServerLevel) {
-                    net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.spawn(
-                            (ServerLevel)_level,
+                    EntityType.LIGHTNING_BOLT.spawn(
+                            _level,
                             BlockPos.containing(x, y, z),
                             MobSpawnType.TRIGGERED
                     );
@@ -89,7 +89,7 @@ public class SacrificialTableYouJiFangKuaiShiProcedure {
             }
             BlockStateUtil.replaceBlock(world, pos, MountainsPoemModBlocks.SACRIFICIAL_TABLE.get(), true);
             if (world instanceof ServerLevel _level)
-                _level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+                _level.addFreshEntity(new ItemEntity(
                         _level, x, y, z,
                         MountainsPoemModBlocks.WHITE_JIAN_GRASS_MAT.get().asItem().getDefaultInstance()
                 ));

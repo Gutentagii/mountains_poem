@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item.tool;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
@@ -26,37 +25,43 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class BloodCopperDaggerAxeItem extends SwordItem {
-	public BloodCopperDaggerAxeItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 940;
-			}
+    public BloodCopperDaggerAxeItem() {
+        super(new Tier() {
+            @Override
+            public int getUses() {
+                return 940;
+            }
 
-			public float getSpeed() {
-				return 5f;
-			}
+            @Override
+            public float getSpeed() {
+                return 5f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 9.5f;
-			}
+            @Override
+            public float getAttackDamageBonus() {
+                return 9.5f;
+            }
 
-			public int getLevel() {
-				return 1;
-			}
+            @Override
+            public int getLevel() {
+                return 1;
+            }
 
-			public int getEnchantmentValue() {
-				return 24;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 24;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
-			}
-		}, 3, -3.2f, new Item.Properties());
-	}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.BLOODCOPPERPLATE.get()));
+            }
+        }, 3, -3.2f, new Item.Properties());
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             if (Math.random() < 0.4) {
@@ -66,17 +71,17 @@ public class BloodCopperDaggerAxeItem extends SwordItem {
                     _entity.addEffect(new MobEffectInstance(MobEffects.HARM, Mth.nextInt(RandomSource.create(), 1, 8), 0));
             }
         if (Math.random() < 0.3) {
-            ((Entity) entity).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), Mth.nextInt(RandomSource.create(), 2, 5));
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.PLAYER_ATTACK)), Mth.nextInt(RandomSource.create(), 2, 5));
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.CRIT, entity.getX(), entity.getY(), entity.getZ(), 8, 1, 1, 1, 1);
         }
         return retval;
-	}
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
         if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"copper_ge_2")});
+            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "copper_ge_2")});
     }
 }

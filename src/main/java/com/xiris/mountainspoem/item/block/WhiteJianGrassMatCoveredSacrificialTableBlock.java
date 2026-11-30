@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.item.block;
 
 import com.xiris.mountainspoem.item.block.entity.WhiteJianGrassMatCoveredSacrificialTableBlockEntity;
-import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
 import com.xiris.mountainspoem.procedures.SacrificialTableYouJiFangKuaiShiProcedure;
+import com.xiris.mountainspoem.registry.MountainsPoemModParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

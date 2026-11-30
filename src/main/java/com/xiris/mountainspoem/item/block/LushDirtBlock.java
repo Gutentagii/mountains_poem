@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -35,20 +36,20 @@ public class LushDirtBlock extends Block {
             double z = pos.getZ() + 0.5;
 
             if (serverLevel.isDay()) {
-                spawnItem(serverLevel, x, y, z, Items.WHEAT_SEEDS);
+                this.spawnItem(serverLevel, x, y, z, Items.WHEAT_SEEDS);
             }
 
             if (serverLevel.isThundering()) {
-                spawnItem(serverLevel, x, y, z, Items.PUMPKIN_SEEDS);
+                this.spawnItem(serverLevel, x, y, z, Items.PUMPKIN_SEEDS);
             }
 
             if (serverLevel.isRaining() && !serverLevel.isThundering()) {
-                spawnItem(serverLevel, x, y, z, Items.BEETROOT_SEEDS);
+                this.spawnItem(serverLevel, x, y, z, Items.BEETROOT_SEEDS);
             }
         }
     }
 
-    private void spawnItem(ServerLevel level, double x, double y, double z, net.minecraft.world.item.Item item) {
+    private void spawnItem(ServerLevel level, double x, double y, double z, Item item) {
         ItemEntity itemEntity = new ItemEntity(level, x, y, z, new ItemStack(item));
         level.addFreshEntity(itemEntity);
     }

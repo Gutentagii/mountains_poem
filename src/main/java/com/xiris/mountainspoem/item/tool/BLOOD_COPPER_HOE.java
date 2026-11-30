@@ -13,26 +13,32 @@ import net.minecraft.world.level.block.state.BlockState;
 public class BLOOD_COPPER_HOE extends HoeItem {
     public BLOOD_COPPER_HOE() {
         super(new Tier() {
+            @Override
             public int getUses() {
                 return 3044;
             }
 
+            @Override
             public float getSpeed() {
                 return 10f;
             }
 
+            @Override
             public float getAttackDamageBonus() {
                 return 10f;
             }
 
+            @Override
             public int getLevel() {
                 return 5;
             }
 
+            @Override
             public int getEnchantmentValue() {
                 return 20;
             }
 
+            @Override
             public Ingredient getRepairIngredient() {
                 return Ingredient.of();
             }
@@ -43,11 +49,11 @@ public class BLOOD_COPPER_HOE extends HoeItem {
     public boolean mineBlock(ItemStack stack, Level world, BlockState state, BlockPos pos, LivingEntity entity) {
         if (!world.isClientSide()) {
             if (state.is(Blocks.TORCHFLOWER)) {
-                spawnSeeds(world, pos, Items.TORCHFLOWER_SEEDS);
+                this.spawnSeeds(world, pos, Items.TORCHFLOWER_SEEDS);
             }
 
             if (state.is(Blocks.PITCHER_CROP) && state.getValue(CropBlock.AGE) == 4) {
-                spawnSeeds(world, pos, Items.PITCHER_POD);
+                this.spawnSeeds(world, pos, Items.PITCHER_POD);
             }
         }
 

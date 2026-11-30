@@ -22,7 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -93,22 +96,18 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
         ItemStack held = entity.getItemInHand(hand);
 
 
-        if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge","cooked_rice")))) {
-            playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
+        if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "cooked_rice")))) {
+            this.playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
             held.shrink(1);
             if (!world.isClientSide)
-                spawnItem((ServerLevel) world, pos, this.rice.get());
-        }
-
-        else if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "mantou")))) {
-            playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
+                this.spawnItem((ServerLevel) world, pos, this.rice.get());
+        } else if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "mantou")))) {
+            this.playSound(world, pos, MountainsPoemModSounds.MEAT_SAUCE.get(), 1, 1);
             held.shrink(1);
             if (!world.isClientSide)
-                spawnItem((ServerLevel) world, pos, this.manTou.get());
-        }
-
-        else {
-            playSound(world, pos, SoundEvents.GENERIC_EAT, 1, 1);
+                this.spawnItem((ServerLevel) world, pos, this.manTou.get());
+        } else {
+            this.playSound(world, pos, SoundEvents.GENERIC_EAT, 1, 1);
             if (entity.getFoodData() != null) {
                 entity.getFoodData().setFoodLevel(entity.getFoodData().getFoodLevel() + 5);
                 entity.getFoodData().setSaturation(entity.getFoodData().getSaturationLevel() + 3);

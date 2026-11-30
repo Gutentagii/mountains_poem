@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
-import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;
 
 public class BronzeDevourerPieceArmorRenderer extends GeoArmorRenderer<BronzeDevourerPieceItem> {
@@ -16,29 +15,29 @@ public class BronzeDevourerPieceArmorRenderer extends GeoArmorRenderer<BronzeDev
 
     @Override
     protected void applyBoneVisibilityBySlot(EquipmentSlot slot) {
-        setBoneVisible(this.head, false);
-        setBoneVisible(this.body, false);
-        setBoneVisible(this.rightArm, false);
-        setBoneVisible(this.leftArm, false);
-        setBoneVisible(this.rightLeg, false);
-        setBoneVisible(this.leftLeg, false);
-        setBoneVisible(this.rightBoot, false);
-        setBoneVisible(this.leftBoot, false);
+        this.setBoneVisible(this.head, false);
+        this.setBoneVisible(this.body, false);
+        this.setBoneVisible(this.rightArm, false);
+        this.setBoneVisible(this.leftArm, false);
+        this.setBoneVisible(this.rightLeg, false);
+        this.setBoneVisible(this.leftLeg, false);
+        this.setBoneVisible(this.rightBoot, false);
+        this.setBoneVisible(this.leftBoot, false);
 
         switch (slot) {
-            case HEAD -> setBoneVisible(this.head, true);
+            case HEAD -> this.setBoneVisible(this.head, true);
             case CHEST -> {
-                setBoneVisible(this.body, true);
-                setBoneVisible(this.rightArm, true);
-                setBoneVisible(this.leftArm, true);
+                this.setBoneVisible(this.body, true);
+                this.setBoneVisible(this.rightArm, true);
+                this.setBoneVisible(this.leftArm, true);
             }
             case LEGS -> {
-                setBoneVisible(this.rightLeg, true);
-                setBoneVisible(this.leftLeg, true);
+                this.setBoneVisible(this.rightLeg, true);
+                this.setBoneVisible(this.leftLeg, true);
             }
             case FEET -> {
-                setBoneVisible(this.rightBoot, true);
-                setBoneVisible(this.leftBoot, true);
+                this.setBoneVisible(this.rightBoot, true);
+                this.setBoneVisible(this.leftBoot, true);
             }
         }
     }

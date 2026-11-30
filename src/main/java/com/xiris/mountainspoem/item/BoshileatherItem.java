@@ -1,4 +1,3 @@
-
 package com.xiris.mountainspoem.item;
 
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
@@ -12,14 +11,14 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 
 public class BoshileatherItem extends Item {
-	public BoshileatherItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
-	}
+    public BoshileatherItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
             if (entity instanceof LivingEntity _entity)
                 _entity.removeEffect(MountainsPoemModMobEffects.LOST_SOULS.get());
         }

@@ -3,7 +3,6 @@ package com.xiris.mountainspoem.entity;
 import com.xiris.mountainspoem.MountainsPoemMod;
 import com.xiris.mountainspoem.registry.MountainsPoemModEntities;
 import com.xiris.mountainspoem.registry.MountainsPoemModSounds;
-import com.xiris.mountainspoem.procedures.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -46,6 +45,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
@@ -135,17 +135,17 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
     @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_ambient"));
     }
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_hurt"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_death"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_death"));
     }
 
     @Override
@@ -158,12 +158,12 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
         if (!this.isBaby() && world instanceof ServerLevel serverWorld) {
             if (this.getTexture().equals("lei_lion_6") || this.getTexture().equals("lei_lion_3")) {
-                dropLoot(serverWorld, x, y, z, this.isOnFire() ? "lei_b" : "lei_a");
+                this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "lei_b" : "lei_a");
             } else {
                 if (this.getTexture().equals("lei_lion") || this.getTexture().equals("lei_lion_2")) {
-                    dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_2" : "entities/leis_1");
+                    this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_2" : "entities/leis_1");
                 } else if (this.getTexture().equals("lei_lion_4") || this.getTexture().equals("lei_lion_5")) {
-                    dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_4" : "entities/leis_3");
+                    this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_4" : "entities/leis_3");
                 }
             }
         }
@@ -236,7 +236,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                 }
             } else if (this.isFood(itemstack)) {
                 this.usePlayerItem(sourceentity, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
+                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, sourceentity)) {
                     this.tame(sourceentity);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -290,7 +290,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                 this.setAnimation("hair");
 
                 if (world instanceof ServerLevel serverWorld)
-                    dropLoot(serverWorld, x, y, z, "lei_hair_1");
+                    this.dropLoot(serverWorld, x, y, z, "lei_hair_1");
 
                 if (!world.isClientSide()) {
                     world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
@@ -312,7 +312,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                 this.setAnimation("hair");
 
                 if (world instanceof ServerLevel serverWorld)
-                    dropLoot(serverWorld, x, y, z, "lei_hair_2");
+                    this.dropLoot(serverWorld, x, y, z, "lei_hair_2");
 
                 if (!world.isClientSide()) {
                     world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
@@ -406,7 +406,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.MAX_HEALTH, 50)
                 .add(Attributes.ARMOR, 0.6)

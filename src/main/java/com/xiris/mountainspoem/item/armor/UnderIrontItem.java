@@ -1,9 +1,8 @@
-
 package com.xiris.mountainspoem.item.armor;
 
 import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.render.model.armor.ModelUnder_iron;
 import com.xiris.mountainspoem.registry.MountainsPoemModItems;
+import com.xiris.mountainspoem.render.model.armor.ModelUnder_iron;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -12,7 +11,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -25,49 +27,49 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 public abstract class UnderIrontItem extends ArmorItem {
-	public UnderIrontItem(ArmorItem.Type type, Item.Properties properties) {
-		super(new ArmorMaterial() {
-			@Override
-			public int getDurabilityForType(ArmorItem.Type type) {
-				return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 44;
-			}
+    public UnderIrontItem(ArmorItem.Type type, Item.Properties properties) {
+        super(new ArmorMaterial() {
+            @Override
+            public int getDurabilityForType(ArmorItem.Type type) {
+                return new int[]{13, 15, 16, 11}[type.getSlot().getIndex()] * 44;
+            }
 
-			@Override
-			public int getDefenseForType(ArmorItem.Type type) {
-				return new int[]{5, 10, 9, 4}[type.getSlot().getIndex()];
-			}
+            @Override
+            public int getDefenseForType(ArmorItem.Type type) {
+                return new int[]{5, 10, 9, 4}[type.getSlot().getIndex()];
+            }
 
-			@Override
-			public int getEnchantmentValue() {
-				return 24;
-			}
+            @Override
+            public int getEnchantmentValue() {
+                return 24;
+            }
 
-			@Override
-			public SoundEvent getEquipSound() {
-				return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "halberd")));
-			}
+            @Override
+            public SoundEvent getEquipSound() {
+                return Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "halberd")));
+            }
 
-			@Override
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of(new ItemStack(MountainsPoemModItems.UNDER_IRONS.get()));
-			}
+            @Override
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of(new ItemStack(MountainsPoemModItems.UNDER_IRONS.get()));
+            }
 
-			@Override
-			public String getName() {
-				return "under_iron";
-			}
+            @Override
+            public String getName() {
+                return "under_iron";
+            }
 
-			@Override
-			public float getToughness() {
-				return 3f;
-			}
+            @Override
+            public float getToughness() {
+                return 3f;
+            }
 
-			@Override
-			public float getKnockbackResistance() {
-				return 1f;
-			}
-		}, type, properties);
-	}
+            @Override
+            public float getKnockbackResistance() {
+                return 1f;
+            }
+        }, type, properties);
+    }
 
     public static class Helmet extends UnderIrontItem {
         public Helmet() {
