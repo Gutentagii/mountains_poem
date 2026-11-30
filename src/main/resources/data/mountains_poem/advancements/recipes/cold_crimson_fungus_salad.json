@@ -1,0 +1,22 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:cold_crimson_fungus_salad"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:cold_crimson_fungus_salad_item"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:cooked_boyi_leg"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cooking/boyi_meat_sauce",
+      "mountains_poem:boshi_meats",
+      "mountains_poem:item_boyi_meat_sauce",
+      "mountains_poem:meat_7",
+      "mountains_poem:meats_8"
+    ]
+  }
+}

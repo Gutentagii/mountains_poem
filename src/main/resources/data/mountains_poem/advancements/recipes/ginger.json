@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:ginger",
+              "mountains_poem:ginger_slices"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cutting/ginger_slices",
+      "mountains_poem:item_ginger_slices"
+    ]
+  }
+}

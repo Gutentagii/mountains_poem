@@ -81,7 +81,6 @@ public class SpookyBronzeDevourerStatueBlock extends FallingBlock {
         }
     }
 
-
     private <T extends Entity> void summonEntity(ServerLevel level, BlockPos pos, EntityType<T> type) {
         T entity = type.create(level);
         if (entity == null) return;

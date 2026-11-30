@@ -1,10 +1,6 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPItems;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -37,12 +33,5 @@ public class JufuHumerusItem extends Item {
             }
             return itemstack;
         }
-    }
-
-    @Override
-    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
-        super.inventoryTick(itemstack, world, entity, slot, selected);
-        if (entity instanceof ServerPlayer _serverPlayer)
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "bone")});
     }
 }

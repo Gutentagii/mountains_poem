@@ -1,0 +1,28 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:lei_meat"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cooking/lei_meat_sauce",
+      "farmersdelight:cooking/lei_stew",
+      "mountains_poem:item_lei_meat_sauce",
+      "mountains_poem:lei_meats",
+      "mountains_poem:lei_stew_1",
+      "mountains_poem:meat_4",
+      "mountains_poem:meats_6"
+    ]
+  }
+}

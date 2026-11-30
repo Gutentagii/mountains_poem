@@ -1,0 +1,23 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:mantou_soaked_in_mutton_soup"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cooking/mantou_soaked_in_mutton_soup",
+      "mountains_poem:mantou_soaked_in_mutton_soup_item"
+    ]
+  }
+}

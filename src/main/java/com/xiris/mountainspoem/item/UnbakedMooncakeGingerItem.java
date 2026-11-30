@@ -1,12 +1,8 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,16 +23,5 @@ public class UnbakedMooncakeGingerItem extends Item {
         super.appendHoverText(itemstack, world, list, flag);
         list.add(Component.translatable("item.mountains_poem.item.mooncake.filling"));
         list.add(Component.translatable("item.mountains_poem.item.mooncake.ginger"));
-    }
-
-    @Override
-    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
-        super.inventoryTick(itemstack, world, entity, slot, selected);
-        if (entity instanceof ServerPlayer _serverPlayer) {
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_mooncake_ginger")});
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_mooncake_crust")});
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_mooncake_recipe")});
-            _serverPlayer.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_mooncake_recipe_2")});
-        }
     }
 }

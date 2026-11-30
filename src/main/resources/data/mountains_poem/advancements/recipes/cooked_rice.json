@@ -1,0 +1,26 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:cooked_rice",
+              "mountains_poem:raw_rice",
+              "mountains_poem:rice"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "farmersdelight:cooked_rice",
+      "mountains_poem:cooked_rice",
+      "mountains_poem:raw_rice"
+    ]
+  }
+}

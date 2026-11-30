@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:changfu_chicken"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:changfu_meats",
+      "mountains_poem:meat_5",
+      "mountains_poem:meats_4"
+    ]
+  }
+}

@@ -1,6 +1,5 @@
 package com.xiris.mountainspoem.item.block.entity;
 
-
 import com.xiris.mountainspoem.registry.MPBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;

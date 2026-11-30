@@ -99,7 +99,6 @@ public class MugwortGreenNineTailedFoxHanfuItem extends ArmorItem implements Geo
         super.appendHoverText(itemstack, world, list, flag);
     }
 
-
     private PlayState predicate(AnimationState event) {
         if (this.animationprocedure.equals("empty")) {
             event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));

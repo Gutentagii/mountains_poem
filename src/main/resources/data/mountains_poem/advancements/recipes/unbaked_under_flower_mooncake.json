@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:unbaked_under_flower_mooncake"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:baked_under_flower_mooncake_recipe",
+      "mountains_poem:baked_under_flower_mooncake_recipe_2",
+      "mountains_poem:item_under_flower_mooncake"
+    ]
+  }
+}

@@ -1,14 +1,8 @@
 package com.xiris.mountainspoem.item;
 
-import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPMobEffects;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -42,25 +36,6 @@ public class ClassicSuperDarkCuisineMooncakeItem extends Item {
                     player.drop(retval, false);
             }
             return itemstack;
-        }
-    }
-
-    @Override
-    public void inventoryTick(@NotNull ItemStack itemstack, @NotNull Level world, @NotNull Entity entity, int slot, boolean selected) {
-        super.inventoryTick(itemstack, world, entity, slot, selected);
-        if (entity instanceof ServerPlayer player) {
-            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_mooncake_crust")});
-            player.awardRecipesByKey(new ResourceLocation[]{ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "item_classic_super_dark_cuisine_mooncake")});
-            Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "make_mooncake"));
-            AdvancementProgress ap = player.getAdvancements().getOrStartProgress(advancement);
-            if (!ap.isDone())
-                for (String criteria : ap.getRemainingCriteria())
-                    player.getAdvancements().award(advancement, criteria);
-            Advancement _adv = player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "make_classic_super_dark_cuisine_mooncake"));
-            AdvancementProgress _ap = player.getAdvancements().getOrStartProgress(_adv);
-            if (!_ap.isDone())
-                for (String criteria : _ap.getRemainingCriteria())
-                    player.getAdvancements().award(_adv, criteria);
         }
     }
 }

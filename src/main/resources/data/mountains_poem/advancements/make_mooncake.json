@@ -15,8 +15,34 @@
     "hidden": false
   },
   "criteria": {
-    "make_mooncake_0": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:ancient_five_nuts_mooncake",
+              "mountains_poem:classic_super_dark_cuisine_mooncake",
+              "mountains_poem:dark_cuisine_mooncake",
+              "mountains_poem:eternal_heart_mooncake",
+              "mountains_poem:mooncake_centipede",
+              "mountains_poem:mooncake_egg_yolk",
+              "mountains_poem:mooncake_fruits",
+              "mountains_poem:mooncake_honey",
+              "mountains_poem:sanguine_mooncake",
+              "mountains_poem:unbaked_ancient_five_nuts_mooncake",
+              "mountains_poem:unbaked_cuisine_mooncake",
+              "mountains_poem:unbaked_eternal_heart_mooncake",
+              "mountains_poem:unbaked_mooncake_centipede",
+              "mountains_poem:unbaked_mooncake_egg_yolk",
+              "mountains_poem:unbaked_mooncake_fruits",
+              "mountains_poem:unbaked_mooncake_honey",
+              "mountains_poem:unbaked_sanguine_mooncake",
+              "mountains_poem:unbaked_under_flower_mooncake"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

@@ -97,7 +97,6 @@ public class BambooGreenNineTailedFoxHanfuItem extends ArmorItem implements GeoI
         super.appendHoverText(itemstack, world, list, flag);
     }
 
-
     private PlayState predicate(AnimationState event) {
         if (this.animationprocedure.equals("empty")) {
             event.getController().setAnimation(RawAnimation.begin().thenLoop("idle"));

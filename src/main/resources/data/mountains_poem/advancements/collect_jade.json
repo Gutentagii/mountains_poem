@@ -15,8 +15,19 @@
     "hidden": false
   },
   "criteria": {
-    "collect_jade_0": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:greenjade",
+              "mountains_poem:inferior_jade",
+              "mountains_poem:whitejade"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

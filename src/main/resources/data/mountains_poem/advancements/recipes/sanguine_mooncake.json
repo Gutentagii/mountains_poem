@@ -1,0 +1,25 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:sanguine_mooncake",
+              "mountains_poem:unbaked_sanguine_mooncake"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:baked_sanguine_recipe",
+      "mountains_poem:baked_sanguine_recipe_2",
+      "mountains_poem:item_sanguine_mooncake"
+    ]
+  }
+}

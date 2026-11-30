@@ -30,7 +30,6 @@ public class LushDirtBlock extends Block {
                               @Nullable BlockEntity blockEntity, @NotNull ItemStack itemStack) {
         super.playerDestroy(world, player, pos, blockState, blockEntity, itemStack);
 
-
         if (Math.random() < 0.2 && world instanceof ServerLevel serverLevel) {
             double x = pos.getX() + 0.5;
             double y = pos.getY() + 0.5;

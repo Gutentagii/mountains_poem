@@ -95,7 +95,6 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
 
         ItemStack held = entity.getItemInHand(hand);
 
-
         if (held.is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "cooked_rice")))) {
             this.playSound(world, pos, MPSounds.MEAT_SAUCE.get(), 1, 1);
             held.shrink(1);
@@ -129,7 +128,6 @@ public class CopperDouWithSauceBlock extends HorizontalDirectionalBlock implemen
             );
         }
     }
-
 
     private void spawnItem(ServerLevel level, BlockPos pos, Item item) {
         double x = pos.getX() + 0.5;

@@ -3,8 +3,6 @@ package com.xiris.mountainspoem.item;
 import com.xiris.mountainspoem.MountainsPoem;
 import com.xiris.mountainspoem.registry.MPItems;
 import com.xiris.mountainspoem.registry.MPMobEffects;
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -83,7 +81,6 @@ public class JadetabletItem extends Item {
         return false;
     }
 
-
     private void hurtItem(ItemStack stack, LivingEntity entity) {
         if (stack.hurt(1, RandomSource.create(), entity instanceof ServerPlayer ? (ServerPlayer) entity : null)) {
             stack.shrink(1);
@@ -97,21 +94,6 @@ public class JadetabletItem extends Item {
         if (selected) {
             if (itemstack.getMaxDamage() <= itemstack.getDamageValue())
                 itemstack.shrink(1);
-            this.grantAdvancement(entity);
-        }
-    }
-
-    private void grantAdvancement(Entity entity) {
-        if (entity instanceof ServerPlayer _player) {
-            Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lucky_tool"));
-            if (advancement != null) {
-                AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
-                if (!ap.isDone()) {
-                    for (String criteria : ap.getRemainingCriteria()) {
-                        _player.getAdvancements().award(advancement, criteria);
-                    }
-                }
-            }
         }
     }
 }

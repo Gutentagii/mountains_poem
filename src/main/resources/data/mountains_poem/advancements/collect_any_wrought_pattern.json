@@ -15,8 +15,23 @@
     "hidden": true
   },
   "criteria": {
-    "collect_any_wrought_pattern_0": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:wrought_pattern_dagger_axe",
+              "mountains_poem:wrought_pattern_dou",
+              "mountains_poem:wrought_pattern_gui",
+              "mountains_poem:wrought_pattern_jue",
+              "mountains_poem:wrought_pattern_small_ding",
+              "mountains_poem:wrought_pattern_yue",
+              "mountains_poem:wrought_pattern_zun"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {
