@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:mooncake_ginger",
+              "mountains_poem:unbaked_mooncake_ginger"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:item_mooncake_crust",
+      "mountains_poem:item_mooncake_ginger"
+    ]
+  }
+}

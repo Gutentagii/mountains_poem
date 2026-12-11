@@ -1,0 +1,24 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:red_ru_fish"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:meat_11",
+      "mountains_poem:meats_11",
+      "mountains_poem:redru_fish_meat"
+    ]
+  }
+}

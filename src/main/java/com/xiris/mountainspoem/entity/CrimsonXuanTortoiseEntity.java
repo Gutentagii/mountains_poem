@@ -1,8 +1,8 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
-import com.xiris.mountainspoem.init.MountainsPoemModItems;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -34,8 +34,10 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -49,13 +51,10 @@ import java.util.Objects;
 
 public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CrimsonXuanTortoiseEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public CrimsonXuanTortoiseEntity(EntityType<CrimsonXuanTortoiseEntity> type, Level world) {
         super(type, world);
@@ -65,15 +64,10 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         this.setPersistenceRequired();
     }
 
-    public CrimsonXuanTortoiseEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "crimson_xuan_tortoise");
     }
 
@@ -91,7 +85,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         this.goalSelector.addGoal(1, new RandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -107,22 +101,12 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return false;
-    }
-
-    @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"xuan_tort"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "xuan_tort"));
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
         return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.generic.hurt"));
     }
 
@@ -149,20 +133,20 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
     }
 
     @Override
-    public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player sourceentity, @NotNull InteractionHand hand) {
         ItemStack itemstack = sourceentity.getItemInHand(hand);
         InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
         Item item = itemstack.getItem();
@@ -170,7 +154,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         if (item == Items.SHEARS && !this.level().isClientSide()) {
             if (this.random.nextBoolean()) {
                 int count = 3 + this.random.nextInt(4);
-                this.spawnAtLocation(MountainsPoemModItems.XUAN_SHELLS.get(), count);
+                this.spawnAtLocation(MPItems.XUAN_SHELLS.get(), count);
                 this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
                 itemstack.hurtAndBreak(1, sourceentity, (p) -> p.broadcastBreakEvent(hand));
             }
@@ -198,7 +182,7 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
                 }
             } else if (this.isFood(itemstack)) {
                 this.usePlayerItem(sourceentity, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
+                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, sourceentity)) {
                     this.tame(sourceentity);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -222,13 +206,13 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale((float) 1);
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        CrimsonXuanTortoiseEntity retval = MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get().create(serverWorld);
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel serverWorld, @NotNull AgeableMob ageable) {
+        CrimsonXuanTortoiseEntity retval = MPEntities.CRIMSON_XUAN_TORTOISE.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -245,12 +229,12 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.CRIMSON_XUAN_TORTOISE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.CRIMSON_XUAN_TORTOISE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        AttributeSupplier.Builder builder = Mob.createMobAttributes();
+        AttributeSupplier.Builder builder = createMobAttributes();
         builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
         builder = builder.add(Attributes.MAX_HEALTH, 30);
         builder = builder.add(Attributes.ARMOR, 0.6);
@@ -262,21 +246,18 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
     }
 
     private PlayState movementPredicate(AnimationState event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
-                    && !this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+                && !this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState event) {
@@ -297,25 +278,6 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         return PlayState.CONTINUE;
     }
 
-    String prevAnim = "empty";
-
-    private PlayState procedurePredicate(AnimationState event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(this.prevAnim) && !this.animationprocedure.equals("empty"))) {
-            if (!this.animationprocedure.equals(this.prevAnim))
-                event.getController().forceAnimationReset();
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            this.prevAnim = "empty";
-            return PlayState.STOP;
-        }
-        this.prevAnim = this.animationprocedure;
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -325,19 +287,10 @@ public class CrimsonXuanTortoiseEntity extends TamableAnimal implements GeoEntit
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override

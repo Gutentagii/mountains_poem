@@ -1,0 +1,23 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:bottle_of_soul_shards",
+              "mountains_poem:scarlet_thorn"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:dead_pendant"
+    ]
+  }
+}

@@ -1,15 +1,14 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.*;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPItems;
+import com.xiris.mountainspoem.registry.MPParticleTypes;
+import com.xiris.mountainspoem.registry.MPSounds;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.game.ClientboundOpenScreenPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -51,6 +50,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -61,25 +61,16 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.awt.*;
-import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URI;
-import java.net.URL;
-import java.net.URLConnection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ChangfuChickenPlainsEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ChangfuChickenPlainsEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ChangfuChickenPlainsEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
     private Chicken boundChicken;
     private final Map<Chicken, Integer> QboundChicken = new HashMap<>();
 
@@ -90,15 +81,10 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         this.setNoAi(false);
     }
 
-    public ChangfuChickenPlainsEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.CHANGFU_CHICKEN.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "changfu_chicken");
     }
 
@@ -115,7 +101,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         super.registerGoals();
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return Math.pow(this.mob.getBbWidth() * 2.0F + entity.getBbWidth(), 2);
             }
         });
@@ -126,10 +112,10 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
                     ItemStack mainHand = player.getMainHandItem();
                     if (mainHand.isEmpty()) return false;
 
-                    boolean holdsChicken = mainHand.is(Items.CHICKEN) || mainHand.is(MountainsPoemModItems.CHANGFU_CHICKEN.get());
+                    boolean holdsChicken = mainHand.is(Items.CHICKEN) || mainHand.is(MPItems.CHANGFU_CHICKEN.get());
                     boolean isNotCreative = !player.isCreative();
                     boolean isClose = this.distanceTo(player) < 12.0D;
-                    boolean isAttackerOfBoundChicken = boundChicken != null && livingEntity.getLastHurtMob() == boundChicken;
+                    boolean isAttackerOfBoundChicken = this.boundChicken != null && livingEntity.getLastHurtMob() == this.boundChicken;
 
                     return (holdsChicken && isNotCreative && isClose) || isAttackerOfBoundChicken;
                 }
@@ -137,7 +123,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Fox.class, true, livingEntity -> {
             if (livingEntity.getLastHurtMob() == this) return true;
-            return boundChicken != null && livingEntity.getLastHurtMob() == boundChicken;
+            return this.boundChicken != null && livingEntity.getLastHurtMob() == this.boundChicken;
         }));
 
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Silverfish.class, true, true));
@@ -151,13 +137,8 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"changfu_bird"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "changfu_bird"));
     }
 
     @Override
@@ -167,12 +148,12 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
+    public boolean canBeLeashed(@NotNull Player player) {
         return true;
     }
 
     @Override
-    public void playStepSound(BlockPos pos, BlockState blockIn) {
+    public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
         this.playSound(Objects.requireNonNull(ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.chicken.step"))), 0.15f, 1);
     }
 
@@ -190,9 +171,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         if (this.LenChicken-- > 0) return;
         this.LenChicken = 40;
 
-        for (Chicken chicken : this.level().getEntitiesOfClass(Chicken.class, this.getBoundingBox().inflate(16.0D), entity -> {
-            return entity.isAlive() && !isChickenBoundByOther(entity);
-        })) {
+        for (Chicken chicken : this.level().getEntitiesOfClass(Chicken.class, this.getBoundingBox().inflate(16.0D), entity -> entity.isAlive() && !this.isChickenBoundByOther(entity))) {
             this.boundChicken = chicken;
             break;
         }
@@ -222,10 +201,10 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
         this.boundChicken.getNavigation().moveTo(target, 1.0D);
 
-        int cooldown = QboundChicken.getOrDefault(this.boundChicken, 0);
+        int cooldown = this.QboundChicken.getOrDefault(this.boundChicken, 0);
 
         if (cooldown > 0) {
-            QboundChicken.put(this.boundChicken, cooldown - 1);
+            this.QboundChicken.put(this.boundChicken, cooldown - 1);
             return;
         }
 
@@ -233,19 +212,19 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
             DamageSource damageSource = this.boundChicken.damageSources().mobAttack(this.boundChicken);
             if (target.hurt(damageSource, 1.0F)) {
                 this.boundChicken.swing(InteractionHand.MAIN_HAND, true);
-                QboundChicken.put(this.boundChicken, 40);
+                this.QboundChicken.put(this.boundChicken, 40);
             }
         }
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft","entity.generic.hurt"));
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.generic.hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft","entity.generic.death"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath("minecraft", "entity.generic.death"));
     }
 
     @Override
@@ -267,7 +246,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
                 double x = this.getX() + (this.random.nextDouble() - 0.5D) * 1.5D;
                 double y = this.getY() + this.random.nextDouble() * 1.5D;
                 double z = this.getZ() + (this.random.nextDouble() - 0.5D) * 1.5D;
-                this.level().addParticle(MountainsPoemModParticleTypes.SACRIFICE_N.get(), x, y, z, 0, 0, 0);
+                this.level().addParticle(MPParticleTypes.SACRIFICE_N.get(), x, y, z, 0, 0, 0);
             }
         }
 
@@ -275,7 +254,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     @Override
-    public void die(DamageSource source) {
+    public void die(@NotNull DamageSource source) {
         super.die(source);
         LevelAccessor world = this.level();
         double x = this.getX();
@@ -285,7 +264,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
             if (this.isOnFire()) {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"entities/changfu_2"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/changfu_2"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -299,7 +278,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
             } else {
                 if (!world.isClientSide() && world.getServer() != null) {
                     BlockPos _bpLootTblWorld = BlockPos.containing(x, y, z);
-                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"entities/changfu_1"))
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "entities/changfu_1"))
                             .getRandomItems(new LootParams.Builder((ServerLevel) world).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(_bpLootTblWorld)).withParameter(LootContextParams.BLOCK_STATE, world.getBlockState(_bpLootTblWorld))
                                     .withOptionalParameter(LootContextParams.BLOCK_ENTITY, world.getBlockEntity(_bpLootTblWorld)).create(LootContextParamSets.EMPTY))) {
                         if (world instanceof ServerLevel _level) {
@@ -315,27 +294,27 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
+    public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
         this.removeAllEffects();
         return retval;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
     }
 
     @Override
-    public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player sourceentity, @NotNull InteractionHand hand) {
         ItemStack itemstack = sourceentity.getItemInHand(hand);
         InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
         super.mobInteract(sourceentity, hand);
@@ -344,14 +323,14 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         double z = this.getZ();
         Level world = this.level();
 
-        if (sourceentity.getMainHandItem().is(MountainsPoemModItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MountainsPoemModItems.XUAN_SHELLS.get())) {
+        if (sourceentity.getMainHandItem().is(MPItems.TEETH_GRAVER.get()) && sourceentity.getOffhandItem().is(MPItems.XUAN_SHELLS.get())) {
             sourceentity.getOffhandItem().shrink(1);
 
             if (!world.isClientSide()) {
-                ItemEntity item = new ItemEntity(world, x, y, z, new ItemStack(MountainsPoemModItems.ENGRAVED_XUAN_SHELLS_CHANGFU.get()));
+                ItemEntity item = new ItemEntity(world, x, y, z, new ItemStack(MPItems.ENGRAVED_XUAN_SHELLS_CHANGFU.get()));
                 world.addFreshEntity(item);
 
-                world.playSound(null, x, y, z, MountainsPoemModSounds.CARVED_SHELLS.get(), SoundSource.PLAYERS, 1, 1);
+                world.playSound(null, x, y, z, MPSounds.CARVED_SHELLS.get(), SoundSource.PLAYERS, 1, 1);
             }
 
             if (!sourceentity.getAbilities().instabuild) {
@@ -364,7 +343,7 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
 
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             if (sourceentity instanceof ServerPlayer _player) {
-                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"engrave_xuan_shells"));
+                Advancement advancement = _player.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "engrave_xuan_shells"));
                 AdvancementProgress ap = _player.getAdvancements().getOrStartProgress(advancement);
                 if (!ap.isDone())
                     for (String criteria : ap.getRemainingCriteria())
@@ -384,22 +363,22 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         } else
             this.setTexture("changfu_chicken");
 
-        SChicken();
+        this.SChicken();
 
-        controlBoundChicken();
+        this.controlBoundChicken();
 
         this.refreshDimensions();
     }
 
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale(1.0F);
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        ChangfuChickenPlainsEntity retval = MountainsPoemModEntities.CHANGFU_CHICKEN.get().create(serverWorld);
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel serverWorld, @NotNull AgeableMob ageable) {
+        ChangfuChickenPlainsEntity retval = MPEntities.CHANGFU_CHICKEN.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -408,14 +387,14 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     public void aiStep() {
         super.aiStep();
 
-        for (Map.Entry<Chicken, Integer> entry : QboundChicken.entrySet()) {
+        for (Map.Entry<Chicken, Integer> entry : this.QboundChicken.entrySet()) {
             Chicken chicken = entry.getKey();
             int cooldown = entry.getValue();
 
             if (chicken.isAlive()) {
                 entry.setValue(cooldown - 1);
             } else {
-                QboundChicken.remove(chicken);
+                this.QboundChicken.remove(chicken);
             }
         }
 
@@ -423,12 +402,12 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.CHANGFU_CHICKEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.CHANGFU_CHICKEN.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.MAX_HEALTH, 45)
                 .add(Attributes.ARMOR, 0)
@@ -437,19 +416,16 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState<?> event) {
-        if (this.animationprocedure.equals("empty")) {
-            if (event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if (event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("swim"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState<?> event) {
@@ -470,19 +446,6 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState<?> event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -492,19 +455,10 @@ public class ChangfuChickenPlainsEntity extends Animal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
     }
 
     @Override

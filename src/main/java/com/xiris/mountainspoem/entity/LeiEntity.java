@@ -1,9 +1,9 @@
 package com.xiris.mountainspoem.entity;
 
-import com.xiris.mountainspoem.MountainsPoemMod;
-import com.xiris.mountainspoem.init.MountainsPoemModEntities;
-import com.xiris.mountainspoem.init.MountainsPoemModSounds;
-import com.xiris.mountainspoem.procedures.*;
+import com.xiris.mountainspoem.MountainsPoem;
+import com.xiris.mountainspoem.registry.MPEntities;
+import com.xiris.mountainspoem.registry.MPSounds;
+import com.xiris.mountainspoem.registry.tag.MPItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -15,14 +15,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -46,8 +43,10 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -62,13 +61,10 @@ import java.util.Objects;
 
 public class LeiEntity extends TamableAnimal implements GeoEntity {
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.BOOLEAN);
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LeiEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private boolean swinging;
-    private boolean lastloop;
     private long lastSwing;
-    public String animationprocedure = "empty";
 
     public LeiEntity(EntityType<LeiEntity> type, Level world) {
         super(type, world);
@@ -76,15 +72,10 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         this.setNoAi(false);
     }
 
-    public LeiEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(MountainsPoemModEntities.LEI.get(), world);
-    }
-
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(SHOOT, false);
-        this.entityData.define(ANIMATION, "undefined");
         this.entityData.define(TEXTURE, "lei_lion");
     }
 
@@ -102,7 +93,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0D, 20));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.5, true) {
             @Override
-            protected double getAttackReachSqr(LivingEntity entity) {
+            protected double getAttackReachSqr(@NotNull LivingEntity entity) {
                 return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
             }
         });
@@ -129,27 +120,22 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEFINED;
-    }
-
-    @Override
     public SoundEvent getAmbientSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_ambient"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_ambient"));
     }
 
     @Override
-    public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_hurt"));
+    public SoundEvent getHurtSound(@NotNull DamageSource ds) {
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_hurt"));
     }
 
     @Override
     public SoundEvent getDeathSound() {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID,"lei_death"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "lei_death"));
     }
 
     @Override
-    public void die(DamageSource source) {
+    public void die(@NotNull DamageSource source) {
         super.die(source);
         LevelAccessor world = this.level();
         double x = this.getX();
@@ -158,20 +144,19 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
         if (!this.isBaby() && world instanceof ServerLevel serverWorld) {
             if (this.getTexture().equals("lei_lion_6") || this.getTexture().equals("lei_lion_3")) {
-                dropLoot(serverWorld, x, y, z, this.isOnFire() ? "lei_b" : "lei_a");
+                this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "lei_b" : "lei_a");
             } else {
                 if (this.getTexture().equals("lei_lion") || this.getTexture().equals("lei_lion_2")) {
-                    dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_2" : "entities/leis_1");
+                    this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_2" : "entities/leis_1");
                 } else if (this.getTexture().equals("lei_lion_4") || this.getTexture().equals("lei_lion_5")) {
-                    dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_4" : "entities/leis_3");
+                    this.dropLoot(serverWorld, x, y, z, this.isOnFire() ? "entities/leis_4" : "entities/leis_3");
                 }
             }
         }
     }
 
-
     private void dropLoot(ServerLevel level, double x, double y, double z, String path) {
-        ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, path);
+        ResourceLocation lootTable = ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, path);
 
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, new Vec3(x, y, z))
@@ -187,29 +172,29 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
+    public @NotNull SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
         SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (world.getBiome(BlockPos.containing(this.getX(), this.getY(), this.getZ())).is(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "shatang_forest"))) {
+        if (world.getBiome(BlockPos.containing(this.getX(), this.getY(), this.getZ())).is(ResourceLocation.fromNamespaceAndPath(MountainsPoem.MOD_ID, "shatang_forest"))) {
             this.setTexture("lei_lion_4");
         }
         return retval;
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
+    public void addAdditionalSaveData(@NotNull CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putString("Texture", this.getTexture());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
+    public void readAdditionalSaveData(@NotNull CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("Texture"))
             this.setTexture(compound.getString("Texture"));
     }
 
     @Override
-    public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
+    public @NotNull InteractionResult mobInteract(Player sourceentity, @NotNull InteractionHand hand) {
         ItemStack itemstack = sourceentity.getItemInHand(hand);
         InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
 
@@ -236,7 +221,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
                 }
             } else if (this.isFood(itemstack)) {
                 this.usePlayerItem(sourceentity, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, sourceentity)) {
+                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, sourceentity)) {
                     this.tame(sourceentity);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -257,43 +242,43 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         Level world = this.level();
 
         // 喂食
-        if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath(MountainsPoemMod.MOD_ID, "lei_foods")))) {
+        if (sourceentity.getMainHandItem().is(MPItemTags.LEI_FOODS)) {
             sourceentity.swing(InteractionHand.MAIN_HAND, true);
             sourceentity.getMainHandItem().shrink(1);
 
             if (!world.isClientSide()) {
-                world.playSound(null, x, y, z, MountainsPoemModSounds.LEI.get(), SoundSource.NEUTRAL, 1, 2);
+                world.playSound(null, x, y, z, MPSounds.LEI.get(), SoundSource.NEUTRAL, 1, 2);
             }
 
             if (this.isBaby() && (this.getTexture().equals("lei_lion_3") || this.getTexture().equals("lei_lion_6"))) {
                 if (world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.HEART, x, y, z, 5, 3, 3, 3, 1);
                 if (Math.random() < 0.7)
-                    this.setAnimation("thanks");
+                    this.triggerAnim("procedure", "thanks");
             } else {
                 if (world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.HEART, x, y, z, 5, 3, 3, 3, 1);
                 if (Math.random() < 0.3)
-                    this.setAnimation("hello");
+                    this.triggerAnim("procedure", "hello");
             }
         }
 
         // 剪毛 1
         if ((this.getTexture().equals("lei_lion") || this.getTexture().equals("lei_lion_2"))) {
-            if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "shears")))) {
+            if (sourceentity.getMainHandItem().is(Tags.Items.SHEARS)) {
                 sourceentity.swing(InteractionHand.MAIN_HAND, true);
                 ItemStack stack = sourceentity.getMainHandItem();
                 if (stack.hurt(1, RandomSource.create(), null)) {
                     stack.shrink(1);
                     stack.setDamageValue(0);
                 }
-                this.setAnimation("hair");
+                this.triggerAnim("procedure", "hair");
 
                 if (world instanceof ServerLevel serverWorld)
-                    dropLoot(serverWorld, x, y, z, "lei_hair_1");
+                    this.dropLoot(serverWorld, x, y, z, "lei_hair_1");
 
                 if (!world.isClientSide()) {
-                    world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
+                    world.playSound(null, x, y, z, MPSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
                 }
 
                 this.setTexture("lei_lion_3");
@@ -302,20 +287,20 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
 
         // 剪毛 2
         if ((this.getTexture().equals("lei_lion_4") || this.getTexture().equals("lei_lion_5"))) {
-            if (sourceentity.getMainHandItem().is(ItemTags.create(ResourceLocation.fromNamespaceAndPath("forge", "shears")))) {
+            if (sourceentity.getMainHandItem().is(Tags.Items.SHEARS)) {
                 sourceentity.swing(InteractionHand.MAIN_HAND, true);
                 ItemStack stack = sourceentity.getMainHandItem();
                 if (stack.hurt(1, RandomSource.create(), null)) {
                     stack.shrink(1);
                     stack.setDamageValue(0);
                 }
-                this.setAnimation("hair");
+                this.triggerAnim("procedure", "hair");
 
                 if (world instanceof ServerLevel serverWorld)
-                    dropLoot(serverWorld, x, y, z, "lei_hair_2");
+                    this.dropLoot(serverWorld, x, y, z, "lei_hair_2");
 
                 if (!world.isClientSide()) {
-                    world.playSound(null, x, y, z, MountainsPoemModSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
+                    world.playSound(null, x, y, z, MPSounds.LEI_2.get(), SoundSource.NEUTRAL, 1, 1);
                 }
 
                 this.setTexture("lei_lion_6");
@@ -326,7 +311,7 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
-    public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
+    public void awardKillScore(@NotNull Entity entity, int score, @NotNull DamageSource damageSource) {
         super.awardKillScore(entity, score, damageSource);
         LevelAccessor world = this.level();
 
@@ -338,53 +323,26 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         }
         if (Math.random() < 0.3) {
             if (entity instanceof LeiEntity lei)
-                lei.setAnimation("play");
+                lei.triggerAnim("procedure", "play");
             if (world instanceof Level _level && !_level.isClientSide())
-                _level.playSound(null, this.getX(), this.getY(), this.getZ(), MountainsPoemModSounds.LEI.get(), SoundSource.NEUTRAL, 1, 1);
+                _level.playSound(null, this.getX(), this.getY(), this.getZ(), MPSounds.LEI.get(), SoundSource.NEUTRAL, 1, 1);
         }
     }
 
     @Override
     public void baseTick() {
         super.baseTick();
-        LevelAccessor world = this.level();
-
-        if (this.animationprocedure.equals("idle")) {
-            if (Math.random() < 0.2)
-                this.setAnimation("play");
-            if (Math.random() < 0.2 && !(world instanceof Level _lvl2 && _lvl2.isDay()))
-                this.setAnimation("hello");
-            if (this.isSprinting())
-                this.setAnimation("sprint");
-            if (this.getTexture().equals("lei_lion_5") || this.getTexture().equals("lei_lion_2")) {
-                this.setHealth(this.getMaxHealth() + 10);
-                if (!world.isClientSide())
-                    this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 3, 2, false, false));
-            }
-            if (this.isInWater()) {
-                if (this.getTexture().equals("lei_lion_2"))
-                    this.setTexture("lei_lion");
-                if (this.getTexture().equals("lei_lion_5"))
-                    this.setTexture("lei_lion_4");
-            }
-            if (Math.random() < 0.01) {
-                if (this.getTexture().equals("lei_lion_6") && Math.random() < 0.6)
-                    this.setTexture("lei_lion_4");
-                if (this.getTexture().equals("lei_lion_3") && Math.random() < 0.6)
-                    this.setTexture("lei_lion");
-            }
-        }
         this.refreshDimensions();
     }
 
     @Override
-    public EntityDimensions getDimensions(Pose p_33597_) {
+    public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
         return super.getDimensions(p_33597_).scale(1F);
     }
 
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageable) {
-        LeiEntity retval = MountainsPoemModEntities.LEI.get().create(serverWorld);
+    public AgeableMob getBreedOffspring(@NotNull ServerLevel serverWorld, @NotNull AgeableMob ageable) {
+        LeiEntity retval = MPEntities.LEI.get().create(serverWorld);
         retval.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(retval.blockPosition()), MobSpawnType.BREEDING, null, null);
         return retval;
     }
@@ -401,12 +359,12 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     public static void init() {
-        SpawnPlacements.register(MountainsPoemModEntities.LEI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        SpawnPlacements.register(MPEntities.LEI.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes()
+        return createMobAttributes()
                 .add(Attributes.MOVEMENT_SPEED, 0.2)
                 .add(Attributes.MAX_HEALTH, 50)
                 .add(Attributes.ARMOR, 0.6)
@@ -416,25 +374,22 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
     }
 
     private PlayState movementPredicate(AnimationState<?> event) {
-        if (this.animationprocedure.equals("empty")) {
-            if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isDeadOrDying()) {
-                return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
-            }
-            if (this.isInWaterOrBubble()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
-            }
-            if (this.isSprinting()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            if (this.isAggressive() && event.isMoving()) {
-                return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
-            }
-            return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
+        if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isAggressive()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
         }
-        return PlayState.STOP;
+        if (this.isDeadOrDying()) {
+            return event.setAndContinue(RawAnimation.begin().thenPlay("dead"));
+        }
+        if (this.isInWaterOrBubble()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("walk"));
+        }
+        if (this.isSprinting()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        if (this.isAggressive() && event.isMoving()) {
+            return event.setAndContinue(RawAnimation.begin().thenLoop("sprint"));
+        }
+        return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
     }
 
     private PlayState attackingPredicate(AnimationState<?> event) {
@@ -455,19 +410,6 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         return PlayState.CONTINUE;
     }
 
-    private PlayState procedurePredicate(AnimationState<?> event) {
-        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-                this.animationprocedure = "empty";
-                event.getController().forceAnimationReset();
-            }
-        } else if (this.animationprocedure.equals("empty")) {
-            return PlayState.STOP;
-        }
-        return PlayState.CONTINUE;
-    }
-
     @Override
     protected void tickDeath() {
         ++this.deathTime;
@@ -477,19 +419,15 @@ public class LeiEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
-    public String getSyncedAnimation() {
-        return this.entityData.get(ANIMATION);
-    }
-
-    public void setAnimation(String animation) {
-        this.entityData.set(ANIMATION, animation);
-    }
-
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar data) {
         data.add(new AnimationController<>(this, "movement", 4, this::movementPredicate));
         data.add(new AnimationController<>(this, "attacking", 4, this::attackingPredicate));
-        data.add(new AnimationController<>(this, "procedure", 4, this::procedurePredicate));
+        data.add(new AnimationController<>(this, "procedure", 4, state -> PlayState.CONTINUE)
+                .triggerableAnim("hair", RawAnimation.begin().thenPlay("hair"))
+                .triggerableAnim("hello", RawAnimation.begin().thenPlay("hello"))
+                .triggerableAnim("play", RawAnimation.begin().thenPlay("play"))
+                .triggerableAnim("thanks", RawAnimation.begin().thenPlay("thanks")));
     }
 
     @Override

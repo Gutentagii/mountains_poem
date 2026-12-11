@@ -15,18 +15,14 @@
     "hidden": false
   },
   "criteria": {
-    "make_classic_super_dark_cuisine_mooncake_0": {
+    "has_item": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": [
               "mountains_poem:classic_super_dark_cuisine_mooncake"
-            ],
-            "count": {
-              "min": 1,
-              "max": 64
-            }
+            ]
           }
         ]
       }

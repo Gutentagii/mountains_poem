@@ -15,18 +15,15 @@
     "hidden": true
   },
   "criteria": {
-    "make_dark_cuisine_mooncake_0": {
+    "has_item": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": [
-              "mountains_poem:dark_cuisine_mooncake"
-            ],
-            "count": {
-              "min": 1,
-              "max": 64
-            }
+              "mountains_poem:dark_cuisine_mooncake",
+              "mountains_poem:unbaked_cuisine_mooncake"
+            ]
           }
         ]
       }

@@ -1,12 +1,12 @@
 package com.xiris.mountainspoem.enchantment;
 
-import com.xiris.mountainspoem.init.MountainsPoemModItems;
+import com.xiris.mountainspoem.registry.MPItems;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.Enchantments;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
@@ -16,12 +16,12 @@ public class RockAttachedEnchantment extends Enchantment {
     }
 
     @Override
-    protected boolean checkCompatibility(Enchantment ench) {
-        return this != ench && !Objects.equals(Enchantments.FIRE_ASPECT, ench);
+    protected boolean checkCompatibility(@NotNull Enchantment enchantment) {
+        return this != enchantment && !Objects.equals(Enchantments.FIRE_ASPECT, enchantment);
     }
 
     @Override
-    public boolean canApplyAtEnchantingTable(ItemStack itemstack) {
-        return !Ingredient.of(new ItemStack(MountainsPoemModItems.JUFU_HUMERUS_GLAIVE.get())).test(itemstack);
+    public boolean canApplyAtEnchantingTable(@NotNull ItemStack stack) {
+        return !stack.is(MPItems.JUFU_HUMERUS_GLAIVE.get());
     }
 }

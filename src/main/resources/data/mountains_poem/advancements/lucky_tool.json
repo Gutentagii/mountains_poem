@@ -15,8 +15,18 @@
     "hidden": false
   },
   "criteria": {
-    "lucky_tool_0": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:jadetablet",
+              "mountains_poem:mp_jade_ring"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

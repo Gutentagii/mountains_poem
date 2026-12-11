@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 public final class PlantType {
     private static final Pattern INVALID_CHARACTERS = Pattern.compile("[^a-z_]");
-    private static final Map<String, PlantType> VALUES = new ConcurrentHashMap();
+    private static final Map<String, PlantType> VALUES = new ConcurrentHashMap<>();
     public static final PlantType PLAINS = get("plains");
     public static final PlantType DESERT = get("desert");
     public static final PlantType BEACH = get("beach");

@@ -1,0 +1,25 @@
+{
+  "parent": "mountains_poem:recipes/root",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mountains_poem:eternal_heart_mooncake",
+              "mountains_poem:unbaked_eternal_heart_mooncake"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mountains_poem:baked_eternal_heart_mooncake_recipe",
+      "mountains_poem:baked_eternal_heart_mooncake_recipe_2",
+      "mountains_poem:item_eternal_heart_mooncake"
+    ]
+  }
+}
